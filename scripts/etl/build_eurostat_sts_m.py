@@ -1,6 +1,6 @@
-"""Eurostat STS (месячные, JSON-stat): raw -> interim Parquet -> processed Parquet/CSV + сверка.
+"""Eurostat STS (месячные и квартальные, JSON-stat): raw -> interim Parquet -> processed Parquet/CSV + сверка.
 
-Запуск: uv run python scripts/etl/build_eurostat_sts_m.py sts_inpr_m|sts_intv_m
+Запуск: uv run python scripts/etl/build_eurostat_sts_m.py sts_inpr_m|sts_intv_m|sts_inlb_q
 """
 import json
 import re
@@ -14,9 +14,11 @@ from jsonstat import read_jsonstat
 
 ROOT = Path(__file__).resolve().parents[2]
 DS = sys.argv[1]
-RAW = next((ROOT / "data/raw/eurostat").glob(f"{DS}__IT__from202201__dl*.json"))
+RAW = next((ROOT / "data/raw/eurostat").glob(f"{DS}__IT__from*__dl*.json"))
+FREQ = DS.rsplit("_", 1)[1].upper()
+FREQ_NAME = {"M": "monthly", "Q": "quarterly", "A": "annual"}[FREQ]
 INTERIM = ROOT / f"data/interim/eurostat__{DS}.parquet"
-PROC = ROOT / f"data/processed/fact_monthly__eurostat_{DS}.parquet"
+PROC = ROOT / f"data/processed/fact_{FREQ_NAME}__eurostat_{DS}.parquet"
 DIM = ROOT / f"data/processed/dim_nace_r2__eurostat_{DS}.parquet"
 REPORT = ROOT / f"data/processed/reconciliation__eurostat_{DS}.json"
 DL_DATE = re.search(r"__dl(\d{8})", RAW.name).group(1)
@@ -32,6 +34,10 @@ interim.to_parquet(INTERIM, index=False)
 
 # --- processed: единая схема
 base = df["unit"].str.extract(r"^I(\d{2})$")[0]
+if FREQ == "M":
+    periods = pd.to_datetime(df["time"] + "-01").dt.date
+else:
+    periods = pd.PeriodIndex(df["time"].str.replace("-", ""), freq="Q").to_timestamp().date
 proc = pd.DataFrame({
     "source": "eurostat",
     "dataset": DS,
@@ -39,7 +45,7 @@ proc = pd.DataFrame({
     "nace_code": df["nace_r2"],
     "classification": "NACE_R2",
     "freq": df["freq"],
-    "period": pd.to_datetime(df["time"] + "-01").dt.date,
+    "period": periods,
     "period_label": df["time"],
     "indicator": df["indic_bt"],
     "unit": df["unit"],
