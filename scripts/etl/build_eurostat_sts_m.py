@@ -1,4 +1,7 @@
-"""Eurostat sts_inpr_m: raw JSON-stat -> interim Parquet -> processed Parquet/CSV + сверка."""
+"""Eurostat STS (месячные, JSON-stat): raw -> interim Parquet -> processed Parquet/CSV + сверка.
+
+Запуск: uv run python scripts/etl/build_eurostat_sts_m.py sts_inpr_m|sts_intv_m
+"""
 import json
 import re
 import sys
@@ -10,11 +13,12 @@ sys.path.insert(0, str(Path(__file__).parent))
 from jsonstat import read_jsonstat
 
 ROOT = Path(__file__).resolve().parents[2]
-RAW = ROOT / "data/raw/eurostat/sts_inpr_m__IT__from202201__dl20261208.json"
-INTERIM = ROOT / "data/interim/eurostat__sts_inpr_m.parquet"
-PROC = ROOT / "data/processed/fact_monthly__eurostat_sts_inpr_m.parquet"
-DIM = ROOT / "data/processed/dim_nace_r2__eurostat_sts_inpr_m.parquet"
-REPORT = ROOT / "data/processed/reconciliation__eurostat_sts_inpr_m.json"
+DS = sys.argv[1]
+RAW = next((ROOT / "data/raw/eurostat").glob(f"{DS}__IT__from202201__dl*.json"))
+INTERIM = ROOT / f"data/interim/eurostat__{DS}.parquet"
+PROC = ROOT / f"data/processed/fact_monthly__eurostat_{DS}.parquet"
+DIM = ROOT / f"data/processed/dim_nace_r2__eurostat_{DS}.parquet"
+REPORT = ROOT / f"data/processed/reconciliation__eurostat_{DS}.json"
 DL_DATE = re.search(r"__dl(\d{8})", RAW.name).group(1)
 
 df, meta = read_jsonstat(RAW)
@@ -30,7 +34,7 @@ interim.to_parquet(INTERIM, index=False)
 base = df["unit"].str.extract(r"^I(\d{2})$")[0]
 proc = pd.DataFrame({
     "source": "eurostat",
-    "dataset": "sts_inpr_m",
+    "dataset": DS,
     "geo": df["geo"],
     "nace_code": df["nace_r2"],
     "classification": "NACE_R2",
