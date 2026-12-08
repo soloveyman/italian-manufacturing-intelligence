@@ -1,0 +1,13 @@
+.DS_Store
+.venv/
+.ruff_cache/
+.pytest_cache/
+__pycache__/
+.ipynb_checkpoints/
+*.duckdb
+
+# Сырые данные не хранятся в git: воспроизводятся скриптом scripts/download_raw.py.
+# В git остаются манифест (контрольные суммы) и журнал загрузки.
+data/raw/*
+!data/raw/MANIFEST.md
+!data/raw/download_log.jsonl
