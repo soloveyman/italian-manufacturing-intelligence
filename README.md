@@ -20,3 +20,14 @@ Research questions, sector coverage and analysis periods will be finalized after
 10. Build the Tableau dashboard and publish the case study.
 
 Each stage requires a documented output and verification against its acceptance criteria before completion.
+
+## Данные
+
+Сырые данные (`data/raw/`) не хранятся в git. Воспроизведение:
+
+```
+uv sync
+uv run python scripts/download_raw.py
+```
+
+Список файлов, URL, даты выгрузки и SHA-256 — в [`data/raw/MANIFEST.md`](data/raw/MANIFEST.md).
