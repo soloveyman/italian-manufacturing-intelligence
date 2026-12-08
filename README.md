@@ -31,3 +31,7 @@ uv run python scripts/download_raw.py
 ```
 
 Список файлов, URL, даты выгрузки и SHA-256 — в [`data/raw/MANIFEST.md`](data/raw/MANIFEST.md).
+
+## Подготовка данных (raw → interim → processed → DuckDB)
+
+Слои, схема и решения: [`docs/data_dictionary.md`](docs/data_dictionary.md) и [`docs/decisions.md`](docs/decisions.md). Сборка: скрипты в `scripts/etl/`, порядок запуска описан в словаре данных. Результат — `data/imi.duckdb` и Parquet/CSV в `data/processed/` (в git не хранятся).

@@ -41,6 +41,8 @@ OUT = ROOT / "data/processed"
 proc.to_parquet(OUT / f"fact_monthly__istat_{NAME}.parquet", index=False)
 proc.to_csv(OUT / f"fact_monthly__istat_{NAME}.csv", index=False)
 
+pd.DataFrame([{"indicator": k, "label_en": v} for k, v in cl["data_type"].items() if k in set(df["data_type"])]).to_parquet(OUT / f"dim_indicator__istat_{NAME}.parquet", index=False)
+
 def level(c):
     if c.startswith("00"): return "grouping"
     if c.isalpha(): return "section" if len(c) == 1 else "subsection"

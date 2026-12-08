@@ -3,6 +3,7 @@ from pathlib import Path
 import duckdb
 
 ROOT = Path(__file__).resolve().parents[2]
+(ROOT / "data/imi.duckdb").unlink(missing_ok=True)  # база пересобирается целиком
 con = duckdb.connect(str(ROOT / "data/imi.duckdb"))
 con.execute("create schema if not exists interim; create schema if not exists core;")
 DS = {"monthly": ["sts_inpr_m", "sts_intv_m"], "quarterly": ["sts_inlb_q"], "annual": ["sbs_r_nuts2021", "lfst_r_lfe2en2", "nama_10r_3empers", "nama_10r_3gva"]}
@@ -12,8 +13,8 @@ for ds in ALL:
 ISTAT = {"monthly": ["istat_INDXPRODIND_1_6", "istat_ORDFATT_9", "istat_ORDFATT_10"], "annual": ["istat_COE_REG", "istat_SBSREG_1", "istat_ASIAUE1P_4", "istat_ASIAULP_6", "istat_TNA1_1", "istat_TNA1_2", "istat_TNA1_5", "istat_OCCTSEC2010_1", "istat_OCCTSEC2010_2"], "quarterly": ["istat_COE_REG"]}  # файлы processed вида fact_<freq>__<имя>.parquet
 for fr, lst in DS.items():
     files = [f"fact_{fr}__eurostat_{ds}.parquet" for ds in lst] + [f"fact_{fr}__{n}.parquet" for n in ISTAT.get(fr, [])]
-    con.execute(f"create or replace table core.fact_{fr} as " + " union all by name ".join(
-        f"select * from read_parquet('{ROOT}/data/processed/{f}')" for f in files))
+    con.execute(f"create or replace table core.fact_{fr} as select * replace (cast(market as varchar) as market) from (" + " union all by name ".join(
+        f"select * from read_parquet('{ROOT}/data/processed/{f}')" for f in files) + ")")
 con.execute("create or replace table core.dim_activity_istat as select activity_code, any_value(level) level, any_value(eurostat_division_code) eurostat_division_code, max(label_en) label_en, case when max(label_en) is null then 'название не загружено' end label_note from (" + " union all ".join(
     f"select * from read_parquet('{ROOT}/data/processed/dim_activity_istat__{n[6:]}.parquet')" for n in ISTAT["monthly"] + ["istat_SBSREG_1", "istat_ASIAUE1P_4", "istat_ASIAULP_6"]) + ") group by 1")
 con.execute(f"""create or replace table core.dim_geo_istat as select distinct * from (
@@ -66,6 +67,9 @@ print("cross-check OCCT_2 PS total vs Eurostat nama_10r_3empers EMP (C):", con.s
 select count(*) n, round(max(abs(i.value-e.value)),3) max_abs
 from core.v_latest_edition i join core.dim_geo_istat g on g.geo=i.geo join core.fact_annual e on e.dataset='nama_10r_3empers' and e.geo=g.nuts2021 and e.nace_code=i.nace_code and e.period_label=i.period_label and e.emp_status=i.emp_status
 where i.dataset='OCCTSEC2010_2' and i.indicator='PS' and i.nace_code='C' and e.value is not null""").fetchall())
+import glob as _g
+con.execute("create or replace table core.dim_indicator_istat as select distinct * from (" + " union all ".join(
+    f"select '{Path(f).stem.split('__')[1]}' as source_file, indicator, label_en from read_parquet('{f}')" for f in sorted(_g.glob(str(ROOT / "data/processed/dim_indicator__istat_*.parquet")))) + ")")
 print("geo dim dupes:", con.sql("select count(*)-count(distinct geo) from core.dim_geo_istat").fetchall())
 print("cross-check ASIA local units/employed (ER, C divisions, total size) vs SBSREG:", con.sql("""
 with a as (select nace_code n, period_label p, indicator ind, value v from core.fact_annual where dataset='ASIAULP_6' and geo='ITD5' and size_class='TOTAL' and value is not null),
