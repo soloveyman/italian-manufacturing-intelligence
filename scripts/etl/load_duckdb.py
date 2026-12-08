@@ -9,14 +9,18 @@ DS = {"monthly": ["sts_inpr_m", "sts_intv_m"], "quarterly": ["sts_inlb_q"], "ann
 ALL = [d for v in DS.values() for d in v]
 for ds in ALL:
     con.execute(f"create or replace table interim.eurostat_{ds} as select * from read_parquet('{ROOT}/data/interim/eurostat__{ds}.parquet')")
-ISTAT = {"monthly": ["istat_INDXPRODIND_1_6", "istat_ORDFATT_9", "istat_ORDFATT_10"], "annual": ["istat_COE_REG", "istat_SBSREG_1"], "quarterly": ["istat_COE_REG"]}  # файлы processed вида fact_<freq>__<имя>.parquet
+ISTAT = {"monthly": ["istat_INDXPRODIND_1_6", "istat_ORDFATT_9", "istat_ORDFATT_10"], "annual": ["istat_COE_REG", "istat_SBSREG_1", "istat_ASIAUE1P_4", "istat_ASIAULP_6"], "quarterly": ["istat_COE_REG"]}  # файлы processed вида fact_<freq>__<имя>.parquet
 for fr, lst in DS.items():
     files = [f"fact_{fr}__eurostat_{ds}.parquet" for ds in lst] + [f"fact_{fr}__{n}.parquet" for n in ISTAT.get(fr, [])]
     con.execute(f"create or replace table core.fact_{fr} as " + " union all by name ".join(
         f"select * from read_parquet('{ROOT}/data/processed/{f}')" for f in files))
-con.execute("create or replace table core.dim_activity_istat as select distinct * from (" + " union all ".join(
-    f"select * from read_parquet('{ROOT}/data/processed/dim_activity_istat__{n[6:]}.parquet')" for n in ISTAT["monthly"] + ["istat_SBSREG_1"]) + ")")
-con.execute(f"create or replace table core.dim_geo_istat as select * from read_parquet('{ROOT}/data/processed/dim_geo_istat__COE_REG.parquet')")
+con.execute("create or replace table core.dim_activity_istat as select activity_code, any_value(level) level, any_value(eurostat_division_code) eurostat_division_code, max(label_en) label_en, case when max(label_en) is null then 'название не загружено' end label_note from (" + " union all ".join(
+    f"select * from read_parquet('{ROOT}/data/processed/dim_activity_istat__{n[6:]}.parquet')" for n in ISTAT["monthly"] + ["istat_SBSREG_1", "istat_ASIAUE1P_4", "istat_ASIAULP_6"]) + ") group by 1")
+con.execute(f"""create or replace table core.dim_geo_istat as select distinct * from (
+ select * from read_parquet('{ROOT}/data/processed/dim_geo_istat__COE_REG.parquet')
+ union all select * from read_parquet('{ROOT}/data/processed/dim_geo_istat__ASIA.parquet'))""")
+con.execute(f"create or replace table core.dim_legal_form_istat as select * from read_parquet('{ROOT}/data/processed/dim_legal_form_istat.parquet')")
+con.execute(f"create or replace table core.dim_size_class_istat as select * from read_parquet('{ROOT}/data/processed/dim_size_class_istat.parquet')")
 con.execute(f"create or replace table core.dim_section_istat as select * from read_parquet('{ROOT}/data/processed/dim_section_istat__COE_REG.parquet')")
 import glob
 for f in sorted(glob.glob(str(ROOT / "data/interim/istat__*.parquet"))):
@@ -46,5 +50,12 @@ e as (select nace_code nace, period_label p, indicator ind, value v from core.fa
 select i.ind, count(*) n, round(max(abs(i.v-(case i.ind when '13320' then e.v*1000 else e.v end))/nullif(i.v,0)),4) max_rel_diff
 from i join e on i.nace=e.nace and i.p=e.p and e.ind = case i.ind when '11210' then 'LOC_NR' when '16110' then 'EMP_LOC_NR' when '13320' then 'WAGE_LOC_MEUR' end
 group by 1 order by 1""").fetchall())
-print("activity dim dupes:", con.sql("select count(*)-count(distinct activity_code) from core.dim_activity_istat").fetchall())
+print("geo dim dupes:", con.sql("select count(*)-count(distinct geo) from core.dim_geo_istat").fetchall())
+print("cross-check ASIA local units/employed (ER, C divisions, total size) vs SBSREG:", con.sql("""
+with a as (select nace_code n, period_label p, indicator ind, value v from core.fact_annual where dataset='ASIAULP_6' and geo='ITD5' and size_class='TOTAL' and value is not null),
+s as (select nace_code n, period_label p, indicator ind, value v from core.fact_annual where dataset='SBSREG_1' and geo='ITD5' and value is not null)
+select a.ind, a.p, count(*) n, round(avg(abs(a.v-s.v)/nullif(s.v,0)),4) mean_rel, round(max(abs(a.v-s.v)/nullif(s.v,0)),4) max_rel
+from a join s on a.n=s.n and a.p=s.p and s.ind=case a.ind when 'LU' then '11210' else '16110' end where a.n in ('C') or (length(a.n)=2 and a.n between '10' and '33')
+group by 1,2 order by 1,2""").fetchall())
+print("activity dim:", con.sql("select count(*), count(distinct activity_code), count(label_en) from core.dim_activity_istat").fetchall(), "conflicting level/division:", con.sql("""select count(*) from (select activity_code from (select activity_code, level, eurostat_division_code from (select * from read_parquet('%s/data/processed/dim_activity_istat__ASIAULP_6.parquet') union select * from read_parquet('%s/data/processed/dim_activity_istat__SBSREG_1.parquet')) ) group by 1 having count(distinct level||coalesce(eurostat_division_code,''))>1)""" % (ROOT, ROOT)).fetchall())
 print("by adjustment:", con.sql("select adjustment,count(*) from core.fact_monthly where dataset='INDXPRODIND_1_6' group by 1").fetchall())

@@ -39,7 +39,7 @@ for fr, name in (("A", "annual"), ("Q", "quarterly")):
 def nuts21(c):
     return {"ITD": "ITH", "ITE": "ITI"}.get(c[:3], c[:3]) + c[3:]
 geo = pd.DataFrame([{"geo": k, "label_en": v, "nuts2021": nuts21(k),
-                     "is_aggregate_of_others": k == "ITDA"} for k, v in cl["ref_area"].items()])
+                     "parent_geo": "ITDA" if k in ("ITD10", "ITD20", "ITD1", "ITD2") else None} for k, v in cl["ref_area"].items()])
 geo.to_parquet(OUT / f"dim_geo_istat__{NAME}.parquet", index=False)
 pd.DataFrame([{"indicator": k, "label_en": v} for k, v in cl["data_type"].items()]).to_parquet(OUT / f"dim_indicator__istat_{NAME}.parquet", index=False)
 pd.DataFrame([{"nace_code": k, "label_en": v} for k, v in cl["section"].items()]).to_parquet(OUT / f"dim_section_istat__{NAME}.parquet", index=False)
