@@ -26,7 +26,8 @@ out.to_parquet(INTERIM, index=False)
 
 chk = pd.read_parquet(INTERIM)
 num = lambda s: pd.to_numeric(s, errors="coerce")
-dims = [c for c in df.columns if c in ("FREQ", "REF_AREA", "DATA_TYPE", "ADJUSTMENT", "ECON_ACTIVITY_NACE_2007", "TIME_PERIOD")]
+ATTR = ("DATAFLOW", "OBS_VALUE", "OBS_STATUS", "BASE_PER", "UNIT_MEAS", "UNIT_MULT")
+dims = [c for c in df.columns if c not in ATTR and not c.startswith(("NOTE_", "MOTE_"))]
 checks = {
     "rows_source_vs_interim": (n_raw_lines, len(chk)),
     "value_count": (int(num(df["OBS_VALUE"]).notna().sum()), int(num(chk["obs_value"]).notna().sum())),
@@ -38,8 +39,11 @@ report = {
     "raw_file": RAW.name,
     "rows": len(chk),
     "obs_status_counts": chk["obs_status"].value_counts().to_dict(),
+    "dimension_columns": [c.lower() for c in dims],
+    "attribute_distinct": {c.lower(): chk[c.lower()].replace("", None).dropna().unique().tolist()[:10] for c in ("UNIT_MEAS", "UNIT_MULT", "BASE_PER") if c.lower() in chk},
     "empty_values": int((df["OBS_VALUE"] == "").sum()),
     "period_range": [chk["time_period"].min(), chk["time_period"].max()],
+    "nonempty_columns": [c for c in chk.columns if (chk[c] != "").any()],
     "distinct": {c.lower(): int(df[c].nunique()) for c in dims},
     "checks": {k: {"expected": a, "actual": b, "ok": a == b} for k, (a, b) in checks.items()},
 }
