@@ -11,3 +11,7 @@ __pycache__/
 data/raw/*
 !data/raw/MANIFEST.md
 !data/raw/download_log.jsonl
+
+# Производные слои (пересобираются из raw скриптами scripts/etl)
+data/interim/
+data/processed/
