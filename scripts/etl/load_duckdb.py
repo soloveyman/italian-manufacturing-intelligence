@@ -9,13 +9,13 @@ DS = {"monthly": ["sts_inpr_m", "sts_intv_m"], "quarterly": ["sts_inlb_q"], "ann
 ALL = [d for v in DS.values() for d in v]
 for ds in ALL:
     con.execute(f"create or replace table interim.eurostat_{ds} as select * from read_parquet('{ROOT}/data/interim/eurostat__{ds}.parquet')")
-ISTAT = {"monthly": ["istat_INDXPRODIND_1_6", "istat_ORDFATT_9", "istat_ORDFATT_10"], "annual": ["istat_COE_REG"], "quarterly": ["istat_COE_REG"]}  # файлы processed вида fact_<freq>__<имя>.parquet
+ISTAT = {"monthly": ["istat_INDXPRODIND_1_6", "istat_ORDFATT_9", "istat_ORDFATT_10"], "annual": ["istat_COE_REG", "istat_SBSREG_1"], "quarterly": ["istat_COE_REG"]}  # файлы processed вида fact_<freq>__<имя>.parquet
 for fr, lst in DS.items():
     files = [f"fact_{fr}__eurostat_{ds}.parquet" for ds in lst] + [f"fact_{fr}__{n}.parquet" for n in ISTAT.get(fr, [])]
     con.execute(f"create or replace table core.fact_{fr} as " + " union all by name ".join(
         f"select * from read_parquet('{ROOT}/data/processed/{f}')" for f in files))
 con.execute("create or replace table core.dim_activity_istat as select distinct * from (" + " union all ".join(
-    f"select * from read_parquet('{ROOT}/data/processed/dim_activity_istat__{n[6:]}.parquet')" for n in ISTAT["monthly"]) + ")")
+    f"select * from read_parquet('{ROOT}/data/processed/dim_activity_istat__{n[6:]}.parquet')" for n in ISTAT["monthly"] + ["istat_SBSREG_1"]) + ")")
 con.execute(f"create or replace table core.dim_geo_istat as select * from read_parquet('{ROOT}/data/processed/dim_geo_istat__COE_REG.parquet')")
 con.execute(f"create or replace table core.dim_section_istat as select * from read_parquet('{ROOT}/data/processed/dim_section_istat__COE_REG.parquet')")
 import glob
@@ -39,5 +39,12 @@ print("cross-check turnover ISTAT (T, SCA) vs Eurostat NETTUR, C:", con.sql("""
 select count(*), round(max(abs(i.value-e.value)),2), round(avg(abs(i.value-e.value)),3)
 from core.fact_monthly i join core.fact_monthly e on i.period=e.period and i.adjustment=e.adjustment
 where i.dataset='ORDFATT_9' and i.market='T' and i.indicator='IND_TURN_21' and i.nace_code='C' and e.dataset='sts_intv_m' and e.nace_code='C' and i.adjustment='SCA'""").fetchall())
+print("cross-check SBSREG (ER, C-divisions, 2022-23) vs Eurostat sbs_r_nuts2021:", con.sql("""
+with i as (select a.eurostat_division_code nace, f.period_label p, f.indicator ind, f.value v from core.fact_annual f join core.dim_activity_istat a on a.activity_code=f.nace_code
+           where f.dataset='SBSREG_1' and f.geo='ITD5' and a.eurostat_division_code like 'C%' and f.value is not null),
+e as (select nace_code nace, period_label p, indicator ind, value v from core.fact_annual where dataset='sbs_r_nuts2021' and geo='ITH5' and value is not null)
+select i.ind, count(*) n, round(max(abs(i.v-(case i.ind when '13320' then e.v*1000 else e.v end))/nullif(i.v,0)),4) max_rel_diff
+from i join e on i.nace=e.nace and i.p=e.p and e.ind = case i.ind when '11210' then 'LOC_NR' when '16110' then 'EMP_LOC_NR' when '13320' then 'WAGE_LOC_MEUR' end
+group by 1 order by 1""").fetchall())
 print("activity dim dupes:", con.sql("select count(*)-count(distinct activity_code) from core.dim_activity_istat").fetchall())
 print("by adjustment:", con.sql("select adjustment,count(*) from core.fact_monthly where dataset='INDXPRODIND_1_6' group by 1").fetchall())
