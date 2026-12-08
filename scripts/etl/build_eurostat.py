@@ -23,11 +23,23 @@ df, meta = read_jsonstat(RAW)
 FREQ = df["freq"].iloc[0]
 assert df["freq"].nunique() == 1
 FREQ_NAME = {"M": "monthly", "Q": "quarterly", "A": "annual"}[FREQ]
-IND = "indic_bt" if "indic_bt" in df else "indic_sbs"
+IND = next((c for c in ("indic_bt", "indic_sbs") if c in df), None)
+# В наборах без измерения «показатель» он один и задаётся здесь (решение, не из источника)
+DEFAULT_IND = {
+    "lfst_r_lfe2en2": ("EMP_LFS", "Employed persons (Labour Force Survey)"),
+    "nama_10r_3empers": ("EMP_NA", "Employment (national accounts concept)"),
+    "nama_10r_3gva": ("GVA", "Gross value added"),
+}
+if IND is None:
+    code, label = DEFAULT_IND[DS]
+    df["indicator_"] = code
+    IND = "indicator_"
+    meta["labels"][IND] = {code: label}
 
 INTERIM = ROOT / f"data/interim/eurostat__{DS}.parquet"
 PROC = ROOT / f"data/processed/fact_{FREQ_NAME}__eurostat_{DS}.parquet"
 DIM = ROOT / f"data/processed/dim_nace_r2__eurostat_{DS}.parquet"
+DIMG = ROOT / f"data/processed/dim_geo__eurostat_{DS}.parquet"
 DIMI = ROOT / f"data/processed/dim_indicator__eurostat_{DS}.parquet"
 REPORT = ROOT / f"data/processed/reconciliation__eurostat_{DS}.json"
 
@@ -60,6 +72,9 @@ proc = pd.DataFrame({
     "unit": unit,
     "base_year": ("20" + base).astype("Int64"),
     "adjustment": df["s_adj"] if "s_adj" in df else None,
+    "sex": df["sex"] if "sex" in df else None,
+    "age": df["age"] if "age" in df else None,
+    "emp_status": df["wstatus"] if "wstatus" in df else None,
     "value": df["value"],
     "status": df["status"],
     "dl_date": interim["_dl_date"],
@@ -70,13 +85,14 @@ proc.to_csv(PROC.with_suffix(".csv"), index=False)
 
 dim = pd.DataFrame([{"nace_code": k, "label_en": v} for k, v in meta["labels"]["nace_r2"].items()])
 dim.to_parquet(DIM, index=False)
+pd.DataFrame([{"geo": k, "label_en": v} for k, v in meta["labels"]["geo"].items()]).to_parquet(DIMG, index=False)
 dimi = pd.DataFrame([{"indicator": k, "label_en": v} for k, v in meta["labels"][IND].items()])
 dimi.to_parquet(DIMI, index=False)
 
 # --- сверка: перечитываем файлы с диска и сравниваем с источником
 chk_i = pd.read_parquet(INTERIM)
 chk_p = pd.read_parquet(PROC)
-key = ["geo", "nace_code", "indicator", "adjustment", "period"]
+key = ["geo", "nace_code", "indicator", "unit", "adjustment", "sex", "age", "emp_status", "period"]
 checks = {
     "rows_source_vs_interim": (meta["n_rows"], len(chk_i)),
     "rows_source_vs_processed": (meta["n_rows"], len(chk_p)),
