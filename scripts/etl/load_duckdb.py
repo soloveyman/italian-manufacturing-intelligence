@@ -9,7 +9,7 @@ DS = {"monthly": ["sts_inpr_m", "sts_intv_m"], "quarterly": ["sts_inlb_q"], "ann
 ALL = [d for v in DS.values() for d in v]
 for ds in ALL:
     con.execute(f"create or replace table interim.eurostat_{ds} as select * from read_parquet('{ROOT}/data/interim/eurostat__{ds}.parquet')")
-ISTAT = {"monthly": ["istat_INDXPRODIND_1_6", "istat_ORDFATT_9", "istat_ORDFATT_10"], "annual": ["istat_COE_REG", "istat_SBSREG_1", "istat_ASIAUE1P_4", "istat_ASIAULP_6"], "quarterly": ["istat_COE_REG"]}  # файлы processed вида fact_<freq>__<имя>.parquet
+ISTAT = {"monthly": ["istat_INDXPRODIND_1_6", "istat_ORDFATT_9", "istat_ORDFATT_10"], "annual": ["istat_COE_REG", "istat_SBSREG_1", "istat_ASIAUE1P_4", "istat_ASIAULP_6", "istat_TNA1_1", "istat_TNA1_2", "istat_TNA1_5", "istat_OCCTSEC2010_1", "istat_OCCTSEC2010_2"], "quarterly": ["istat_COE_REG"]}  # файлы processed вида fact_<freq>__<имя>.parquet
 for fr, lst in DS.items():
     files = [f"fact_{fr}__eurostat_{ds}.parquet" for ds in lst] + [f"fact_{fr}__{n}.parquet" for n in ISTAT.get(fr, [])]
     con.execute(f"create or replace table core.fact_{fr} as " + " union all by name ".join(
@@ -19,6 +19,14 @@ con.execute("create or replace table core.dim_activity_istat as select activity_
 con.execute(f"""create or replace table core.dim_geo_istat as select distinct * from (
  select * from read_parquet('{ROOT}/data/processed/dim_geo_istat__COE_REG.parquet')
  union all select * from read_parquet('{ROOT}/data/processed/dim_geo_istat__ASIA.parquet'))""")
+con.execute(f"""create or replace table core.dim_geo_istat as select geo, any_value(label_en) label_en, max(nuts2021) nuts2021, max(parent_geo) parent_geo from (
+ select geo, label_en, nuts2021, parent_geo from core.dim_geo_istat
+ union all select geo, label_en, nuts2021, null from read_parquet('{ROOT}/data/processed/dim_geo_istat__ACCOUNTS.parquet')) group by geo""")
+for t, f in (("dim_industry_istat_a64", "dim_industry_istat_a64"), ("dim_edition_istat", "dim_edition_istat")):
+    con.execute(f"create or replace table core.{t} as select * from read_parquet('{ROOT}/data/processed/{f}.parquet')")
+con.execute("""create or replace view core.v_latest_edition as
+select * exclude (rn) from (select *, row_number() over (partition by dataset, geo, nace_code, indicator, period_label, unit, valuation, price_basis, nonfin_assets, employment_type, emp_status, size_class, legal_form, with_employees, sex, age
+   order by try_cast(substr(edition, 6) as int) desc nulls last) rn from core.fact_annual) where rn = 1""")
 con.execute(f"create or replace table core.dim_legal_form_istat as select * from read_parquet('{ROOT}/data/processed/dim_legal_form_istat.parquet')")
 con.execute(f"create or replace table core.dim_size_class_istat as select * from read_parquet('{ROOT}/data/processed/dim_size_class_istat.parquet')")
 con.execute(f"create or replace table core.dim_section_istat as select * from read_parquet('{ROOT}/data/processed/dim_section_istat__COE_REG.parquet')")
@@ -50,6 +58,14 @@ e as (select nace_code nace, period_label p, indicator ind, value v from core.fa
 select i.ind, count(*) n, round(max(abs(i.v-(case i.ind when '13320' then e.v*1000 else e.v end))/nullif(i.v,0)),4) max_rel_diff
 from i join e on i.nace=e.nace and i.p=e.p and e.ind = case i.ind when '11210' then 'LOC_NR' when '16110' then 'EMP_LOC_NR' when '13320' then 'WAGE_LOC_MEUR' end
 group by 1 order by 1""").fetchall())
+print("cross-check TNA1_1 B1G (V, latest edition) vs Eurostat nama_10r_3gva CP_MEUR (C, ER+prov):", con.sql("""
+select count(*) n, round(max(abs(i.value-e.value)),2) max_abs, round(max(abs(i.value-e.value)/e.value),5) max_rel
+from core.v_latest_edition i join core.dim_geo_istat g on g.geo=i.geo join core.fact_annual e on e.dataset='nama_10r_3gva' and e.geo=g.nuts2021 and e.nace_code=i.nace_code and e.period_label=i.period_label and e.unit='CP_MEUR'
+where i.dataset='TNA1_1' and i.valuation='V' and i.indicator='B1G_B_W2_S1' and i.nace_code='C' and e.value is not null""").fetchall())
+print("cross-check OCCT_2 PS total vs Eurostat nama_10r_3empers EMP (C):", con.sql("""
+select count(*) n, round(max(abs(i.value-e.value)),3) max_abs
+from core.v_latest_edition i join core.dim_geo_istat g on g.geo=i.geo join core.fact_annual e on e.dataset='nama_10r_3empers' and e.geo=g.nuts2021 and e.nace_code=i.nace_code and e.period_label=i.period_label and e.emp_status=i.emp_status
+where i.dataset='OCCTSEC2010_2' and i.indicator='PS' and i.nace_code='C' and e.value is not null""").fetchall())
 print("geo dim dupes:", con.sql("select count(*)-count(distinct geo) from core.dim_geo_istat").fetchall())
 print("cross-check ASIA local units/employed (ER, C divisions, total size) vs SBSREG:", con.sql("""
 with a as (select nace_code n, period_label p, indicator ind, value v from core.fact_annual where dataset='ASIAULP_6' and geo='ITD5' and size_class='TOTAL' and value is not null),
