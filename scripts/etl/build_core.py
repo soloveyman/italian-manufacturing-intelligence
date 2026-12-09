@@ -164,6 +164,31 @@ prov = con.execute("""select count(*) from (
    join (select s.indicator, o.nace_code, period_start, value v from core.fact_obs o join core.dim_series s using(series_key)
      where s.dataset='COE_PROV' and geo='ITD5') r using(indicator, nace_code, period_start)) where abs(d) > 1""").fetchone()
 check("сумма 9 провинций = итог ER (период×показатель×товар с расхождением)", "COE_PROV", 0.0, float(prov[0]))
+
+# --- справочник соответствия отраслей Банка Италии и подотраслей CPA (раздел C) ---
+con.execute("drop table if exists core.map_industry_bdi")
+con.execute("create table core.map_industry_bdi (bdi_label varchar, cpa_code varchar, match varchar, note varchar)")
+_MAP = [
+ ("Prodotti alimentari, bevande e tabacco", "CA", "exact", ""),
+ ("Prodotti tessili e dell’abbigliamento", "CB", "partial", "CB = текстиль+одежда+кожа; у Банка Италии кожа отдельной строкой"),
+ ("Pelli, accessori e calzature", "CB", "partial", "см. текстиль"),
+ ("Legno e prodotti in legno; carta e stampa", "CC", "exact", ""),
+ ("Coke e prodotti petroliferi raffinati", "CD", "exact", ""),
+ ("Sostanze e prodotti chimici", "CE", "exact", ""),
+ ("Articoli farm., chimico-medicinali e botanici", "CF", "exact", ""),
+ ("Gomma, materie plast., minerali non metal.", "CG", "exact", ""),
+ ("Metalli di base e prodotti in metallo", "CH", "exact", ""),
+ ("Computer, apparecchi elettronici e ottici", "CI", "exact", ""),
+ ("Apparecchi elettrici", "CJ", "exact", ""),
+ ("Macchinari e apparecchi n.c.a.", "CK", "exact", ""),
+ ("Mezzi di trasporto", "CL", "exact", ""),
+ ("Prodotti delle altre attività manifatturiere", "CM", "exact", ""),
+]
+con.executemany("insert into core.map_industry_bdi values (?,?,?,?)", _MAP)
+_unm = con.execute("""select distinct split_part(series_detail,'|',2) from core.dim_series
+  where dataset='BDI_ER_TRADE' and series_detail like 'sector|%'
+  and split_part(series_detail,'|',2) not in (select bdi_label from core.map_industry_bdi)""").fetchall()
+print("Отрасли Банка Италии без пары в разделе C (не промышленность или итоги):", sorted(x[0] for x in _unm))
 print("\nПокрытие (чего не хватает):")
 for r in con.execute("select dataset, coalesce(search_type,''), freq, expected_periods, missing_periods, in_core from core.v_coverage_summary where missing_periods>0 order by 1").fetchall(): print("  ", r)
 print("ИТОГ:", "всё сошлось" if ok else "ЕСТЬ РАСХОЖДЕНИЯ")
