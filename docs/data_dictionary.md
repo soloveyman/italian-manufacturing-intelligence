@@ -74,3 +74,15 @@ uv run python scripts/etl/load_duckdb.py              # база + печать 
 | ISTAT `SBSREG_1` | 2022–2023 | 22 региона | 115 кодов (до C10…C33, торговля по группам) |
 | ISTAT `ASIAUE1P_4`, `ASIAULP_6` | 2022–2024 | ЭР и 9 провинций | 329–333 кода, размер и правовая форма |
 | ISTAT `TNA1_1/2/5`, `OCCTSEC2010_1/2` | 2022–2024 (отрасли до 2023) | 139 территорий (регионы, провинции) | A*64 (C делится на 9 групп) |
+
+## Movimprese (InfoCamere)
+
+Таблицы DuckDB: `interim.movimprese` (как в источнике), `core.fact_movimprese` (длинный формат: source, dataset, geo = провинция, region, nace_code = секция+дивизион (например C29), classification = ATECO_2007 до 2025 и ATECO_2025 с 2026, freq A/Q, period, period_label, indicator = registered / active / registrations / cessations / balance, unit, legal_form, search_type, value), справочники `core.dim_geo_infocamere_movimprese` (регион, провинция, код ISTAT, NUTS 2021), `core.dim_division_infocamere_movimprese`, `core.dim_legal_form_infocamere_movimprese`. Покрытие: кварталы 2022-Q1…2026-Q3 и 2025 год (Trimestre = 0), `search_type = 'Totale imprese'`; плюс `search_type = 'Artigiane'` на 12 точках (2022-Q1…2023-Q4, 2024-Q1, 2024-Q4, 2025-Q4, 2026-Q3). Artigiane — подмножество Totale: суммировать без фильтра по `search_type` нельзя. Пересборка: `uv run python scripts/etl/build_movimprese.py`, затем `load_duckdb.py`.
+
+## Unioncamere ER: провинциальный опрос (`ucer_prov_survey`)
+
+Файл `data/processed/ucer_prov_survey.csv` (пересборка: `python scripts/etl/extract_ucer_prov.py`, нужен xlrd). Поля: file, file_period, period (YYYY-Qn), table (номер таблицы листа), title, scope (ER), block (пусто = всего, «di cui: ARTIGIANATO» = ремесленные, «SETTORI DI ATTIVITA'» для таблиц 26–28), row_label (название строки как в источнике), column (подпись столбца как в источнике, например «Totale imprese / aumento»), value, sheet, xl_row, xl_col, geo_istat (NUTS 2016: ITD51–ITD59 провинции, ITD5 итог ER; для Romagna и сочетаний пусто), segment. Данные: доли ответов предприятий (%), изменения (%), недели, загрузка мощностей.
+
+## Banca d'Italia: таблицы приложения (`bdi_er_tables`)
+
+Файл `data/interim/bdi_er_tables.csv` (пересборка: `python scripts/etl/extract_bdi_tables.py`). Поля: edition (год доклада), table (aX.Y), title, unit, header (шапка столбцов, сырой текст), context (секция/перенос подписи), row_label, col (порядковый номер столбца), ncols, raw (число как в PDF), value (число; None для «….», «-», «n.d.»). Ключ таблицы: edition + table + title.
