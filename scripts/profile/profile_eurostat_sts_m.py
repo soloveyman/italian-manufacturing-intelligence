@@ -1,4 +1,4 @@
-"""Профилирование качества: Eurostat месячные и квартальные ряды STS (sts_*_m, sts_*_q) из core.fact_monthly / fact_quarterly.
+"""Профилирование качества: Месячные и квартальные ряды: Eurostat STS (sts_*_m, sts_*_q) и ISTAT (INDXPRODIND_1_6, ORDFATT_9/10) из core.fact_monthly / fact_quarterly.
 
 Запуск: uv run python scripts/profile/profile_eurostat_sts_m.py sts_inpr_m
 Результат: печать + docs/profile/eurostat_<набор>.json. Только чтение базы.
@@ -16,21 +16,25 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 DS = sys.argv[1]
-TABLE = {"m": "monthly", "q": "quarterly"}[DS[-1]]
-GAP = {"m": 31, "q": 93}[DS[-1]]
+FREQ = "q" if DS.endswith("_q") else "m"
+TABLE = {"m": "monthly", "q": "quarterly"}[FREQ]
+GAP = {"m": 31, "q": 93}[FREQ]
 con = duckdb.connect(str(ROOT / "data/imi.duckdb"), read_only=True)
 df = con.execute(
-    "select nace_code, classification, indicator, unit, base_year, adjustment, period, value, status "
+    "select nace_code, classification, indicator, unit, market, base_year, adjustment, period, value, status "
     f"from core.fact_{TABLE} where dataset = ? and geo = 'IT'",
     [DS],
 ).df()
+# ISTAT: единицы нет, рынок — измерение ряда; пустые значения заменяем, иначе groupby их теряет
+df["unit"] = df.unit.fillna("")
+df["market"] = df.market.fillna("")
 out = {"dataset": DS, "rows": len(df)}
-key = ["nace_code", "indicator", "unit", "adjustment"]
+key = ["nace_code", "indicator", "unit", "market", "adjustment"]
 
 # 1. Структура и ключ
 out["dims"] = {
     c: sorted(df[c].dropna().unique().tolist())
-    for c in ("classification", "indicator", "unit", "adjustment")
+    for c in ("classification", "indicator", "unit", "market", "adjustment")
 }
 out["base_year"] = sorted(df.base_year.dropna().unique().tolist())
 out["period"] = [str(df.period.min().date()), str(df.period.max().date())]
@@ -83,12 +87,12 @@ mad = v.assign(a=(v.dlog - med).abs()).groupby(key).a.transform("median")
 v["rz"] = (v.dlog - med) / (1.4826 * mad.replace(0, np.nan))
 v["len"] = v.nace_code.str.len()
 v["level"] = np.where(
-    v.nace_code.str.fullmatch(r"C\d\d"),
+    v.nace_code.str.fullmatch(r"C?\d\d"),
     "div2",
     np.where(
-        v.nace_code.str.fullmatch(r"C\d{3}"),
+        v.nace_code.str.fullmatch(r"C?\d{3}"),
         "grp3",
-        np.where(v.nace_code.str.fullmatch(r"C\d{4}"), "cls4", "agg/other"),
+        np.where(v.nace_code.str.fullmatch(r"C?(?!00)\d{4}"), "cls4", "agg/other"),
     ),
 )
 o = v[v.rz.abs() > 6]
