@@ -82,3 +82,7 @@ uv run python scripts/etl/load_duckdb.py              # база + печать 
 ## Unioncamere ER: провинциальный опрос (`ucer_prov_survey`)
 
 Файл `data/processed/ucer_prov_survey.csv` (пересборка: `python scripts/etl/extract_ucer_prov.py`, нужен xlrd). Поля: file, file_period, period (YYYY-Qn), table (номер таблицы листа), title, scope (ER), block (пусто = всего, «di cui: ARTIGIANATO» = ремесленные, «SETTORI DI ATTIVITA'» для таблиц 26–28), row_label (название строки как в источнике), column (подпись столбца как в источнике, например «Totale imprese / aumento»), value, sheet, xl_row, xl_col, geo_istat (NUTS 2016: ITD51–ITD59 провинции, ITD5 итог ER; для Romagna и сочетаний пусто), segment. Данные: доли ответов предприятий (%), изменения (%), недели, загрузка мощностей.
+
+## Banca d'Italia: таблицы приложения (`bdi_er_tables`)
+
+Файл `data/interim/bdi_er_tables.csv` (пересборка: `python scripts/etl/extract_bdi_tables.py`). Поля: edition (год доклада), table (aX.Y), title, unit, header (шапка столбцов, сырой текст), context (секция/перенос подписи), row_label, col (порядковый номер столбца), ncols, raw (число как в PDF), value (число; None для «….», «-», «n.d.»). Ключ таблицы: edition + table + title.
