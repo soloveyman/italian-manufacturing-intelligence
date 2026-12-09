@@ -157,63 +157,78 @@
  ],
  "series_shorter_than_full": 78,
  "internal_gaps": 0,
+ "last_period_by_indicator": {
+  "PRD": "2026-09-01"
+ },
  "outliers_rz6_by_adj_level": [
   {
+   "indicator": "PRD",
    "adjustment": "CA",
    "level": "agg/other",
    "n": 18
   },
   {
+   "indicator": "PRD",
    "adjustment": "CA",
    "level": "cls4",
    "n": 163
   },
   {
+   "indicator": "PRD",
    "adjustment": "CA",
    "level": "div2",
    "n": 31
   },
   {
+   "indicator": "PRD",
    "adjustment": "CA",
    "level": "grp3",
    "n": 115
   },
   {
+   "indicator": "PRD",
    "adjustment": "NSA",
    "level": "agg/other",
    "n": 2
   },
   {
+   "indicator": "PRD",
    "adjustment": "NSA",
    "level": "cls4",
    "n": 105
   },
   {
+   "indicator": "PRD",
    "adjustment": "NSA",
    "level": "div2",
    "n": 6
   },
   {
+   "indicator": "PRD",
    "adjustment": "NSA",
    "level": "grp3",
    "n": 59
   },
   {
+   "indicator": "PRD",
    "adjustment": "SCA",
    "level": "agg/other",
    "n": 3
   },
   {
+   "indicator": "PRD",
    "adjustment": "SCA",
    "level": "cls4",
    "n": 23
   },
   {
+   "indicator": "PRD",
    "adjustment": "SCA",
    "level": "div2",
    "n": 2
   },
   {
+   "indicator": "PRD",
    "adjustment": "SCA",
    "level": "grp3",
    "n": 17
@@ -227,61 +242,73 @@
  },
  "max_abs_dlog_by_adj_level": [
   {
+   "indicator": "PRD",
    "adjustment": "CA",
    "level": "agg/other",
    "dlog": 0.87
   },
   {
+   "indicator": "PRD",
    "adjustment": "CA",
    "level": "cls4",
    "dlog": 6.03
   },
   {
+   "indicator": "PRD",
    "adjustment": "CA",
    "level": "div2",
    "dlog": 1.13
   },
   {
+   "indicator": "PRD",
    "adjustment": "CA",
    "level": "grp3",
    "dlog": 1.98
   },
   {
+   "indicator": "PRD",
    "adjustment": "NSA",
    "level": "agg/other",
    "dlog": 1.02
   },
   {
+   "indicator": "PRD",
    "adjustment": "NSA",
    "level": "cls4",
    "dlog": 6.03
   },
   {
+   "indicator": "PRD",
    "adjustment": "NSA",
    "level": "div2",
    "dlog": 1.36
   },
   {
+   "indicator": "PRD",
    "adjustment": "NSA",
    "level": "grp3",
    "dlog": 1.88
   },
   {
+   "indicator": "PRD",
    "adjustment": "SCA",
    "level": "agg/other",
    "dlog": 0.38
   },
   {
+   "indicator": "PRD",
    "adjustment": "SCA",
    "level": "cls4",
    "dlog": 1.71
   },
   {
+   "indicator": "PRD",
    "adjustment": "SCA",
    "level": "div2",
    "dlog": 0.26
   },
   {
+   "indicator": "PRD",
    "adjustment": "SCA",
    "level": "grp3",
    "dlog": 1.21
@@ -289,16 +316,19 @@
  ],
  "value_le_1": [
   {
+   "indicator": "PRD",
    "nace_code": "C1081",
    "adjustment": "CA",
    "n": 3
   },
   {
+   "indicator": "PRD",
    "nace_code": "C1081",
    "adjustment": "NSA",
    "n": 3
   },
   {
+   "indicator": "PRD",
    "nace_code": "C2341",
    "adjustment": "CA",
    "n": 1
@@ -306,36 +336,43 @@
  ],
  "value_ge_250": [
   {
+   "indicator": "PRD",
    "nace_code": "C103",
    "adjustment": "CA",
    "n": 1
   },
   {
+   "indicator": "PRD",
    "nace_code": "C103",
    "adjustment": "NSA",
    "n": 1
   },
   {
+   "indicator": "PRD",
    "nace_code": "C1039",
    "adjustment": "CA",
    "n": 4
   },
   {
+   "indicator": "PRD",
    "nace_code": "C1039",
    "adjustment": "NSA",
    "n": 4
   },
   {
+   "indicator": "PRD",
    "nace_code": "C1081",
    "adjustment": "CA",
    "n": 3
   },
   {
+   "indicator": "PRD",
    "nace_code": "C1081",
    "adjustment": "NSA",
    "n": 3
   },
   {
+   "indicator": "PRD",
    "nace_code": "C1394",
    "adjustment": "SCA",
    "n": 1
@@ -347,61 +384,73 @@
  ],
  "C_year_mean_by_adjustment": [
   {
+   "indicator": "PRD",
    "year": 2022,
    "CA": 100.72,
    "NSA": 99.97,
    "SCA": 100.3
   },
   {
+   "indicator": "PRD",
    "year": 2023,
    "CA": 99.03,
    "NSA": 97.86,
    "SCA": 98.64
   },
   {
+   "indicator": "PRD",
    "year": 2024,
    "CA": 94.83,
    "NSA": 94.72,
    "SCA": 94.48
   },
   {
+   "indicator": "PRD",
    "year": 2025,
    "CA": 94.19,
    "NSA": 93.39,
    "SCA": 93.72
   },
   {
+   "indicator": "PRD",
    "year": 2026,
    "CA": 94.23,
    "NSA": 93.88,
    "SCA": 93.77
   }
  ],
- "C_std_by_adjustment": {
-  "CA": 13.64,
-  "NSA": 14.09,
-  "SCA": 3.02
- },
+ "C_std_by_adjustment": [
+  {
+   "indicator": "PRD",
+   "CA": 13.64,
+   "NSA": 14.09,
+   "SCA": 3.02
+  }
+ ],
  "std_dlog_by_level_adj": [
   {
+   "indicator": "PRD",
    "level": "agg/other",
    "CA": 0.227,
    "NSA": 0.238,
    "SCA": 0.042
   },
   {
+   "indicator": "PRD",
    "level": "cls4",
    "CA": 0.384,
    "NSA": 0.393,
    "SCA": 0.108
   },
   {
+   "indicator": "PRD",
    "level": "div2",
    "CA": 0.284,
    "NSA": 0.299,
    "SCA": 0.042
   },
   {
+   "indicator": "PRD",
    "level": "grp3",
    "CA": 0.337,
    "NSA": 0.351,

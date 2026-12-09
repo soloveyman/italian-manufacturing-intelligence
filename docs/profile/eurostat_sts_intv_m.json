@@ -64,28 +64,36 @@
  ],
  "series_shorter_than_full": 0,
  "internal_gaps": 0,
+ "last_period_by_indicator": {
+  "NETTUR": "2026-09-01"
+ },
  "outliers_rz6_by_adj_level": [
   {
+   "indicator": "NETTUR",
    "adjustment": "CA",
    "level": "agg/other",
    "n": 6
   },
   {
+   "indicator": "NETTUR",
    "adjustment": "CA",
    "level": "div2",
    "n": 26
   },
   {
+   "indicator": "NETTUR",
    "adjustment": "NSA",
    "level": "agg/other",
    "n": 3
   },
   {
+   "indicator": "NETTUR",
    "adjustment": "NSA",
    "level": "div2",
    "n": 4
   },
   {
+   "indicator": "NETTUR",
    "adjustment": "SCA",
    "level": "div2",
    "n": 4
@@ -97,31 +105,37 @@
  },
  "max_abs_dlog_by_adj_level": [
   {
+   "indicator": "NETTUR",
    "adjustment": "CA",
    "level": "agg/other",
    "dlog": 0.83
   },
   {
+   "indicator": "NETTUR",
    "adjustment": "CA",
    "level": "div2",
    "dlog": 1.19
   },
   {
+   "indicator": "NETTUR",
    "adjustment": "NSA",
    "level": "agg/other",
    "dlog": 0.9
   },
   {
+   "indicator": "NETTUR",
    "adjustment": "NSA",
    "level": "div2",
    "dlog": 1.12
   },
   {
+   "indicator": "NETTUR",
    "adjustment": "SCA",
    "level": "agg/other",
    "dlog": 0.53
   },
   {
+   "indicator": "NETTUR",
    "adjustment": "SCA",
    "level": "div2",
    "dlog": 0.54
@@ -130,16 +144,19 @@
  "value_le_1": [],
  "value_ge_250": [
   {
+   "indicator": "NETTUR",
    "nace_code": "B09",
    "adjustment": "CA",
    "n": 8
   },
   {
+   "indicator": "NETTUR",
    "nace_code": "B09",
    "adjustment": "NSA",
    "n": 8
   },
   {
+   "indicator": "NETTUR",
    "nace_code": "B09",
    "adjustment": "SCA",
    "n": 10
@@ -151,49 +168,59 @@
  ],
  "C_year_mean_by_adjustment": [
   {
+   "indicator": "NETTUR",
    "year": 2022,
    "CA": 118.17,
    "NSA": 117.22,
    "SCA": 117.42
   },
   {
+   "indicator": "NETTUR",
    "year": 2023,
    "CA": 117.42,
    "NSA": 115.9,
    "SCA": 116.79
   },
   {
+   "indicator": "NETTUR",
    "year": 2024,
    "CA": 112.25,
    "NSA": 111.9,
    "SCA": 111.68
   },
   {
+   "indicator": "NETTUR",
    "year": 2025,
    "CA": 112.78,
    "NSA": 111.72,
    "SCA": 112.12
   },
   {
+   "indicator": "NETTUR",
    "year": 2026,
    "CA": 114.77,
    "NSA": 114.21,
    "SCA": 115.6
   }
  ],
- "C_std_by_adjustment": {
-  "CA": 13.4,
-  "NSA": 13.81,
-  "SCA": 3.19
- },
+ "C_std_by_adjustment": [
+  {
+   "indicator": "NETTUR",
+   "CA": 13.4,
+   "NSA": 13.81,
+   "SCA": 3.19
+  }
+ ],
  "std_dlog_by_level_adj": [
   {
+   "indicator": "NETTUR",
    "level": "agg/other",
    "CA": 0.225,
    "NSA": 0.234,
    "SCA": 0.06
   },
   {
+   "indicator": "NETTUR",
    "level": "div2",
    "CA": 0.27,
    "NSA": 0.279,

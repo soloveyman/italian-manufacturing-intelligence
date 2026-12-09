@@ -1,0 +1,766 @@
+{
+ "dataset": "sts_inlb_q",
+ "rows": 5790,
+ "dims": {
+  "classification": [
+   "NACE_R2"
+  ],
+  "indicator": [
+   "EMP",
+   "HW",
+   "WAGE"
+  ],
+  "unit": [
+   "I21"
+  ],
+  "adjustment": [
+   "CA",
+   "NSA",
+   "SCA"
+  ]
+ },
+ "base_year": [
+  2021
+ ],
+ "period": [
+  "2022-01-01",
+  "2026-07-01"
+ ],
+ "dup_keys": 0,
+ "series": 320,
+ "months": 19,
+ "grid_expected": 6080,
+ "grid_actual": 5790,
+ "null_values": 0,
+ "status_counts": {
+  "none": 3441,
+  "i": 2269,
+  "p": 80
+ },
+ "null_without_flag": 0,
+ "value_with_C_flag": 0,
+ "series_fully_empty": 0,
+ "series_partial": 242,
+ "empty_codes": [],
+ "partial_codes": [
+  "B/HW/I21/CA",
+  "B/HW/I21/NSA",
+  "B/HW/I21/SCA",
+  "B/WAGE/I21/CA",
+  "B/WAGE/I21/NSA",
+  "B/WAGE/I21/SCA",
+  "B-E36/HW/I21/CA",
+  "B-E36/HW/I21/NSA",
+  "B-E36/HW/I21/SCA",
+  "B-E36/WAGE/I21/CA",
+  "B-E36/WAGE/I21/NSA",
+  "B-E36/WAGE/I21/SCA",
+  "B06/HW/I21/CA",
+  "B06/HW/I21/NSA",
+  "B06/HW/I21/SCA",
+  "B06/WAGE/I21/CA",
+  "B06/WAGE/I21/NSA",
+  "B06/WAGE/I21/SCA",
+  "B07/EMP/I21/NSA",
+  "B07/EMP/I21/SCA",
+  "B07/HW/I21/CA",
+  "B07/HW/I21/NSA",
+  "B07/HW/I21/SCA",
+  "B07/WAGE/I21/CA",
+  "B07/WAGE/I21/NSA",
+  "B07/WAGE/I21/SCA",
+  "B08/HW/I21/CA",
+  "B08/HW/I21/NSA",
+  "B08/HW/I21/SCA",
+  "B08/WAGE/I21/CA",
+  "B08/WAGE/I21/NSA",
+  "B08/WAGE/I21/SCA",
+  "B09/HW/I21/CA",
+  "B09/HW/I21/NSA",
+  "B09/HW/I21/SCA",
+  "B09/WAGE/I21/CA",
+  "B09/WAGE/I21/NSA",
+  "B09/WAGE/I21/SCA",
+  "C/HW/I21/CA",
+  "C/HW/I21/NSA",
+  "C/HW/I21/SCA",
+  "C/WAGE/I21/CA",
+  "C/WAGE/I21/NSA",
+  "C/WAGE/I21/SCA",
+  "C10/HW/I21/CA",
+  "C10/HW/I21/NSA",
+  "C10/HW/I21/SCA",
+  "C10/WAGE/I21/CA",
+  "C10/WAGE/I21/NSA",
+  "C10/WAGE/I21/SCA",
+  "C11/HW/I21/CA",
+  "C11/HW/I21/NSA",
+  "C11/HW/I21/SCA",
+  "C11/WAGE/I21/CA",
+  "C11/WAGE/I21/NSA",
+  "C11/WAGE/I21/SCA",
+  "C12/HW/I21/CA",
+  "C12/HW/I21/NSA",
+  "C12/HW/I21/SCA",
+  "C12/WAGE/I21/CA",
+  "C12/WAGE/I21/NSA",
+  "C12/WAGE/I21/SCA",
+  "C13/HW/I21/CA",
+  "C13/HW/I21/NSA",
+  "C13/HW/I21/SCA",
+  "C13/WAGE/I21/CA",
+  "C13/WAGE/I21/NSA",
+  "C13/WAGE/I21/SCA",
+  "C14/HW/I21/CA",
+  "C14/HW/I21/NSA",
+  "C14/HW/I21/SCA",
+  "C14/WAGE/I21/CA",
+  "C14/WAGE/I21/NSA",
+  "C14/WAGE/I21/SCA",
+  "C15/HW/I21/CA",
+  "C15/HW/I21/NSA",
+  "C15/HW/I21/SCA",
+  "C15/WAGE/I21/CA",
+  "C15/WAGE/I21/NSA",
+  "C15/WAGE/I21/SCA",
+  "C16/HW/I21/CA",
+  "C16/HW/I21/NSA",
+  "C16/HW/I21/SCA",
+  "C16/WAGE/I21/CA",
+  "C16/WAGE/I21/NSA",
+  "C16/WAGE/I21/SCA",
+  "C17/HW/I21/CA",
+  "C17/HW/I21/NSA",
+  "C17/HW/I21/SCA",
+  "C17/WAGE/I21/CA",
+  "C17/WAGE/I21/NSA",
+  "C17/WAGE/I21/SCA",
+  "C18/HW/I21/CA",
+  "C18/HW/I21/NSA",
+  "C18/HW/I21/SCA",
+  "C18/WAGE/I21/CA",
+  "C18/WAGE/I21/NSA",
+  "C18/WAGE/I21/SCA",
+  "C19/HW/I21/CA",
+  "C19/HW/I21/NSA",
+  "C19/HW/I21/SCA",
+  "C19/WAGE/I21/CA",
+  "C19/WAGE/I21/NSA",
+  "C19/WAGE/I21/SCA",
+  "C20/HW/I21/CA",
+  "C20/HW/I21/NSA",
+  "C20/HW/I21/SCA",
+  "C20/WAGE/I21/CA",
+  "C20/WAGE/I21/NSA",
+  "C20/WAGE/I21/SCA",
+  "C21/HW/I21/CA",
+  "C21/HW/I21/NSA",
+  "C21/HW/I21/SCA",
+  "C21/WAGE/I21/CA",
+  "C21/WAGE/I21/NSA",
+  "C21/WAGE/I21/SCA",
+  "C22/HW/I21/CA",
+  "C22/HW/I21/NSA",
+  "C22/HW/I21/SCA",
+  "C22/WAGE/I21/CA",
+  "C22/WAGE/I21/NSA",
+  "C22/WAGE/I21/SCA",
+  "C23/HW/I21/CA",
+  "C23/HW/I21/NSA",
+  "C23/HW/I21/SCA",
+  "C23/WAGE/I21/CA",
+  "C23/WAGE/I21/NSA",
+  "C23/WAGE/I21/SCA",
+  "C24/HW/I21/CA",
+  "C24/HW/I21/NSA",
+  "C24/HW/I21/SCA",
+  "C24/WAGE/I21/CA",
+  "C24/WAGE/I21/NSA",
+  "C24/WAGE/I21/SCA",
+  "C25/HW/I21/CA",
+  "C25/HW/I21/NSA",
+  "C25/HW/I21/SCA",
+  "C25/WAGE/I21/CA",
+  "C25/WAGE/I21/NSA",
+  "C25/WAGE/I21/SCA",
+  "C26/HW/I21/CA",
+  "C26/HW/I21/NSA",
+  "C26/HW/I21/SCA",
+  "C26/WAGE/I21/CA",
+  "C26/WAGE/I21/NSA",
+  "C26/WAGE/I21/SCA",
+  "C27/HW/I21/CA",
+  "C27/HW/I21/NSA",
+  "C27/HW/I21/SCA",
+  "C27/WAGE/I21/CA",
+  "C27/WAGE/I21/NSA",
+  "C27/WAGE/I21/SCA",
+  "C28/HW/I21/CA",
+  "C28/HW/I21/NSA",
+  "C28/HW/I21/SCA",
+  "C28/WAGE/I21/CA",
+  "C28/WAGE/I21/NSA",
+  "C28/WAGE/I21/SCA",
+  "C29/HW/I21/CA",
+  "C29/HW/I21/NSA",
+  "C29/HW/I21/SCA",
+  "C29/WAGE/I21/CA",
+  "C29/WAGE/I21/NSA",
+  "C29/WAGE/I21/SCA",
+  "C30/HW/I21/CA",
+  "C30/HW/I21/NSA",
+  "C30/HW/I21/SCA",
+  "C30/WAGE/I21/CA",
+  "C30/WAGE/I21/NSA",
+  "C30/WAGE/I21/SCA",
+  "C31/HW/I21/CA",
+  "C31/HW/I21/NSA",
+  "C31/HW/I21/SCA",
+  "C31/WAGE/I21/CA",
+  "C31/WAGE/I21/NSA",
+  "C31/WAGE/I21/SCA",
+  "C32/HW/I21/CA",
+  "C32/HW/I21/NSA",
+  "C32/HW/I21/SCA",
+  "C32/WAGE/I21/CA",
+  "C32/WAGE/I21/NSA",
+  "C32/WAGE/I21/SCA",
+  "C33/HW/I21/CA",
+  "C33/HW/I21/NSA",
+  "C33/HW/I21/SCA",
+  "C33/WAGE/I21/CA",
+  "C33/WAGE/I21/NSA",
+  "C33/WAGE/I21/SCA",
+  "D/HW/I21/CA",
+  "D/HW/I21/NSA",
+  "D/HW/I21/SCA",
+  "D/WAGE/I21/CA",
+  "D/WAGE/I21/NSA",
+  "D/WAGE/I21/SCA",
+  "D35/HW/I21/CA",
+  "D35/HW/I21/NSA",
+  "D35/HW/I21/SCA",
+  "D35/WAGE/I21/CA",
+  "D35/WAGE/I21/NSA",
+  "D35/WAGE/I21/SCA",
+  "E36/HW/I21/CA",
+  "E36/HW/I21/NSA",
+  "E36/HW/I21/SCA",
+  "E36/WAGE/I21/CA",
+  "E36/WAGE/I21/NSA",
+  "E36/WAGE/I21/SCA",
+  "MIG_CAG/HW/I21/CA",
+  "MIG_CAG/HW/I21/NSA",
+  "MIG_CAG/HW/I21/SCA",
+  "MIG_CAG/WAGE/I21/CA",
+  "MIG_CAG/WAGE/I21/NSA",
+  "MIG_CAG/WAGE/I21/SCA",
+  "MIG_COG/HW/I21/CA",
+  "MIG_COG/HW/I21/NSA",
+  "MIG_COG/HW/I21/SCA",
+  "MIG_COG/WAGE/I21/CA",
+  "MIG_COG/WAGE/I21/NSA",
+  "MIG_COG/WAGE/I21/SCA",
+  "MIG_DCOG/HW/I21/CA",
+  "MIG_DCOG/HW/I21/NSA",
+  "MIG_DCOG/HW/I21/SCA",
+  "MIG_DCOG/WAGE/I21/CA",
+  "MIG_DCOG/WAGE/I21/NSA",
+  "MIG_DCOG/WAGE/I21/SCA",
+  "MIG_ING/HW/I21/CA",
+  "MIG_ING/HW/I21/NSA",
+  "MIG_ING/HW/I21/SCA",
+  "MIG_ING/WAGE/I21/CA",
+  "MIG_ING/WAGE/I21/NSA",
+  "MIG_ING/WAGE/I21/SCA",
+  "MIG_NDCOG/HW/I21/CA",
+  "MIG_NDCOG/HW/I21/NSA",
+  "MIG_NDCOG/HW/I21/SCA",
+  "MIG_NDCOG/WAGE/I21/CA",
+  "MIG_NDCOG/WAGE/I21/NSA",
+  "MIG_NDCOG/WAGE/I21/SCA",
+  "MIG_NRG/HW/I21/CA",
+  "MIG_NRG/HW/I21/NSA",
+  "MIG_NRG/HW/I21/SCA",
+  "MIG_NRG/WAGE/I21/CA",
+  "MIG_NRG/WAGE/I21/NSA",
+  "MIG_NRG/WAGE/I21/SCA"
+ ],
+ "flag_i_codes": [
+  "B",
+  "B-E36",
+  "B06",
+  "B07",
+  "B08",
+  "B09",
+  "C",
+  "C10",
+  "C11",
+  "C12",
+  "C13",
+  "C14",
+  "C15",
+  "C16",
+  "C17",
+  "C18",
+  "C19",
+  "C20",
+  "C21",
+  "C22",
+  "C23",
+  "C24",
+  "C25",
+  "C26",
+  "C27",
+  "C28",
+  "C29",
+  "C30",
+  "C31",
+  "C32",
+  "C33",
+  "D",
+  "D35",
+  "E36",
+  "MIG_CAG",
+  "MIG_COG",
+  "MIG_DCOG",
+  "MIG_ING",
+  "MIG_NDCOG",
+  "MIG_NRG"
+ ],
+ "depth_months_min_max": [
+  8,
+  19
+ ],
+ "series_shorter_than_full": 242,
+ "internal_gaps": 0,
+ "last_period_by_indicator": {
+  "EMP": "2026-07-01",
+  "HW": "2026-04-01",
+  "WAGE": "2026-04-01"
+ },
+ "outliers_rz6_by_adj_level": [
+  {
+   "indicator": "EMP",
+   "adjustment": "NSA",
+   "level": "agg/other",
+   "n": 3
+  },
+  {
+   "indicator": "EMP",
+   "adjustment": "SCA",
+   "level": "agg/other",
+   "n": 4
+  },
+  {
+   "indicator": "HW",
+   "adjustment": "CA",
+   "level": "agg/other",
+   "n": 1
+  },
+  {
+   "indicator": "HW",
+   "adjustment": "NSA",
+   "level": "agg/other",
+   "n": 1
+  },
+  {
+   "indicator": "HW",
+   "adjustment": "SCA",
+   "level": "agg/other",
+   "n": 3
+  },
+  {
+   "indicator": "HW",
+   "adjustment": "SCA",
+   "level": "div2",
+   "n": 2
+  },
+  {
+   "indicator": "WAGE",
+   "adjustment": "SCA",
+   "level": "agg/other",
+   "n": 1
+  }
+ ],
+ "rows_by_level_SCA": {
+  "agg/other": 860,
+  "div2": 1320
+ },
+ "max_abs_dlog_by_adj_level": [
+  {
+   "indicator": "EMP",
+   "adjustment": "NSA",
+   "level": "agg/other",
+   "dlog": 0.77
+  },
+  {
+   "indicator": "EMP",
+   "adjustment": "NSA",
+   "level": "div2",
+   "dlog": 0.13
+  },
+  {
+   "indicator": "EMP",
+   "adjustment": "SCA",
+   "level": "agg/other",
+   "dlog": 0.78
+  },
+  {
+   "indicator": "EMP",
+   "adjustment": "SCA",
+   "level": "div2",
+   "dlog": 0.14
+  },
+  {
+   "indicator": "HW",
+   "adjustment": "CA",
+   "level": "agg/other",
+   "dlog": 1.2
+  },
+  {
+   "indicator": "HW",
+   "adjustment": "CA",
+   "level": "div2",
+   "dlog": 0.23
+  },
+  {
+   "indicator": "HW",
+   "adjustment": "NSA",
+   "level": "agg/other",
+   "dlog": 1.2
+  },
+  {
+   "indicator": "HW",
+   "adjustment": "NSA",
+   "level": "div2",
+   "dlog": 0.23
+  },
+  {
+   "indicator": "HW",
+   "adjustment": "SCA",
+   "level": "agg/other",
+   "dlog": 1.22
+  },
+  {
+   "indicator": "HW",
+   "adjustment": "SCA",
+   "level": "div2",
+   "dlog": 0.14
+  },
+  {
+   "indicator": "WAGE",
+   "adjustment": "CA",
+   "level": "agg/other",
+   "dlog": Infinity
+  },
+  {
+   "indicator": "WAGE",
+   "adjustment": "CA",
+   "level": "div2",
+   "dlog": 0.33
+  },
+  {
+   "indicator": "WAGE",
+   "adjustment": "NSA",
+   "level": "agg/other",
+   "dlog": Infinity
+  },
+  {
+   "indicator": "WAGE",
+   "adjustment": "NSA",
+   "level": "div2",
+   "dlog": 0.33
+  },
+  {
+   "indicator": "WAGE",
+   "adjustment": "SCA",
+   "level": "agg/other",
+   "dlog": Infinity
+  },
+  {
+   "indicator": "WAGE",
+   "adjustment": "SCA",
+   "level": "div2",
+   "dlog": 0.07
+  }
+ ],
+ "value_le_1": [
+  {
+   "indicator": "EMP",
+   "nace_code": "B07",
+   "adjustment": "NSA",
+   "n": 9
+  },
+  {
+   "indicator": "EMP",
+   "nace_code": "B07",
+   "adjustment": "SCA",
+   "n": 9
+  },
+  {
+   "indicator": "WAGE",
+   "nace_code": "B07",
+   "adjustment": "CA",
+   "n": 6
+  },
+  {
+   "indicator": "WAGE",
+   "nace_code": "B07",
+   "adjustment": "NSA",
+   "n": 6
+  },
+  {
+   "indicator": "WAGE",
+   "nace_code": "B07",
+   "adjustment": "SCA",
+   "n": 6
+  }
+ ],
+ "value_ge_250": [
+  {
+   "indicator": "EMP",
+   "nace_code": "B09",
+   "adjustment": "NSA",
+   "n": 2
+  },
+  {
+   "indicator": "EMP",
+   "nace_code": "B09",
+   "adjustment": "SCA",
+   "n": 2
+  },
+  {
+   "indicator": "HW",
+   "nace_code": "B09",
+   "adjustment": "CA",
+   "n": 2
+  },
+  {
+   "indicator": "HW",
+   "nace_code": "B09",
+   "adjustment": "NSA",
+   "n": 2
+  },
+  {
+   "indicator": "HW",
+   "nace_code": "B09",
+   "adjustment": "SCA",
+   "n": 2
+  },
+  {
+   "indicator": "WAGE",
+   "nace_code": "B09",
+   "adjustment": "CA",
+   "n": 2
+  },
+  {
+   "indicator": "WAGE",
+   "nace_code": "B09",
+   "adjustment": "NSA",
+   "n": 2
+  },
+  {
+   "indicator": "WAGE",
+   "nace_code": "B09",
+   "adjustment": "SCA",
+   "n": 2
+  }
+ ],
+ "value_min_max": [
+  0.0,
+  405.6
+ ],
+ "C_year_mean_by_adjustment": [
+  {
+   "indicator": "EMP",
+   "year": 2022,
+   "CA": NaN,
+   "NSA": 101.65,
+   "SCA": 101.68
+  },
+  {
+   "indicator": "EMP",
+   "year": 2023,
+   "CA": NaN,
+   "NSA": 102.92,
+   "SCA": 102.95
+  },
+  {
+   "indicator": "EMP",
+   "year": 2024,
+   "CA": NaN,
+   "NSA": 103.32,
+   "SCA": 103.32
+  },
+  {
+   "indicator": "EMP",
+   "year": 2025,
+   "CA": NaN,
+   "NSA": 103.28,
+   "SCA": 103.28
+  },
+  {
+   "indicator": "EMP",
+   "year": 2026,
+   "CA": NaN,
+   "NSA": 103.8,
+   "SCA": 103.83
+  },
+  {
+   "indicator": "HW",
+   "year": 2022,
+   "CA": 102.72,
+   "NSA": 101.9,
+   "SCA": 102.78
+  },
+  {
+   "indicator": "HW",
+   "year": 2023,
+   "CA": 104.57,
+   "NSA": 103.15,
+   "SCA": 104.62
+  },
+  {
+   "indicator": "HW",
+   "year": 2024,
+   "CA": 103.92,
+   "NSA": 103.45,
+   "SCA": 103.92
+  },
+  {
+   "indicator": "HW",
+   "year": 2025,
+   "CA": 103.95,
+   "NSA": 102.82,
+   "SCA": 104.0
+  },
+  {
+   "indicator": "HW",
+   "year": 2026,
+   "CA": 107.65,
+   "NSA": 106.5,
+   "SCA": 104.1
+  },
+  {
+   "indicator": "WAGE",
+   "year": 2022,
+   "CA": 105.98,
+   "NSA": 105.65,
+   "SCA": 105.9
+  },
+  {
+   "indicator": "WAGE",
+   "year": 2023,
+   "CA": 111.85,
+   "NSA": 111.3,
+   "SCA": 111.78
+  },
+  {
+   "indicator": "WAGE",
+   "year": 2024,
+   "CA": 116.62,
+   "NSA": 116.4,
+   "SCA": 116.55
+  },
+  {
+   "indicator": "WAGE",
+   "year": 2025,
+   "CA": 120.05,
+   "NSA": 119.58,
+   "SCA": 120.0
+  },
+  {
+   "indicator": "WAGE",
+   "year": 2026,
+   "CA": 117.3,
+   "NSA": 116.9,
+   "SCA": 123.0
+  }
+ ],
+ "C_std_by_adjustment": [
+  {
+   "indicator": "EMP",
+   "CA": NaN,
+   "NSA": 0.78,
+   "SCA": 0.76
+  },
+  {
+   "indicator": "HW",
+   "CA": 4.8,
+   "NSA": 4.8,
+   "SCA": 0.89
+  },
+  {
+   "indicator": "WAGE",
+   "CA": 13.23,
+   "NSA": 13.09,
+   "SCA": 6.11
+  }
+ ],
+ "std_dlog_by_level_adj": [
+  {
+   "indicator": "EMP",
+   "level": "agg/other",
+   "CA": NaN,
+   "NSA": 0.055,
+   "SCA": 0.055
+  },
+  {
+   "indicator": "EMP",
+   "level": "div2",
+   "CA": NaN,
+   "NSA": 0.033,
+   "SCA": 0.028
+  },
+  {
+   "indicator": "HW",
+   "level": "agg/other",
+   "CA": 0.139,
+   "NSA": 0.139,
+   "SCA": 0.112
+  },
+  {
+   "indicator": "HW",
+   "level": "div2",
+   "CA": 0.083,
+   "NSA": 0.082,
+   "SCA": 0.021
+  },
+  {
+   "indicator": "WAGE",
+   "level": "agg/other",
+   "CA": NaN,
+   "NSA": NaN,
+   "SCA": NaN
+  },
+  {
+   "indicator": "WAGE",
+   "level": "div2",
+   "CA": 0.175,
+   "NSA": 0.174,
+   "SCA": 0.015
+  }
+ ],
+ "codes_by_level": {
+  "agg/other": 16,
+  "div2": 24
+ },
+ "non_C_codes": [
+  "B",
+  "B-E36",
+  "B06",
+  "B07",
+  "B08",
+  "B09",
+  "D",
+  "D35",
+  "E36",
+  "MIG_CAG",
+  "MIG_COG",
+  "MIG_DCOG",
+  "MIG_ING",
+  "MIG_NDCOG",
+  "MIG_NRG"
+ ]
+}

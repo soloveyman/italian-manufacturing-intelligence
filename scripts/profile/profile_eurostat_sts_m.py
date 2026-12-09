@@ -1,4 +1,4 @@
-"""Профилирование качества: Eurostat месячные ряды (sts_inpr_m, sts_intv_m) из core.fact_monthly.
+"""Профилирование качества: Eurostat месячные и квартальные ряды STS (sts_*_m, sts_*_q) из core.fact_monthly / fact_quarterly.
 
 Запуск: uv run python scripts/profile/profile_eurostat_sts_m.py sts_inpr_m
 Результат: печать + docs/profile/eurostat_<набор>.json. Только чтение базы.
@@ -16,10 +16,12 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 DS = sys.argv[1]
+TABLE = {"m": "monthly", "q": "quarterly"}[DS[-1]]
+GAP = {"m": 31, "q": 93}[DS[-1]]
 con = duckdb.connect(str(ROOT / "data/imi.duckdb"), read_only=True)
 df = con.execute(
     "select nace_code, classification, indicator, unit, base_year, adjustment, period, value, status "
-    "from core.fact_monthly where dataset = ? and geo = 'IT'",
+    f"from core.fact_{TABLE} where dataset = ? and geo = 'IT'",
     [DS],
 ).df()
 out = {"dataset": DS, "rows": len(df)}
@@ -67,7 +69,12 @@ d = v.groupby(key).period.agg(["min", "max", "count"])
 out["depth_months_min_max"] = [int(d["count"].min()), int(d["count"].max())]
 out["series_shorter_than_full"] = int((d["count"] < n_per).sum())
 v["gap_days"] = v.groupby(key).period.diff().dt.days
-out["internal_gaps"] = int((v.gap_days > 31).sum())
+out["internal_gaps"] = int((v.gap_days > GAP).sum())
+
+out["last_period_by_indicator"] = {
+    k: str(x.date())
+    for k, x in df.dropna(subset=["value"]).groupby("indicator").period.max().items()
+}
 
 # 4. Выбросы: |робастный z| > 6 изменения log(value) м/м внутри ряда (MAD)
 v["dlog"] = v.groupby(key).value.transform(lambda x: np.log(x).diff())
@@ -86,7 +93,7 @@ v["level"] = np.where(
 )
 o = v[v.rz.abs() > 6]
 out["outliers_rz6_by_adj_level"] = (
-    o.groupby(["adjustment", "level"])
+    o.groupby(["indicator", "adjustment", "level"])
     .size()
     .rename("n")
     .reset_index()
@@ -94,14 +101,14 @@ out["outliers_rz6_by_adj_level"] = (
 )
 out["rows_by_level_SCA"] = v[v.adjustment == "SCA"].groupby("level").size().to_dict()
 out["max_abs_dlog_by_adj_level"] = (
-    v.groupby(["adjustment", "level"])
+    v.groupby(["indicator", "adjustment", "level"])
     .dlog.apply(lambda x: round(float(x.abs().max()), 2))
     .reset_index()
     .to_dict("records")
 )
 out["value_le_1"] = (
     v[v.value <= 1]
-    .groupby(["nace_code", "adjustment"])
+    .groupby(["indicator", "nace_code", "adjustment"])
     .size()
     .rename("n")
     .reset_index()
@@ -109,7 +116,7 @@ out["value_le_1"] = (
 )
 out["value_ge_250"] = (
     v[v.value >= 250]
-    .groupby(["nace_code", "adjustment"])
+    .groupby(["indicator", "nace_code", "adjustment"])
     .size()
     .rename("n")
     .reset_index()
@@ -121,14 +128,28 @@ out["value_min_max"] = [float(v.value.min()), float(v.value.max())]
 c = (
     v[v.nace_code == "C"]
     .assign(year=lambda x: x.period.dt.year)
-    .pivot_table(index="year", columns="adjustment", values="value", aggfunc="mean")
+    .pivot_table(
+        index=["indicator", "year"],
+        columns="adjustment",
+        values="value",
+        aggfunc="mean",
+    )
     .round(2)
 )
 out["C_year_mean_by_adjustment"] = c.reset_index().to_dict("records")
-piv = v[v.nace_code == "C"].pivot(index="period", columns="adjustment", values="value")
-out["C_std_by_adjustment"] = piv.std().round(2).to_dict()
+piv = v[v.nace_code == "C"].pivot_table(
+    index=["indicator", "period"], columns="adjustment", values="value"
+)
+out["C_std_by_adjustment"] = (
+    piv.groupby("indicator").std().round(2).reset_index().to_dict("records")
+)
 # сглаженность SCA против NSA на всех рядах: отношение std(dlog)
-sd = v.groupby(["adjustment", "level"]).dlog.std().unstack(0).round(3)
+sd = (
+    v.groupby(["indicator", "adjustment", "level"])
+    .dlog.std()
+    .unstack("adjustment")
+    .round(3)
+)
 out["std_dlog_by_level_adj"] = sd.reset_index().to_dict("records")
 
 # 6. Иерархия и классификация
