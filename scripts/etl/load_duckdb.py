@@ -79,3 +79,15 @@ from a join s on a.n=s.n and a.p=s.p and s.ind=case a.ind when 'LU' then '11210'
 group by 1,2 order by 1,2""").fetchall())
 print("activity dim:", con.sql("select count(*), count(distinct activity_code), count(label_en) from core.dim_activity_istat").fetchall(), "conflicting level/division:", con.sql("""select count(*) from (select activity_code from (select activity_code, level, eurostat_division_code from (select * from read_parquet('%s/data/processed/dim_activity_istat__ASIAULP_6.parquet') union select * from read_parquet('%s/data/processed/dim_activity_istat__SBSREG_1.parquet')) ) group by 1 having count(distinct level||coalesce(eurostat_division_code,''))>1)""" % (ROOT, ROOT)).fetchall())
 print("by adjustment:", con.sql("select adjustment,count(*) from core.fact_monthly where dataset='INDXPRODIND_1_6' group by 1").fetchall())
+
+# --- Movimprese (InfoCamere): отдельная таблица (свои измерения: регион, форма собственности, тип поиска), не смешиваем с общими фактами ---
+con.execute(f"create or replace table interim.movimprese as select * from read_parquet('{ROOT}/data/interim/movimprese__all.parquet')")
+con.execute(f"""create or replace table core.fact_movimprese as
+ select * from read_parquet('{ROOT}/data/processed/fact_quarterly__infocamere_MOVIMPRESE.parquet')
+ union all by name select * from read_parquet('{ROOT}/data/processed/fact_annual__infocamere_MOVIMPRESE.parquet')""")
+for n in ("dim_division_infocamere", "dim_geo_infocamere", "dim_legal_form_infocamere"):
+    con.execute(f"create or replace table core.{n}_movimprese as select * from read_parquet('{ROOT}/data/processed/{n}__MOVIMPRESE.parquet')")
+print("movimprese:", con.sql("select count(*), count(distinct period_label), count(distinct geo), sum(case when indicator='balance' then value end) from core.fact_movimprese").fetchall(),
+      "interim rows:", con.sql("select count(*) from interim.movimprese").fetchall(),
+      "provinces without ISTAT code:", con.sql("select count(*) from core.dim_geo_infocamere_movimprese where geo_istat is null").fetchall(),
+      "ER 2026-Q3 active (все секции):", con.sql("select sum(value) from core.fact_movimprese where region='EMILIA ROMAGNA' and period_label='2026-Q3' and indicator='active'").fetchall())

@@ -58,7 +58,17 @@ for fr, name in (("A", "annual"), ("Q", "quarterly")):
     # CSV не пишем: квартальный CSV ~400 МБ, источник истины — Parquet
 dim = df[["section_code", "division_code", "nace_code", "division_label", "classification"]].drop_duplicates().sort_values(["classification", "nace_code"])
 dim.to_parquet(OUT_P / "dim_division_infocamere__MOVIMPRESE.parquet", index=False)
-df[["Regione", "Provincia"]].drop_duplicates().sort_values(["Regione", "Provincia"]).rename(columns={"Regione": "region", "Provincia": "province"}).to_parquet(OUT_P / "dim_geo_infocamere__MOVIMPRESE.parquet", index=False)
+# коды ISTAT (NUTS 2016) для провинций берём из JSON-stat провинциального экспорта (он содержит названия и коды), сопоставление по нормализованному имени + явные алиасы
+import unicodedata
+norm = lambda x: re.sub(r"[^A-Z]", "", unicodedata.normalize("NFKD", x).encode("ascii", "ignore").decode().upper())
+labels = json.loads(next((ROOT / "data/raw/istat").glob("COE_PROV__QEV__*.json")).read_text())["dimension"]["REF_AREA"]["category"]["label"]
+istat = {norm(v): k for k, v in labels.items() if len(k) == 5 and k != "ITC20"}
+ALIAS = {"FORLICESENA": "ITD58", "REGGIOEMILIA": "ITD53", "MONZAEBRIANZA": "IT108", "VERBANIA": "ITC14", "BOLZANO": "ITD10", "AOSTA": "ITC20"}
+geo = df[["Regione", "Provincia"]].drop_duplicates().sort_values(["Regione", "Provincia"]).rename(columns={"Regione": "region", "Provincia": "province"})
+geo["geo_istat"] = geo["province"].map(lambda x: ALIAS.get(norm(x)) or istat.get(norm(x)))
+geo["nuts2021"] = geo["geo_istat"].map(lambda c: None if c is None else {"ITD": "ITH", "ITE": "ITI"}.get(c[:3], c[:3]) + c[3:])
+unmatched = geo[geo["geo_istat"].isna()]["province"].tolist()
+geo.to_parquet(OUT_P / "dim_geo_infocamere__MOVIMPRESE.parquet", index=False)
 df[["Forma giuridica"]].drop_duplicates().rename(columns={"Forma giuridica": "legal_form"}).to_parquet(OUT_P / "dim_legal_form_infocamere__MOVIMPRESE.parquet", index=False)
 
 chk = pd.concat([pd.read_parquet(OUT_P / f"fact_{n}__infocamere_MOVIMPRESE.parquet") for n in ("annual", "quarterly")])
@@ -73,7 +83,7 @@ checks = {
     "saldo_eq_isc_minus_cess": (0, saldo_bad),
     **{f"sum_{NUM_k}": (raw_sums[src], int(proc_sums[NUM_k])) for src, NUM_k in NUM.items()},
 }
-report = {"rows_interim": len(df), "periods": sorted(df["period_label"].unique()), "provinces": int(df["Provincia"].nunique()),
+report = {"provinces_without_istat_code": unmatched, "rows_interim": len(df), "periods": sorted(df["period_label"].unique()), "provinces": int(df["Provincia"].nunique()),
           "checks": {k: {"expected": a, "actual": b, "ok": a == b} for k, (a, b) in checks.items()}}
 (OUT_P / "reconciliation__infocamere_MOVIMPRESE.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
 print(json.dumps(report, ensure_ascii=False, indent=1))

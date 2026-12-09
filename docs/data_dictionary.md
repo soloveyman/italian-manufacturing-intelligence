@@ -74,3 +74,7 @@ uv run python scripts/etl/load_duckdb.py              # база + печать 
 | ISTAT `SBSREG_1` | 2022–2023 | 22 региона | 115 кодов (до C10…C33, торговля по группам) |
 | ISTAT `ASIAUE1P_4`, `ASIAULP_6` | 2022–2024 | ЭР и 9 провинций | 329–333 кода, размер и правовая форма |
 | ISTAT `TNA1_1/2/5`, `OCCTSEC2010_1/2` | 2022–2024 (отрасли до 2023) | 139 территорий (регионы, провинции) | A*64 (C делится на 9 групп) |
+
+## Movimprese (InfoCamere)
+
+Таблицы DuckDB: `interim.movimprese` (как в источнике), `core.fact_movimprese` (длинный формат: source, dataset, geo = провинция, region, nace_code = секция+дивизион (например C29), classification = ATECO_2007 до 2025 и ATECO_2025 с 2026, freq A/Q, period, period_label, indicator = registered / active / registrations / cessations / balance, unit, legal_form, search_type, value), справочники `core.dim_geo_infocamere_movimprese` (регион, провинция, код ISTAT, NUTS 2021), `core.dim_division_infocamere_movimprese`, `core.dim_legal_form_infocamere_movimprese`. Покрытие: кварталы 2022-Q1…2026-Q3 и 2025 год (Trimestre = 0), Totale imprese. Пересборка: `uv run python scripts/etl/build_movimprese.py`, затем `load_duckdb.py`.
