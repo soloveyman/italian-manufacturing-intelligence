@@ -1,0 +1,1228 @@
+{
+ "datasets": {
+  "OCCTSEC2010_1": {
+   "rows": 70976,
+   "geos": 32,
+   "codes": 42,
+   "editions": [
+    "2025M1",
+    "2025M12",
+    "2025M6"
+   ],
+   "dup_keys_with_edition": 0,
+   "null_values": 0,
+   "zero_values": 3531,
+   "negative_values": 0,
+   "rows_by_year_edition": [
+    {
+     "y": 2022,
+     "edition": "2025M1",
+     "n": 16448
+    },
+    {
+     "y": 2022,
+     "edition": "2025M12",
+     "n": 16448
+    },
+    {
+     "y": 2022,
+     "edition": "2025M6",
+     "n": 16448
+    },
+    {
+     "y": 2023,
+     "edition": "2025M1",
+     "n": 1728
+    },
+    {
+     "y": 2023,
+     "edition": "2025M12",
+     "n": 16448
+    },
+    {
+     "y": 2023,
+     "edition": "2025M6",
+     "n": 1728
+    },
+    {
+     "y": 2024,
+     "edition": "2025M12",
+     "n": 1728
+    }
+   ],
+   "latest_edition": "2025M12",
+   "keys_in_earlier_not_in_latest": 0,
+   "keys_only_in_latest": 16448,
+   "revisions": {
+    "2025M1->2025M6": {
+     "pairs": 17285,
+     "changed": 8225,
+     "gt_0.1pct": 3937,
+     "gt_1pct": 529,
+     "gt_5pct": 73,
+     "max_rel": 1.0,
+     "median_rel_changed": 0.00092
+    },
+    "2025M6->2025M12": {
+     "pairs": 17287,
+     "changed": 1626,
+     "gt_0.1pct": 1584,
+     "gt_1pct": 1108,
+     "gt_5pct": 215,
+     "max_rel": 0.4286,
+     "median_rel_changed": 0.01819
+    },
+    "2025M1->2025M12": {
+     "pairs": 17285,
+     "changed": 8508,
+     "gt_0.1pct": 4552,
+     "gt_1pct": 1552,
+     "gt_5pct": 279,
+     "max_rel": 1.0,
+     "median_rel_changed": 0.00117
+    }
+   },
+   "ER_C_by_edition": [
+    {
+     "indicator": "FT",
+     "unit": "THS_FTE",
+     "valuation": "",
+     "price_basis": "",
+     "nonfin_assets": "",
+     "employment_type": "TOT",
+     "emp_status": "EMP",
+     "y": 2022,
+     "2025M1": 408.5,
+     "2025M12": 411.2,
+     "2025M6": 411.2
+    },
+    {
+     "indicator": "FT",
+     "unit": "THS_FTE",
+     "valuation": "",
+     "price_basis": "",
+     "nonfin_assets": "",
+     "employment_type": "TOT",
+     "emp_status": "EMP",
+     "y": 2023,
+     "2025M1": NaN,
+     "2025M12": 424.6,
+     "2025M6": NaN
+    },
+    {
+     "indicator": "FT",
+     "unit": "THS_FTE",
+     "valuation": "",
+     "price_basis": "",
+     "nonfin_assets": "",
+     "employment_type": "TOT",
+     "emp_status": "SAL",
+     "y": 2022,
+     "2025M1": 367.7,
+     "2025M12": 370.4,
+     "2025M6": 370.4
+    },
+    {
+     "indicator": "FT",
+     "unit": "THS_FTE",
+     "valuation": "",
+     "price_basis": "",
+     "nonfin_assets": "",
+     "employment_type": "TOT",
+     "emp_status": "SAL",
+     "y": 2023,
+     "2025M1": NaN,
+     "2025M12": 383.5,
+     "2025M6": NaN
+    },
+    {
+     "indicator": "FT",
+     "unit": "THS_FTE",
+     "valuation": "",
+     "price_basis": "",
+     "nonfin_assets": "",
+     "employment_type": "TOT",
+     "emp_status": "SELF",
+     "y": 2022,
+     "2025M1": 40.8,
+     "2025M12": 40.8,
+     "2025M6": 40.8
+    },
+    {
+     "indicator": "FT",
+     "unit": "THS_FTE",
+     "valuation": "",
+     "price_basis": "",
+     "nonfin_assets": "",
+     "employment_type": "TOT",
+     "emp_status": "SELF",
+     "y": 2023,
+     "2025M1": NaN,
+     "2025M12": 41.1,
+     "2025M6": NaN
+    },
+    {
+     "indicator": "HW",
+     "unit": "THS_HOURS",
+     "valuation": "",
+     "price_basis": "",
+     "nonfin_assets": "",
+     "employment_type": "TOT",
+     "emp_status": "EMP",
+     "y": 2022,
+     "2025M1": 827382.2,
+     "2025M12": 832909.4,
+     "2025M6": 832909.4
+    },
+    {
+     "indicator": "HW",
+     "unit": "THS_HOURS",
+     "valuation": "",
+     "price_basis": "",
+     "nonfin_assets": "",
+     "employment_type": "TOT",
+     "emp_status": "EMP",
+     "y": 2023,
+     "2025M1": NaN,
+     "2025M12": 859260.0,
+     "2025M6": NaN
+    },
+    {
+     "indicator": "HW",
+     "unit": "THS_HOURS",
+     "valuation": "",
+     "price_basis": "",
+     "nonfin_assets": "",
+     "employment_type": "TOT",
+     "emp_status": "SAL",
+     "y": 2022,
+     "2025M1": 749739.2,
+     "2025M12": 755276.4,
+     "2025M6": 755276.4
+    },
+    {
+     "indicator": "HW",
+     "unit": "THS_HOURS",
+     "valuation": "",
+     "price_basis": "",
+     "nonfin_assets": "",
+     "employment_type": "TOT",
+     "emp_status": "SAL",
+     "y": 2023,
+     "2025M1": NaN,
+     "2025M12": 782891.1,
+     "2025M6": NaN
+    },
+    {
+     "indicator": "HW",
+     "unit": "THS_HOURS",
+     "valuation": "",
+     "price_basis": "",
+     "nonfin_assets": "",
+     "employment_type": "TOT",
+     "emp_status": "SELF",
+     "y": 2022,
+     "2025M1": 77643.0,
+     "2025M12": 77633.0,
+     "2025M6": 77633.0
+    },
+    {
+     "indicator": "HW",
+     "unit": "THS_HOURS",
+     "valuation": "",
+     "price_basis": "",
+     "nonfin_assets": "",
+     "employment_type": "TOT",
+     "emp_status": "SELF",
+     "y": 2023,
+     "2025M1": NaN,
+     "2025M12": 76368.9,
+     "2025M6": NaN
+    },
+    {
+     "indicator": "JB",
+     "unit": "THS_JOBS",
+     "valuation": "",
+     "price_basis": "",
+     "nonfin_assets": "",
+     "employment_type": "TOT",
+     "emp_status": "EMP",
+     "y": 2022,
+     "2025M1": 475.7,
+     "2025M12": 478.9,
+     "2025M6": 478.9
+    },
+    {
+     "indicator": "JB",
+     "unit": "THS_JOBS",
+     "valuation": "",
+     "price_basis": "",
+     "nonfin_assets": "",
+     "employment_type": "TOT",
+     "emp_status": "EMP",
+     "y": 2023,
+     "2025M1": NaN,
+     "2025M12": 490.3,
+     "2025M6": NaN
+    },
+    {
+     "indicator": "JB",
+     "unit": "THS_JOBS",
+     "valuation": "",
+     "price_basis": "",
+     "nonfin_assets": "",
+     "employment_type": "TOT",
+     "emp_status": "SAL",
+     "y": 2022,
+     "2025M1": 431.4,
+     "2025M12": 434.6,
+     "2025M6": 434.6
+    },
+    {
+     "indicator": "JB",
+     "unit": "THS_JOBS",
+     "valuation": "",
+     "price_basis": "",
+     "nonfin_assets": "",
+     "employment_type": "TOT",
+     "emp_status": "SAL",
+     "y": 2023,
+     "2025M1": NaN,
+     "2025M12": 446.4,
+     "2025M6": NaN
+    },
+    {
+     "indicator": "JB",
+     "unit": "THS_JOBS",
+     "valuation": "",
+     "price_basis": "",
+     "nonfin_assets": "",
+     "employment_type": "TOT",
+     "emp_status": "SELF",
+     "y": 2022,
+     "2025M1": 44.3,
+     "2025M12": 44.3,
+     "2025M6": 44.3
+    },
+    {
+     "indicator": "JB",
+     "unit": "THS_JOBS",
+     "valuation": "",
+     "price_basis": "",
+     "nonfin_assets": "",
+     "employment_type": "TOT",
+     "emp_status": "SELF",
+     "y": 2023,
+     "2025M1": NaN,
+     "2025M12": 43.9,
+     "2025M6": NaN
+    },
+    {
+     "indicator": "PS",
+     "unit": "THS_PERSONS",
+     "valuation": "",
+     "price_basis": "",
+     "nonfin_assets": "",
+     "employment_type": "TOT",
+     "emp_status": "EMP",
+     "y": 2022,
+     "2025M1": 458.3,
+     "2025M12": 461.5,
+     "2025M6": 461.5
+    },
+    {
+     "indicator": "PS",
+     "unit": "THS_PERSONS",
+     "valuation": "",
+     "price_basis": "",
+     "nonfin_assets": "",
+     "employment_type": "TOT",
+     "emp_status": "EMP",
+     "y": 2023,
+     "2025M1": NaN,
+     "2025M12": 469.8,
+     "2025M6": NaN
+    },
+    {
+     "indicator": "PS",
+     "unit": "THS_PERSONS",
+     "valuation": "",
+     "price_basis": "",
+     "nonfin_assets": "",
+     "employment_type": "TOT",
+     "emp_status": "SAL",
+     "y": 2022,
+     "2025M1": 419.2,
+     "2025M12": 422.4,
+     "2025M6": 422.4
+    },
+    {
+     "indicator": "PS",
+     "unit": "THS_PERSONS",
+     "valuation": "",
+     "price_basis": "",
+     "nonfin_assets": "",
+     "employment_type": "TOT",
+     "emp_status": "SAL",
+     "y": 2023,
+     "2025M1": NaN,
+     "2025M12": 431.8,
+     "2025M6": NaN
+    },
+    {
+     "indicator": "PS",
+     "unit": "THS_PERSONS",
+     "valuation": "",
+     "price_basis": "",
+     "nonfin_assets": "",
+     "employment_type": "TOT",
+     "emp_status": "SELF",
+     "y": 2022,
+     "2025M1": 39.1,
+     "2025M12": 39.1,
+     "2025M6": 39.1
+    },
+    {
+     "indicator": "PS",
+     "unit": "THS_PERSONS",
+     "valuation": "",
+     "price_basis": "",
+     "nonfin_assets": "",
+     "employment_type": "TOT",
+     "emp_status": "SELF",
+     "y": 2023,
+     "2025M1": NaN,
+     "2025M12": 38.0,
+     "2025M6": NaN
+    }
+   ]
+  },
+  "OCCTSEC2010_2": {
+   "rows": 81096,
+   "geos": 139,
+   "codes": 42,
+   "editions": [
+    "2025M1",
+    "2025M12",
+    "2025M6"
+   ],
+   "dup_keys_with_edition": 0,
+   "null_values": 0,
+   "zero_values": 1933,
+   "negative_values": 0,
+   "rows_by_year_edition": [
+    {
+     "y": 2022,
+     "edition": "2025M1",
+     "n": 18978
+    },
+    {
+     "y": 2022,
+     "edition": "2025M12",
+     "n": 18978
+    },
+    {
+     "y": 2022,
+     "edition": "2025M6",
+     "n": 18978
+    },
+    {
+     "y": 2023,
+     "edition": "2025M1",
+     "n": 1728
+    },
+    {
+     "y": 2023,
+     "edition": "2025M12",
+     "n": 18978
+    },
+    {
+     "y": 2023,
+     "edition": "2025M6",
+     "n": 1728
+    },
+    {
+     "y": 2024,
+     "edition": "2025M12",
+     "n": 1728
+    }
+   ],
+   "latest_edition": "2025M12",
+   "keys_in_earlier_not_in_latest": 0,
+   "keys_only_in_latest": 18978,
+   "revisions": {
+    "2025M1->2025M6": {
+     "pairs": 20214,
+     "changed": 5626,
+     "gt_0.1pct": 3745,
+     "gt_1pct": 622,
+     "gt_5pct": 105,
+     "max_rel": 0.5,
+     "median_rel_changed": 0.00174
+    },
+    "2025M6->2025M12": {
+     "pairs": 20216,
+     "changed": 1626,
+     "gt_0.1pct": 1584,
+     "gt_1pct": 1108,
+     "gt_5pct": 215,
+     "max_rel": 0.4286,
+     "median_rel_changed": 0.01819
+    },
+    "2025M1->2025M12": {
+     "pairs": 20214,
+     "changed": 5909,
+     "gt_0.1pct": 4360,
+     "gt_1pct": 1645,
+     "gt_5pct": 311,
+     "max_rel": 0.5,
+     "median_rel_changed": 0.00315
+    }
+   },
+   "ER_C_by_edition": [
+    {
+     "indicator": "JB",
+     "unit": "THS_JOBS",
+     "valuation": "",
+     "price_basis": "",
+     "nonfin_assets": "",
+     "employment_type": "TOT",
+     "emp_status": "EMP",
+     "y": 2022,
+     "2025M1": 475.7,
+     "2025M12": 478.9,
+     "2025M6": 478.9
+    },
+    {
+     "indicator": "JB",
+     "unit": "THS_JOBS",
+     "valuation": "",
+     "price_basis": "",
+     "nonfin_assets": "",
+     "employment_type": "TOT",
+     "emp_status": "EMP",
+     "y": 2023,
+     "2025M1": NaN,
+     "2025M12": 490.3,
+     "2025M6": NaN
+    },
+    {
+     "indicator": "JB",
+     "unit": "THS_JOBS",
+     "valuation": "",
+     "price_basis": "",
+     "nonfin_assets": "",
+     "employment_type": "TOT",
+     "emp_status": "SAL",
+     "y": 2022,
+     "2025M1": 431.4,
+     "2025M12": 434.6,
+     "2025M6": 434.6
+    },
+    {
+     "indicator": "JB",
+     "unit": "THS_JOBS",
+     "valuation": "",
+     "price_basis": "",
+     "nonfin_assets": "",
+     "employment_type": "TOT",
+     "emp_status": "SAL",
+     "y": 2023,
+     "2025M1": NaN,
+     "2025M12": 446.4,
+     "2025M6": NaN
+    },
+    {
+     "indicator": "JB",
+     "unit": "THS_JOBS",
+     "valuation": "",
+     "price_basis": "",
+     "nonfin_assets": "",
+     "employment_type": "TOT",
+     "emp_status": "SELF",
+     "y": 2022,
+     "2025M1": 44.3,
+     "2025M12": 44.3,
+     "2025M6": 44.3
+    },
+    {
+     "indicator": "JB",
+     "unit": "THS_JOBS",
+     "valuation": "",
+     "price_basis": "",
+     "nonfin_assets": "",
+     "employment_type": "TOT",
+     "emp_status": "SELF",
+     "y": 2023,
+     "2025M1": NaN,
+     "2025M12": 43.9,
+     "2025M6": NaN
+    },
+    {
+     "indicator": "PS",
+     "unit": "THS_PERSONS",
+     "valuation": "",
+     "price_basis": "",
+     "nonfin_assets": "",
+     "employment_type": "TOT",
+     "emp_status": "EMP",
+     "y": 2022,
+     "2025M1": 458.3,
+     "2025M12": 461.5,
+     "2025M6": 461.5
+    },
+    {
+     "indicator": "PS",
+     "unit": "THS_PERSONS",
+     "valuation": "",
+     "price_basis": "",
+     "nonfin_assets": "",
+     "employment_type": "TOT",
+     "emp_status": "EMP",
+     "y": 2023,
+     "2025M1": NaN,
+     "2025M12": 469.8,
+     "2025M6": NaN
+    },
+    {
+     "indicator": "PS",
+     "unit": "THS_PERSONS",
+     "valuation": "",
+     "price_basis": "",
+     "nonfin_assets": "",
+     "employment_type": "TOT",
+     "emp_status": "SAL",
+     "y": 2022,
+     "2025M1": 419.2,
+     "2025M12": 422.4,
+     "2025M6": 422.4
+    },
+    {
+     "indicator": "PS",
+     "unit": "THS_PERSONS",
+     "valuation": "",
+     "price_basis": "",
+     "nonfin_assets": "",
+     "employment_type": "TOT",
+     "emp_status": "SAL",
+     "y": 2023,
+     "2025M1": NaN,
+     "2025M12": 431.8,
+     "2025M6": NaN
+    },
+    {
+     "indicator": "PS",
+     "unit": "THS_PERSONS",
+     "valuation": "",
+     "price_basis": "",
+     "nonfin_assets": "",
+     "employment_type": "TOT",
+     "emp_status": "SELF",
+     "y": 2022,
+     "2025M1": 39.1,
+     "2025M12": 39.1,
+     "2025M6": 39.1
+    },
+    {
+     "indicator": "PS",
+     "unit": "THS_PERSONS",
+     "valuation": "",
+     "price_basis": "",
+     "nonfin_assets": "",
+     "employment_type": "TOT",
+     "emp_status": "SELF",
+     "y": 2023,
+     "2025M1": NaN,
+     "2025M12": 38.0,
+     "2025M6": NaN
+    }
+   ]
+  },
+  "TNA1_1": {
+   "rows": 24364,
+   "geos": 139,
+   "codes": 42,
+   "editions": [
+    "2025M1",
+    "2025M12",
+    "2025M6"
+   ],
+   "dup_keys_with_edition": 0,
+   "null_values": 0,
+   "zero_values": 365,
+   "negative_values": 0,
+   "rows_by_year_edition": [
+    {
+     "y": 2022,
+     "edition": "2025M1",
+     "n": 4507
+    },
+    {
+     "y": 2022,
+     "edition": "2025M12",
+     "n": 5851
+    },
+    {
+     "y": 2022,
+     "edition": "2025M6",
+     "n": 5851
+    },
+    {
+     "y": 2023,
+     "edition": "2025M1",
+     "n": 576
+    },
+    {
+     "y": 2023,
+     "edition": "2025M12",
+     "n": 5851
+    },
+    {
+     "y": 2023,
+     "edition": "2025M6",
+     "n": 864
+    },
+    {
+     "y": 2024,
+     "edition": "2025M12",
+     "n": 864
+    }
+   ],
+   "latest_edition": "2025M12",
+   "keys_in_earlier_not_in_latest": 0,
+   "keys_only_in_latest": 5851,
+   "revisions": {
+    "2025M1->2025M6": {
+     "pairs": 5015,
+     "changed": 4879,
+     "gt_0.1pct": 3817,
+     "gt_1pct": 772,
+     "gt_5pct": 85,
+     "max_rel": 0.5278,
+     "median_rel_changed": 0.00317
+    },
+    "2025M6->2025M12": {
+     "pairs": 6613,
+     "changed": 847,
+     "gt_0.1pct": 790,
+     "gt_1pct": 496,
+     "gt_5pct": 124,
+     "max_rel": 0.3326,
+     "median_rel_changed": 0.01561
+    },
+    "2025M1->2025M12": {
+     "pairs": 5015,
+     "changed": 4880,
+     "gt_0.1pct": 3877,
+     "gt_1pct": 1022,
+     "gt_5pct": 182,
+     "max_rel": 0.5278,
+     "median_rel_changed": 0.00343
+    }
+   },
+   "ER_C_by_edition": [
+    {
+     "indicator": "B1G_B_W2_S1",
+     "unit": "MEUR",
+     "valuation": "L_2020",
+     "price_basis": "B",
+     "nonfin_assets": "Z",
+     "employment_type": "",
+     "emp_status": "",
+     "y": 2022,
+     "2025M1": NaN,
+     "2025M12": 40652.3,
+     "2025M6": 40652.3
+    },
+    {
+     "indicator": "B1G_B_W2_S1",
+     "unit": "MEUR",
+     "valuation": "L_2020",
+     "price_basis": "B",
+     "nonfin_assets": "Z",
+     "employment_type": "",
+     "emp_status": "",
+     "y": 2023,
+     "2025M1": NaN,
+     "2025M12": 40507.2,
+     "2025M6": NaN
+    },
+    {
+     "indicator": "B1G_B_W2_S1",
+     "unit": "MEUR",
+     "valuation": "V",
+     "price_basis": "B",
+     "nonfin_assets": "Z",
+     "employment_type": "",
+     "emp_status": "",
+     "y": 2022,
+     "2025M1": 42343.4,
+     "2025M12": 42551.3,
+     "2025M6": 42551.3
+    },
+    {
+     "indicator": "B1G_B_W2_S1",
+     "unit": "MEUR",
+     "valuation": "V",
+     "price_basis": "B",
+     "nonfin_assets": "Z",
+     "employment_type": "",
+     "emp_status": "",
+     "y": 2023,
+     "2025M1": NaN,
+     "2025M12": 47081.2,
+     "2025M6": NaN
+    },
+    {
+     "indicator": "B1G_B_W2_S1",
+     "unit": "MEUR",
+     "valuation": "Y",
+     "price_basis": "B",
+     "nonfin_assets": "Z",
+     "employment_type": "",
+     "emp_status": "",
+     "y": 2022,
+     "2025M1": 40630.3,
+     "2025M12": 40606.4,
+     "2025M6": 40606.4
+    },
+    {
+     "indicator": "B1G_B_W2_S1",
+     "unit": "MEUR",
+     "valuation": "Y",
+     "price_basis": "B",
+     "nonfin_assets": "Z",
+     "employment_type": "",
+     "emp_status": "",
+     "y": 2023,
+     "2025M1": NaN,
+     "2025M12": 42399.5,
+     "2025M6": NaN
+    }
+   ]
+  },
+  "TNA1_2": {
+   "rows": 16992,
+   "geos": 32,
+   "codes": 42,
+   "editions": [
+    "2025M1",
+    "2025M12",
+    "2025M6"
+   ],
+   "dup_keys_with_edition": 0,
+   "null_values": 0,
+   "zero_values": 409,
+   "negative_values": 0,
+   "rows_by_year_edition": [
+    {
+     "y": 2022,
+     "edition": "2025M1",
+     "n": 4032
+    },
+    {
+     "y": 2022,
+     "edition": "2025M12",
+     "n": 4032
+    },
+    {
+     "y": 2022,
+     "edition": "2025M6",
+     "n": 4032
+    },
+    {
+     "y": 2023,
+     "edition": "2025M1",
+     "n": 288
+    },
+    {
+     "y": 2023,
+     "edition": "2025M12",
+     "n": 4032
+    },
+    {
+     "y": 2023,
+     "edition": "2025M6",
+     "n": 288
+    },
+    {
+     "y": 2024,
+     "edition": "2025M12",
+     "n": 288
+    }
+   ],
+   "latest_edition": "2025M12",
+   "keys_in_earlier_not_in_latest": 0,
+   "keys_only_in_latest": 4032,
+   "revisions": {
+    "2025M1->2025M6": {
+     "pairs": 4217,
+     "changed": 3167,
+     "gt_0.1pct": 1492,
+     "gt_1pct": 307,
+     "gt_5pct": 24,
+     "max_rel": 0.1208,
+     "median_rel_changed": 0.00089
+    },
+    "2025M6->2025M12": {
+     "pairs": 4217,
+     "changed": 285,
+     "gt_0.1pct": 276,
+     "gt_1pct": 177,
+     "gt_5pct": 20,
+     "max_rel": 0.7273,
+     "median_rel_changed": 0.01544
+    },
+    "2025M1->2025M12": {
+     "pairs": 4217,
+     "changed": 3169,
+     "gt_0.1pct": 1496,
+     "gt_1pct": 377,
+     "gt_5pct": 41,
+     "max_rel": 0.7273,
+     "median_rel_changed": 0.00089
+    }
+   },
+   "ER_C_by_edition": [
+    {
+     "indicator": "D11_D_W2_S1",
+     "unit": "MEUR",
+     "valuation": "V",
+     "price_basis": "Z",
+     "nonfin_assets": "Z",
+     "employment_type": "",
+     "emp_status": "",
+     "y": 2022,
+     "2025M1": 15990.4,
+     "2025M12": 16007.2,
+     "2025M6": 16007.2
+    },
+    {
+     "indicator": "D11_D_W2_S1",
+     "unit": "MEUR",
+     "valuation": "V",
+     "price_basis": "Z",
+     "nonfin_assets": "Z",
+     "employment_type": "",
+     "emp_status": "",
+     "y": 2023,
+     "2025M1": NaN,
+     "2025M12": 17005.8,
+     "2025M6": NaN
+    },
+    {
+     "indicator": "D12_D_W2_S1",
+     "unit": "MEUR",
+     "valuation": "V",
+     "price_basis": "Z",
+     "nonfin_assets": "Z",
+     "employment_type": "",
+     "emp_status": "",
+     "y": 2022,
+     "2025M1": 6139.6,
+     "2025M12": 6146.1,
+     "2025M6": 6146.1
+    },
+    {
+     "indicator": "D12_D_W2_S1",
+     "unit": "MEUR",
+     "valuation": "V",
+     "price_basis": "Z",
+     "nonfin_assets": "Z",
+     "employment_type": "",
+     "emp_status": "",
+     "y": 2023,
+     "2025M1": NaN,
+     "2025M12": 6439.5,
+     "2025M6": NaN
+    },
+    {
+     "indicator": "D1_D_W2_S1",
+     "unit": "MEUR",
+     "valuation": "V",
+     "price_basis": "Z",
+     "nonfin_assets": "Z",
+     "employment_type": "",
+     "emp_status": "",
+     "y": 2022,
+     "2025M1": 22130.0,
+     "2025M12": 22153.3,
+     "2025M6": 22153.3
+    },
+    {
+     "indicator": "D1_D_W2_S1",
+     "unit": "MEUR",
+     "valuation": "V",
+     "price_basis": "Z",
+     "nonfin_assets": "Z",
+     "employment_type": "",
+     "emp_status": "",
+     "y": 2023,
+     "2025M1": NaN,
+     "2025M12": 23445.3,
+     "2025M6": NaN
+    }
+   ]
+  },
+  "TNA1_5": {
+   "rows": 15136,
+   "geos": 32,
+   "codes": 42,
+   "editions": [
+    "2025M1",
+    "2025M12",
+    "2025M6"
+   ],
+   "dup_keys_with_edition": 0,
+   "null_values": 0,
+   "zero_values": 720,
+   "negative_values": 0,
+   "rows_by_year_edition": [
+    {
+     "y": 2022,
+     "edition": "2025M1",
+     "n": 2752
+    },
+    {
+     "y": 2022,
+     "edition": "2025M12",
+     "n": 4128
+    },
+    {
+     "y": 2022,
+     "edition": "2025M6",
+     "n": 4128
+    },
+    {
+     "y": 2023,
+     "edition": "2025M12",
+     "n": 4128
+    }
+   ],
+   "latest_edition": "2025M12",
+   "keys_in_earlier_not_in_latest": 0,
+   "keys_only_in_latest": 4128,
+   "revisions": {
+    "2025M1->2025M6": {
+     "pairs": 2620,
+     "changed": 2576,
+     "gt_0.1pct": 2469,
+     "gt_1pct": 1972,
+     "gt_5pct": 783,
+     "max_rel": 1.4442,
+     "median_rel_changed": 0.02636
+    },
+    "2025M6->2025M12": {
+     "pairs": 3930,
+     "changed": 0,
+     "gt_0.1pct": 0,
+     "gt_1pct": 0,
+     "gt_5pct": 0,
+     "max_rel": 0.0,
+     "median_rel_changed": null
+    },
+    "2025M1->2025M12": {
+     "pairs": 2620,
+     "changed": 2576,
+     "gt_0.1pct": 2469,
+     "gt_1pct": 1972,
+     "gt_5pct": 783,
+     "max_rel": 1.4442,
+     "median_rel_changed": 0.02636
+    }
+   },
+   "ER_C_by_edition": [
+    {
+     "indicator": "P51G_D_W2_S1",
+     "unit": "MEUR",
+     "valuation": "L_2020",
+     "price_basis": "Z",
+     "nonfin_assets": "N11",
+     "employment_type": "",
+     "emp_status": "",
+     "y": 2022,
+     "2025M1": NaN,
+     "2025M12": 10525.4,
+     "2025M6": 10525.4
+    },
+    {
+     "indicator": "P51G_D_W2_S1",
+     "unit": "MEUR",
+     "valuation": "L_2020",
+     "price_basis": "Z",
+     "nonfin_assets": "N11",
+     "employment_type": "",
+     "emp_status": "",
+     "y": 2023,
+     "2025M1": NaN,
+     "2025M12": 11261.0,
+     "2025M6": NaN
+    },
+    {
+     "indicator": "P51G_D_W2_S1",
+     "unit": "MEUR",
+     "valuation": "V",
+     "price_basis": "Z",
+     "nonfin_assets": "N11",
+     "employment_type": "",
+     "emp_status": "",
+     "y": 2022,
+     "2025M1": 11180.5,
+     "2025M12": 11176.4,
+     "2025M6": 11176.4
+    },
+    {
+     "indicator": "P51G_D_W2_S1",
+     "unit": "MEUR",
+     "valuation": "V",
+     "price_basis": "Z",
+     "nonfin_assets": "N11",
+     "employment_type": "",
+     "emp_status": "",
+     "y": 2023,
+     "2025M1": NaN,
+     "2025M12": 12103.5,
+     "2025M6": NaN
+    },
+    {
+     "indicator": "P51G_D_W2_S1",
+     "unit": "MEUR",
+     "valuation": "Y",
+     "price_basis": "Z",
+     "nonfin_assets": "N11",
+     "employment_type": "",
+     "emp_status": "",
+     "y": 2022,
+     "2025M1": 10726.9,
+     "2025M12": 10783.6,
+     "2025M6": 10783.6
+    },
+    {
+     "indicator": "P51G_D_W2_S1",
+     "unit": "MEUR",
+     "valuation": "Y",
+     "price_basis": "Z",
+     "nonfin_assets": "N11",
+     "employment_type": "",
+     "emp_status": "",
+     "y": 2023,
+     "2025M1": NaN,
+     "2025M12": 11957.6,
+     "2025M6": NaN
+    }
+   ]
+  }
+ },
+ "checks_latest_edition": {
+  "TNA1_1_provinces_vs_region": {
+   "pairs": 714,
+   "max_rel": 0.004149,
+   "gt_0.1pct": 15
+  },
+  "TNA1_1_regions_vs_macroarea": {
+   "pairs": 465,
+   "max_rel": 0.001908,
+   "gt_0.1pct": 1
+  },
+  "TNA1_1_macroareas_vs_IT": {
+   "pairs": 93,
+   "max_rel": 8e-06,
+   "gt_0.1pct": 0
+  },
+  "TNA1_1_C_subsectors_vs_C": {
+   "pairs": 64,
+   "max_rel": 0.000294,
+   "gt_0.1pct": 0
+  },
+  "TNA1_2_regions_vs_macroarea": {
+   "pairs": 420,
+   "max_rel": 0.0,
+   "gt_0.1pct": 0
+  },
+  "TNA1_2_macroareas_vs_IT": {
+   "pairs": 84,
+   "max_rel": 0.0,
+   "gt_0.1pct": 0
+  },
+  "TNA1_2_C_subsectors_vs_C": {
+   "pairs": 64,
+   "max_rel": 0.0,
+   "gt_0.1pct": 0
+  },
+  "TNA1_2_D11_plus_D12_max_abs_diff_MEUR": 7.7,
+  "TNA1_2_D11_plus_D12_vs_D1": {
+   "pairs": 2688,
+   "max_rel": 0.022239,
+   "gt_0.1pct": 25
+  }
+ },
+ "year_2024_latest": {
+  "OCCTSEC2010_1": {
+   "rows": 1728,
+   "codes": [
+    "A",
+    "BTE",
+    "BTF",
+    "F",
+    "GTJ",
+    "GTU",
+    "KTN",
+    "OTU",
+    "_T"
+   ],
+   "geos": 32
+  },
+  "OCCTSEC2010_2": {
+   "rows": 1728,
+   "codes": [
+    "A",
+    "BTE",
+    "BTF",
+    "F",
+    "GTJ",
+    "GTU",
+    "KTN",
+    "OTU",
+    "_T"
+   ],
+   "geos": 32
+  },
+  "TNA1_1": {
+   "rows": 864,
+   "codes": [
+    "A",
+    "BTE",
+    "BTF",
+    "F",
+    "GTJ",
+    "GTU",
+    "KTN",
+    "OTU",
+    "_T"
+   ],
+   "geos": 32
+  },
+  "TNA1_2": {
+   "rows": 288,
+   "codes": [
+    "A",
+    "BTE",
+    "BTF",
+    "F",
+    "GTJ",
+    "GTU",
+    "KTN",
+    "OTU",
+    "_T"
+   ],
+   "geos": 32
+  }
+ },
+ "VA_C_subsectors_provinces_yoy_2022_2023": {
+  "pairs": 9,
+  "abs_dlog_gt_0.5": 0,
+  "median": 0.086
+ },
+ "v_latest_edition_rows": 103482,
+ "latest_rows_by_my_logic": 103482
+}

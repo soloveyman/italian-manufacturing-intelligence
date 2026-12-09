@@ -1,0 +1,401 @@
+{
+ "dataset": "sbs_r_nuts2021",
+ "rows": 3472,
+ "key_dims": [
+  "geo",
+  "nace_code",
+  "indicator"
+ ],
+ "geos": [
+  "IT",
+  "ITH5"
+ ],
+ "indicators": [
+  "EMP_LOC_MFG_PC",
+  "EMP_LOC_NR",
+  "EMP_PLOC_NR",
+  "GRW_EMP_LOC_PC",
+  "LC_EMP_LOC_TEUR",
+  "LOC_NR",
+  "WAGE_LOC_MEUR"
+ ],
+ "units": [],
+ "years": [
+  2022,
+  2023,
+  2024
+ ],
+ "dup_keys": 0,
+ "series": 1161,
+ "grid_expected": 3483,
+ "grid_actual": 3472,
+ "null_values": 93,
+ "status_counts": {
+  "none": 2228,
+  "e": 1151,
+  "|C": 93
+ },
+ "null_without_flag": 0,
+ "null_by_year_status": [
+  {
+   "year": 2022,
+   "status": "|C",
+   "n": 54
+  },
+  {
+   "year": 2023,
+   "status": "|C",
+   "n": 32
+  },
+  {
+   "year": 2024,
+   "status": "|C",
+   "n": 7
+  }
+ ],
+ "status_by_year": [
+  {
+   "year": 2022,
+   "status": "none",
+   "n": 1107
+  },
+  {
+   "year": 2022,
+   "status": "|C",
+   "n": 54
+  },
+  {
+   "year": 2023,
+   "status": "none",
+   "n": 1121
+  },
+  {
+   "year": 2023,
+   "status": "|C",
+   "n": 32
+  },
+  {
+   "year": 2024,
+   "status": "e",
+   "n": 1151
+  },
+  {
+   "year": 2024,
+   "status": "|C",
+   "n": 7
+  }
+ ],
+ "coverage_by_year": [
+  {
+   "year": 2022,
+   "rows": 1161,
+   "values": 1107,
+   "share": 0.953
+  },
+  {
+   "year": 2023,
+   "rows": 1153,
+   "values": 1121,
+   "share": 0.972
+  },
+  {
+   "year": 2024,
+   "rows": 1158,
+   "values": 1151,
+   "share": 0.994
+  }
+ ],
+ "values_by_geo_year": [
+  {
+   "geo": "IT",
+   "2022": 554,
+   "2023": 566,
+   "2024": 573
+  },
+  {
+   "geo": "ITH5",
+   "2022": 553,
+   "2023": 555,
+   "2024": 578
+  }
+ ],
+ "series_with_all_years": 1087,
+ "series_with_fewer_years": 74,
+ "series_without_any_value": 0,
+ "yoy_abs_dlog_gt_0.5": 164,
+ "yoy_big_examples": [
+  {
+   "geo": "ITH5",
+   "nace_code": "M73",
+   "indicator": "GRW_EMP_LOC_PC",
+   "unit": null,
+   "year": 2024,
+   "value": 0.06,
+   "dlog": -4.651
+  },
+  {
+   "geo": "IT",
+   "nace_code": "N81",
+   "indicator": "GRW_EMP_LOC_PC",
+   "unit": null,
+   "year": 2024,
+   "value": 0.06,
+   "dlog": -3.784
+  },
+  {
+   "geo": "ITH5",
+   "nace_code": "H50",
+   "indicator": "GRW_EMP_LOC_PC",
+   "unit": null,
+   "year": 2024,
+   "value": 11.44,
+   "dlog": 3.746
+  },
+  {
+   "geo": "IT",
+   "nace_code": "J63",
+   "indicator": "GRW_EMP_LOC_PC",
+   "unit": null,
+   "year": 2024,
+   "value": 10.0,
+   "dlog": 3.507
+  },
+  {
+   "geo": "IT",
+   "nace_code": "C23",
+   "indicator": "GRW_EMP_LOC_PC",
+   "unit": null,
+   "year": 2024,
+   "value": 0.04,
+   "dlog": -3.401
+  },
+  {
+   "geo": "ITH5",
+   "nace_code": "M70",
+   "indicator": "GRW_EMP_LOC_PC",
+   "unit": null,
+   "year": 2023,
+   "value": 5.74,
+   "dlog": 3.217
+  },
+  {
+   "geo": "ITH5",
+   "nace_code": "C24",
+   "indicator": "GRW_EMP_LOC_PC",
+   "unit": null,
+   "year": 2024,
+   "value": 0.05,
+   "dlog": -3.178
+  },
+  {
+   "geo": "IT",
+   "nace_code": "Q87",
+   "indicator": "GRW_EMP_LOC_PC",
+   "unit": null,
+   "year": 2023,
+   "value": 4.64,
+   "dlog": 3.144
+  },
+  {
+   "geo": "ITH5",
+   "nace_code": "G45",
+   "indicator": "GRW_EMP_LOC_PC",
+   "unit": null,
+   "year": 2023,
+   "value": 0.23,
+   "dlog": 3.135
+  },
+  {
+   "geo": "IT",
+   "nace_code": "G",
+   "indicator": "GRW_EMP_LOC_PC",
+   "unit": null,
+   "year": 2024,
+   "value": 0.06,
+   "dlog": -2.936
+  }
+ ],
+ "zero_or_negative": 168,
+ "value_min_max": [
+  -100.0,
+  3858514.0
+ ],
+ "ER_confidential_codes_by_year": {
+  "2022": 4,
+  "2023": 5
+ },
+ "checks": {
+  "ER_gt_IT_additive_indicators": {
+   "pairs": 804,
+   "violations": 0
+  },
+  "sum_C10_C33_vs_C": {
+   "pairs": 18,
+   "max_rel_diff": 0.009932238569073971,
+   "rows": [
+    {
+     "geo": "IT",
+     "indicator": "EMP_LOC_NR",
+     "year": 2022,
+     "n": 22,
+     "value": 3786797.0,
+     "value_b": 3804337.0,
+     "rel": 0.0046
+    },
+    {
+     "geo": "IT",
+     "indicator": "EMP_LOC_NR",
+     "year": 2023,
+     "n": 24,
+     "value": 3858514.0,
+     "value_b": 3858514.0,
+     "rel": 0.0
+    },
+    {
+     "geo": "IT",
+     "indicator": "EMP_LOC_NR",
+     "year": 2024,
+     "n": 24,
+     "value": 3835790.0,
+     "value_b": 3835790.0,
+     "rel": 0.0
+    },
+    {
+     "geo": "IT",
+     "indicator": "LOC_NR",
+     "year": 2022,
+     "n": 22,
+     "value": 403831.0,
+     "value_b": 404533.0,
+     "rel": 0.0017
+    },
+    {
+     "geo": "IT",
+     "indicator": "LOC_NR",
+     "year": 2023,
+     "n": 24,
+     "value": 398813.0,
+     "value_b": 398813.0,
+     "rel": 0.0
+    },
+    {
+     "geo": "IT",
+     "indicator": "LOC_NR",
+     "year": 2024,
+     "n": 24,
+     "value": 393575.0,
+     "value_b": 393575.0,
+     "rel": 0.0
+    },
+    {
+     "geo": "IT",
+     "indicator": "WAGE_LOC_MEUR",
+     "year": 2022,
+     "n": 22,
+     "value": 112241.34,
+     "value_b": 113173.55,
+     "rel": 0.0082
+    },
+    {
+     "geo": "IT",
+     "indicator": "WAGE_LOC_MEUR",
+     "year": 2023,
+     "n": 24,
+     "value": 118523.25,
+     "value_b": 118523.23,
+     "rel": 0.0
+    },
+    {
+     "geo": "IT",
+     "indicator": "WAGE_LOC_MEUR",
+     "year": 2024,
+     "n": 24,
+     "value": 122214.22,
+     "value_b": 122214.2,
+     "rel": 0.0
+    },
+    {
+     "geo": "ITH5",
+     "indicator": "EMP_LOC_NR",
+     "year": 2022,
+     "n": 22,
+     "value": 455794.0,
+     "value_b": 458096.0,
+     "rel": 0.005
+    },
+    {
+     "geo": "ITH5",
+     "indicator": "EMP_LOC_NR",
+     "year": 2023,
+     "n": 24,
+     "value": 468417.0,
+     "value_b": 468417.0,
+     "rel": 0.0
+    },
+    {
+     "geo": "ITH5",
+     "indicator": "EMP_LOC_NR",
+     "year": 2024,
+     "n": 24,
+     "value": 464468.0,
+     "value_b": 464468.0,
+     "rel": 0.0
+    },
+    {
+     "geo": "ITH5",
+     "indicator": "LOC_NR",
+     "year": 2022,
+     "n": 22,
+     "value": 36960.0,
+     "value_b": 36989.0,
+     "rel": 0.0008
+    },
+    {
+     "geo": "ITH5",
+     "indicator": "LOC_NR",
+     "year": 2023,
+     "n": 22,
+     "value": 36601.0,
+     "value_b": 36625.0,
+     "rel": 0.0007
+    },
+    {
+     "geo": "ITH5",
+     "indicator": "LOC_NR",
+     "year": 2024,
+     "n": 24,
+     "value": 36389.0,
+     "value_b": 36389.0,
+     "rel": 0.0
+    },
+    {
+     "geo": "ITH5",
+     "indicator": "WAGE_LOC_MEUR",
+     "year": 2022,
+     "n": 22,
+     "value": 15475.01,
+     "value_b": 15612.75,
+     "rel": 0.0088
+    },
+    {
+     "geo": "ITH5",
+     "indicator": "WAGE_LOC_MEUR",
+     "year": 2023,
+     "n": 22,
+     "value": 16218.3,
+     "value_b": 16381.0,
+     "rel": 0.0099
+    },
+    {
+     "geo": "ITH5",
+     "indicator": "WAGE_LOC_MEUR",
+     "year": 2024,
+     "n": 24,
+     "value": 16762.93,
+     "value_b": 16762.92,
+     "rel": 0.0
+    }
+   ]
+  }
+ }
+}

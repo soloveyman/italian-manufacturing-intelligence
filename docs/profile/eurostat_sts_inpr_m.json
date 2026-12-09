@@ -1,0 +1,496 @@
+{
+ "dataset": "sts_inpr_m",
+ "rows": 51597,
+ "dims": {
+  "classification": [
+   "NACE_R2"
+  ],
+  "indicator": [
+   "PRD"
+  ],
+  "unit": [
+   "I21"
+  ],
+  "market": [
+   ""
+  ],
+  "adjustment": [
+   "CA",
+   "NSA",
+   "SCA"
+  ]
+ },
+ "base_year": [
+  2021
+ ],
+ "period": [
+  "2022-01-01",
+  "2026-09-01"
+ ],
+ "dup_keys": 0,
+ "series": 924,
+ "months": 57,
+ "grid_expected": 52668,
+ "grid_actual": 51597,
+ "null_values": 1386,
+ "status_counts": {
+  "none": 46962,
+  "i": 3249,
+  "|C": 1386
+ },
+ "null_without_flag": 0,
+ "value_with_C_flag": 0,
+ "series_fully_empty": 9,
+ "series_partial": 78,
+ "empty_codes": [
+  "C10-C12",
+  "C1012",
+  "C1089",
+  "C12",
+  "C2017",
+  "C2051",
+  "C2731",
+  "C3311",
+  "C_LTC"
+ ],
+ "partial_codes": [
+  "B0899/PRD/I21//CA",
+  "B0899/PRD/I21//NSA",
+  "B0899/PRD/I21//SCA",
+  "C1042/PRD/I21//CA",
+  "C1042/PRD/I21//NSA",
+  "C1042/PRD/I21//SCA",
+  "C1061/PRD/I21//CA",
+  "C1061/PRD/I21//NSA",
+  "C1061/PRD/I21//SCA",
+  "C1081/PRD/I21//CA",
+  "C1081/PRD/I21//NSA",
+  "C1081/PRD/I21//SCA",
+  "C1091/PRD/I21//CA",
+  "C1091/PRD/I21//NSA",
+  "C1091/PRD/I21//SCA",
+  "C1092/PRD/I21//CA",
+  "C1092/PRD/I21//NSA",
+  "C1092/PRD/I21//SCA",
+  "C1394/PRD/I21//CA",
+  "C1394/PRD/I21//NSA",
+  "C1394/PRD/I21//SCA",
+  "C1622/PRD/I21//CA",
+  "C1622/PRD/I21//NSA",
+  "C1622/PRD/I21//SCA",
+  "C2012/PRD/I21//CA",
+  "C2012/PRD/I21//NSA",
+  "C2012/PRD/I21//SCA",
+  "C2052/PRD/I21//CA",
+  "C2052/PRD/I21//NSA",
+  "C2052/PRD/I21//SCA",
+  "C2053/PRD/I21//CA",
+  "C2053/PRD/I21//NSA",
+  "C2053/PRD/I21//SCA",
+  "C2341/PRD/I21//CA",
+  "C2341/PRD/I21//NSA",
+  "C2341/PRD/I21//SCA",
+  "C2342/PRD/I21//CA",
+  "C2342/PRD/I21//NSA",
+  "C2342/PRD/I21//SCA",
+  "C2391/PRD/I21//CA",
+  "C2391/PRD/I21//NSA",
+  "C2391/PRD/I21//SCA",
+  "C2443/PRD/I21//CA",
+  "C2443/PRD/I21//NSA",
+  "C2443/PRD/I21//SCA",
+  "C2521/PRD/I21//CA",
+  "C2521/PRD/I21//NSA",
+  "C2521/PRD/I21//SCA",
+  "C2529/PRD/I21//CA",
+  "C2529/PRD/I21//NSA",
+  "C2529/PRD/I21//SCA",
+  "C2571/PRD/I21//CA",
+  "C2571/PRD/I21//NSA",
+  "C2571/PRD/I21//SCA",
+  "C2591/PRD/I21//CA",
+  "C2591/PRD/I21//NSA",
+  "C2591/PRD/I21//SCA",
+  "C2824/PRD/I21//CA",
+  "C2824/PRD/I21//NSA",
+  "C2824/PRD/I21//SCA",
+  "C3091/PRD/I21//CA",
+  "C3091/PRD/I21//NSA",
+  "C3091/PRD/I21//SCA",
+  "C3092/PRD/I21//CA",
+  "C3092/PRD/I21//NSA",
+  "C3092/PRD/I21//SCA",
+  "C3103/PRD/I21//CA",
+  "C3103/PRD/I21//NSA",
+  "C3103/PRD/I21//SCA",
+  "C3212/PRD/I21//CA",
+  "C3212/PRD/I21//NSA",
+  "C3212/PRD/I21//SCA",
+  "C3291/PRD/I21//CA",
+  "C3291/PRD/I21//NSA",
+  "C3291/PRD/I21//SCA",
+  "C3299/PRD/I21//CA",
+  "C3299/PRD/I21//NSA",
+  "C3299/PRD/I21//SCA"
+ ],
+ "flag_i_codes": [
+  "B-D_X_FOOD",
+  "B_C",
+  "B_C_X_FD_MIG_NRG",
+  "B_C_X_MIG_NRG",
+  "C10_C11",
+  "C13-C15",
+  "C16-C18",
+  "C17_C19_C20_C22-C24",
+  "C20_C21",
+  "C22_C23",
+  "C24_C25",
+  "C26_C27",
+  "C29_C30",
+  "C31-C33",
+  "C_HTC",
+  "C_HTC_M",
+  "C_LTC_M",
+  "MIG_COG_X_FOOD",
+  "MIG_NRG_X_D_E"
+ ],
+ "depth_months_min_max": [
+  24,
+  57
+ ],
+ "series_shorter_than_full": 78,
+ "internal_gaps": 0,
+ "last_period_by_indicator": {
+  "PRD": "2026-09-01"
+ },
+ "outliers_rz6_by_adj_level": [
+  {
+   "indicator": "PRD",
+   "adjustment": "CA",
+   "level": "agg/other",
+   "n": 18
+  },
+  {
+   "indicator": "PRD",
+   "adjustment": "CA",
+   "level": "cls4",
+   "n": 163
+  },
+  {
+   "indicator": "PRD",
+   "adjustment": "CA",
+   "level": "div2",
+   "n": 31
+  },
+  {
+   "indicator": "PRD",
+   "adjustment": "CA",
+   "level": "grp3",
+   "n": 115
+  },
+  {
+   "indicator": "PRD",
+   "adjustment": "NSA",
+   "level": "agg/other",
+   "n": 2
+  },
+  {
+   "indicator": "PRD",
+   "adjustment": "NSA",
+   "level": "cls4",
+   "n": 105
+  },
+  {
+   "indicator": "PRD",
+   "adjustment": "NSA",
+   "level": "div2",
+   "n": 6
+  },
+  {
+   "indicator": "PRD",
+   "adjustment": "NSA",
+   "level": "grp3",
+   "n": 59
+  },
+  {
+   "indicator": "PRD",
+   "adjustment": "SCA",
+   "level": "agg/other",
+   "n": 3
+  },
+  {
+   "indicator": "PRD",
+   "adjustment": "SCA",
+   "level": "cls4",
+   "n": 23
+  },
+  {
+   "indicator": "PRD",
+   "adjustment": "SCA",
+   "level": "div2",
+   "n": 2
+  },
+  {
+   "indicator": "PRD",
+   "adjustment": "SCA",
+   "level": "grp3",
+   "n": 17
+  }
+ ],
+ "rows_by_level_SCA": {
+  "agg/other": 2190,
+  "cls4": 8277,
+  "div2": 1311,
+  "grp3": 4959
+ },
+ "max_abs_dlog_by_adj_level": [
+  {
+   "indicator": "PRD",
+   "adjustment": "CA",
+   "level": "agg/other",
+   "dlog": 0.87
+  },
+  {
+   "indicator": "PRD",
+   "adjustment": "CA",
+   "level": "cls4",
+   "dlog": 6.03
+  },
+  {
+   "indicator": "PRD",
+   "adjustment": "CA",
+   "level": "div2",
+   "dlog": 1.13
+  },
+  {
+   "indicator": "PRD",
+   "adjustment": "CA",
+   "level": "grp3",
+   "dlog": 1.98
+  },
+  {
+   "indicator": "PRD",
+   "adjustment": "NSA",
+   "level": "agg/other",
+   "dlog": 1.02
+  },
+  {
+   "indicator": "PRD",
+   "adjustment": "NSA",
+   "level": "cls4",
+   "dlog": 6.03
+  },
+  {
+   "indicator": "PRD",
+   "adjustment": "NSA",
+   "level": "div2",
+   "dlog": 1.36
+  },
+  {
+   "indicator": "PRD",
+   "adjustment": "NSA",
+   "level": "grp3",
+   "dlog": 1.88
+  },
+  {
+   "indicator": "PRD",
+   "adjustment": "SCA",
+   "level": "agg/other",
+   "dlog": 0.38
+  },
+  {
+   "indicator": "PRD",
+   "adjustment": "SCA",
+   "level": "cls4",
+   "dlog": 1.71
+  },
+  {
+   "indicator": "PRD",
+   "adjustment": "SCA",
+   "level": "div2",
+   "dlog": 0.26
+  },
+  {
+   "indicator": "PRD",
+   "adjustment": "SCA",
+   "level": "grp3",
+   "dlog": 1.21
+  }
+ ],
+ "value_le_1": [
+  {
+   "indicator": "PRD",
+   "nace_code": "C1081",
+   "adjustment": "CA",
+   "n": 3
+  },
+  {
+   "indicator": "PRD",
+   "nace_code": "C1081",
+   "adjustment": "NSA",
+   "n": 3
+  },
+  {
+   "indicator": "PRD",
+   "nace_code": "C2341",
+   "adjustment": "CA",
+   "n": 1
+  }
+ ],
+ "value_ge_250": [
+  {
+   "indicator": "PRD",
+   "nace_code": "C103",
+   "adjustment": "CA",
+   "n": 1
+  },
+  {
+   "indicator": "PRD",
+   "nace_code": "C103",
+   "adjustment": "NSA",
+   "n": 1
+  },
+  {
+   "indicator": "PRD",
+   "nace_code": "C1039",
+   "adjustment": "CA",
+   "n": 4
+  },
+  {
+   "indicator": "PRD",
+   "nace_code": "C1039",
+   "adjustment": "NSA",
+   "n": 4
+  },
+  {
+   "indicator": "PRD",
+   "nace_code": "C1081",
+   "adjustment": "CA",
+   "n": 3
+  },
+  {
+   "indicator": "PRD",
+   "nace_code": "C1081",
+   "adjustment": "NSA",
+   "n": 3
+  },
+  {
+   "indicator": "PRD",
+   "nace_code": "C1394",
+   "adjustment": "SCA",
+   "n": 1
+  }
+ ],
+ "value_min_max": [
+  0.1,
+  299.2
+ ],
+ "C_year_mean_by_adjustment": [
+  {
+   "indicator": "PRD",
+   "year": 2022,
+   "CA": 100.72,
+   "NSA": 99.97,
+   "SCA": 100.3
+  },
+  {
+   "indicator": "PRD",
+   "year": 2023,
+   "CA": 99.03,
+   "NSA": 97.86,
+   "SCA": 98.64
+  },
+  {
+   "indicator": "PRD",
+   "year": 2024,
+   "CA": 94.83,
+   "NSA": 94.72,
+   "SCA": 94.48
+  },
+  {
+   "indicator": "PRD",
+   "year": 2025,
+   "CA": 94.19,
+   "NSA": 93.39,
+   "SCA": 93.72
+  },
+  {
+   "indicator": "PRD",
+   "year": 2026,
+   "CA": 94.23,
+   "NSA": 93.88,
+   "SCA": 93.77
+  }
+ ],
+ "C_std_by_adjustment": [
+  {
+   "indicator": "PRD",
+   "CA": 13.64,
+   "NSA": 14.09,
+   "SCA": 3.02
+  }
+ ],
+ "std_dlog_by_level_adj": [
+  {
+   "indicator": "PRD",
+   "level": "agg/other",
+   "CA": 0.227,
+   "NSA": 0.238,
+   "SCA": 0.042
+  },
+  {
+   "indicator": "PRD",
+   "level": "cls4",
+   "CA": 0.384,
+   "NSA": 0.393,
+   "SCA": 0.108
+  },
+  {
+   "indicator": "PRD",
+   "level": "div2",
+   "CA": 0.284,
+   "NSA": 0.299,
+   "SCA": 0.042
+  },
+  {
+   "indicator": "PRD",
+   "level": "grp3",
+   "CA": 0.337,
+   "NSA": 0.351,
+   "SCA": 0.086
+  }
+ ],
+ "codes_by_level": {
+  "agg/other": 39,
+  "cls4": 150,
+  "div2": 23,
+  "grp3": 87
+ },
+ "non_C_codes": [
+  "B",
+  "B-D",
+  "B-D_X_FOOD",
+  "B06",
+  "B061",
+  "B062",
+  "B08",
+  "B081",
+  "B089",
+  "B0899",
+  "B_C",
+  "B_C_X_FD_MIG_NRG",
+  "B_C_X_MIG_NRG",
+  "D",
+  "D35",
+  "D351",
+  "D352",
+  "MIG_CAG",
+  "MIG_COG",
+  "MIG_COG_X_FOOD",
+  "MIG_DCOG",
+  "MIG_ING",
+  "MIG_NDCOG",
+  "MIG_NRG_X_D_E",
+  "MIG_NRG_X_E"
+ ]
+}

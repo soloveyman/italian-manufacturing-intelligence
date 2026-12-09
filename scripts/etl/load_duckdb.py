@@ -10,7 +10,7 @@ DS = {"monthly": ["sts_inpr_m", "sts_intv_m"], "quarterly": ["sts_inlb_q"], "ann
 ALL = [d for v in DS.values() for d in v]
 for ds in ALL:
     con.execute(f"create or replace table interim.eurostat_{ds} as select * from read_parquet('{ROOT}/data/interim/eurostat__{ds}.parquet')")
-ISTAT = {"monthly": ["istat_INDXPRODIND_1_6", "istat_ORDFATT_9", "istat_ORDFATT_10"], "annual": ["istat_COE_REG", "istat_SBSREG_1", "istat_ASIAUE1P_4", "istat_ASIAULP_6", "istat_TNA1_1", "istat_TNA1_2", "istat_TNA1_5", "istat_OCCTSEC2010_1", "istat_OCCTSEC2010_2"], "quarterly": ["istat_COE_REG"]}  # файлы processed вида fact_<freq>__<имя>.parquet
+ISTAT = {"monthly": ["istat_INDXPRODIND_1_6", "istat_ORDFATT_9", "istat_ORDFATT_10"], "annual": ["istat_COE_REG", "istat_SBSREG_1", "istat_ASIAUE1P_4", "istat_ASIAULP_6", "istat_TNA1_1", "istat_TNA1_2", "istat_TNA1_5", "istat_OCCTSEC2010_1", "istat_OCCTSEC2010_2"], "quarterly": ["istat_COE_REG", "istat_COE_PROV"]}  # файлы processed вида fact_<freq>__<имя>.parquet
 for fr, lst in DS.items():
     files = [f"fact_{fr}__eurostat_{ds}.parquet" for ds in lst] + [f"fact_{fr}__{n}.parquet" for n in ISTAT.get(fr, [])]
     con.execute(f"create or replace table core.fact_{fr} as select * replace (cast(market as varchar) as market) from (" + " union all by name ".join(
@@ -19,7 +19,8 @@ con.execute("create or replace table core.dim_activity_istat as select activity_
     f"select * from read_parquet('{ROOT}/data/processed/dim_activity_istat__{n[6:]}.parquet')" for n in ISTAT["monthly"] + ["istat_SBSREG_1", "istat_ASIAUE1P_4", "istat_ASIAULP_6"]) + ") group by 1")
 con.execute(f"""create or replace table core.dim_geo_istat as select distinct * from (
  select * from read_parquet('{ROOT}/data/processed/dim_geo_istat__COE_REG.parquet')
- union all select * from read_parquet('{ROOT}/data/processed/dim_geo_istat__ASIA.parquet'))""")
+ union all select * from read_parquet('{ROOT}/data/processed/dim_geo_istat__ASIA.parquet')
+ union all select * from read_parquet('{ROOT}/data/processed/dim_geo_istat__COE_PROV.parquet'))""")
 con.execute(f"""create or replace table core.dim_geo_istat as select geo, any_value(label_en) label_en, max(nuts2021) nuts2021, max(parent_geo) parent_geo from (
  select geo, label_en, nuts2021, parent_geo from core.dim_geo_istat
  union all select geo, label_en, nuts2021, null from read_parquet('{ROOT}/data/processed/dim_geo_istat__ACCOUNTS.parquet')) group by geo""")

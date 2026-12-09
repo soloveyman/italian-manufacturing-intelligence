@@ -1,0 +1,209 @@
+{
+ "dataset": "nama_10r_3empers",
+ "rows": 1032,
+ "key_dims": [
+  "geo",
+  "nace_code",
+  "indicator",
+  "unit",
+  "emp_status"
+ ],
+ "geos": [
+  "IT",
+  "ITH5",
+  "ITH51",
+  "ITH52",
+  "ITH53",
+  "ITH54",
+  "ITH55",
+  "ITH56",
+  "ITH57",
+  "ITH58",
+  "ITH59"
+ ],
+ "indicators": [
+  "EMP_NA"
+ ],
+ "units": [
+  "THS"
+ ],
+ "years": [
+  2022,
+  2023,
+  2024
+ ],
+ "dup_keys": 0,
+ "series": 495,
+ "grid_expected": 1485,
+ "grid_actual": 1032,
+ "null_values": 0,
+ "status_counts": {
+  "none": 1032
+ },
+ "null_without_flag": 0,
+ "null_by_year_status": [],
+ "status_by_year": [
+  {
+   "year": 2022,
+   "status": "none",
+   "n": 495
+  },
+  {
+   "year": 2023,
+   "status": "none",
+   "n": 495
+  },
+  {
+   "year": 2024,
+   "status": "none",
+   "n": 42
+  }
+ ],
+ "coverage_by_year": [
+  {
+   "year": 2022,
+   "rows": 495,
+   "values": 495,
+   "share": 1.0
+  },
+  {
+   "year": 2023,
+   "rows": 495,
+   "values": 495,
+   "share": 1.0
+  },
+  {
+   "year": 2024,
+   "rows": 42,
+   "values": 42,
+   "share": 1.0
+  }
+ ],
+ "values_by_geo_year": [
+  {
+   "geo": "IT",
+   "2022": 45.0,
+   "2023": 45.0,
+   "2024": 21.0
+  },
+  {
+   "geo": "ITH5",
+   "2022": 45.0,
+   "2023": 45.0,
+   "2024": 21.0
+  },
+  {
+   "geo": "ITH51",
+   "2022": 45.0,
+   "2023": 45.0,
+   "2024": NaN
+  },
+  {
+   "geo": "ITH52",
+   "2022": 45.0,
+   "2023": 45.0,
+   "2024": NaN
+  },
+  {
+   "geo": "ITH53",
+   "2022": 45.0,
+   "2023": 45.0,
+   "2024": NaN
+  },
+  {
+   "geo": "ITH54",
+   "2022": 45.0,
+   "2023": 45.0,
+   "2024": NaN
+  },
+  {
+   "geo": "ITH55",
+   "2022": 45.0,
+   "2023": 45.0,
+   "2024": NaN
+  },
+  {
+   "geo": "ITH56",
+   "2022": 45.0,
+   "2023": 45.0,
+   "2024": NaN
+  },
+  {
+   "geo": "ITH57",
+   "2022": 45.0,
+   "2023": 45.0,
+   "2024": NaN
+  },
+  {
+   "geo": "ITH58",
+   "2022": 45.0,
+   "2023": 45.0,
+   "2024": NaN
+  },
+  {
+   "geo": "ITH59",
+   "2022": 45.0,
+   "2023": 45.0,
+   "2024": NaN
+  }
+ ],
+ "series_with_all_years": 42,
+ "series_with_fewer_years": 453,
+ "series_without_any_value": 0,
+ "yoy_abs_dlog_gt_0.5": 0,
+ "yoy_big_examples": [],
+ "zero_or_negative": 0,
+ "value_min_max": [
+  0.2,
+  26507.8
+ ],
+ "checks": {
+  "sum_9_provinces_vs_ITH5": {
+   "pairs": 90,
+   "max_rel_diff": 2.0185873175002846e-16,
+   "pairs_diff_gt_0.5pct": 0
+  },
+  "ER_share_of_IT_C": [
+   {
+    "indicator": "EMP_NA",
+    "emp_status": "EMP",
+    "year": 2022,
+    "s": 0.1191
+   },
+   {
+    "indicator": "EMP_NA",
+    "emp_status": "EMP",
+    "year": 2023,
+    "s": 0.1196
+   },
+   {
+    "indicator": "EMP_NA",
+    "emp_status": "SAL",
+    "year": 2022,
+    "s": 0.1224
+   },
+   {
+    "indicator": "EMP_NA",
+    "emp_status": "SAL",
+    "year": 2023,
+    "s": 0.1228
+   },
+   {
+    "indicator": "EMP_NA",
+    "emp_status": "SELF",
+    "year": 2022,
+    "s": 0.0923
+   },
+   {
+    "indicator": "EMP_NA",
+    "emp_status": "SELF",
+    "year": 2023,
+    "s": 0.0918
+   }
+  ],
+  "SAL_plus_SELF_vs_EMP": {
+   "pairs": 344,
+   "max_abs_diff_ths": 3.637978807091713e-12
+  }
+ }
+}

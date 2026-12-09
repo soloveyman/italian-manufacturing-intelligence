@@ -1,0 +1,501 @@
+{
+ "rows": 2928285,
+ "search_types": {
+  "Totale imprese": 2928285
+ },
+ "rows_total_imprese": 2928285,
+ "freq_rows": [
+  {
+   "freq": "A",
+   "classification": "ATECO_2007",
+   "n": 146465
+  },
+  {
+   "freq": "Q",
+   "classification": "ATECO_2007",
+   "n": 2348160
+  },
+  {
+   "freq": "Q",
+   "classification": "ATECO_2025",
+   "n": 433660
+  }
+ ],
+ "periods_Q": [
+  "2022-Q1",
+  "2022-Q2",
+  "2022-Q3",
+  "2022-Q4",
+  "2023-Q1",
+  "2023-Q2",
+  "2023-Q3",
+  "2023-Q4",
+  "2024-Q1",
+  "2024-Q2",
+  "2024-Q3",
+  "2024-Q4",
+  "2025-Q1",
+  "2025-Q2",
+  "2025-Q3",
+  "2025-Q4",
+  "2026-Q1",
+  "2026-Q2",
+  "2026-Q3"
+ ],
+ "geos": 105,
+ "regions": 20,
+ "codes_by_classification": {
+  "ATECO_2007": 89,
+  "ATECO_2025": 88
+ },
+ "legal_forms": [
+  "ALTRE FORME",
+  "IMPRESE INDIVIDUALI",
+  "SOCIETA' DI CAPITALE",
+  "SOCIETA' DI PERSONE"
+ ],
+ "null_values": 0,
+ "negative_values_by_indicator": {
+  "balance": 126115
+ },
+ "zero_values_by_indicator": {
+  "active": 15423,
+  "balance": 377465,
+  "cessations": 395133,
+  "registered": 1109,
+  "registrations": 433238
+ },
+ "dup_keys": 0,
+ "grid_Q": {
+  "ATECO_2007": {
+   "expected_per_indicator": 598080,
+   "actual": {
+    "active": 469632,
+    "balance": 469632,
+    "cessations": 469632,
+    "registered": 469632,
+    "registrations": 469632
+   }
+  },
+  "ATECO_2025": {
+   "expected_per_indicator": 110880,
+   "actual": {
+    "active": 86732,
+    "balance": 86732,
+    "cessations": 86732,
+    "registered": 86732,
+    "registrations": 86732
+   }
+  }
+ },
+ "nace_code_samples": [
+  "A01",
+  "A02",
+  "A03",
+  "B05",
+  "B06",
+  "B07",
+  "B08",
+  "B09",
+  "C10",
+  "C11",
+  "C12",
+  "C13",
+  "...",
+  "T96",
+  "T97",
+  "T98",
+  "U97",
+  "U98",
+  "U99",
+  "V99",
+  "XImprese"
+ ],
+ "cells": 556364,
+ "balance_ne_reg_minus_cess": 0,
+ "active_gt_registered": 0,
+ "registered_zero_active_pos": 0,
+ "stock_flow_ATECO2007": {
+  "cells": 439740,
+  "diff_zero": 285663,
+  "diff_nonzero": 154077,
+  "diff_quantiles_1_50_99": [
+   -32.0,
+   0.0,
+   13.0
+  ]
+ },
+ "italy_total_by_quarter_ATECO2007": [
+  {
+   "period_label": "2022-Q1",
+   "active": 5157408,
+   "balance": -1149,
+   "cessations": 103104,
+   "registered": 6054512,
+   "registrations": 101955,
+   "stock_change": NaN,
+   "gap": NaN
+  },
+  {
+   "period_label": "2022-Q2",
+   "active": 5177184,
+   "balance": 32406,
+   "cessations": 50197,
+   "registered": 6070620,
+   "registrations": 82603,
+   "stock_change": 16108.0,
+   "gap": -16298.0
+  },
+  {
+   "period_label": "2022-Q3",
+   "active": 5155390,
+   "balance": 13330,
+   "cessations": 45472,
+   "registered": 6050847,
+   "registrations": 58802,
+   "stock_change": -19773.0,
+   "gap": -33103.0
+  },
+  {
+   "period_label": "2022-Q4",
+   "active": 5129335,
+   "balance": 3431,
+   "cessations": 65773,
+   "registered": 6019276,
+   "registrations": 69204,
+   "stock_change": -31571.0,
+   "gap": -35002.0
+  },
+  {
+   "period_label": "2023-Q1",
+   "active": 5106271,
+   "balance": -7443,
+   "cessations": 109231,
+   "registered": 5988421,
+   "registrations": 101788,
+   "stock_change": -30855.0,
+   "gap": -23412.0
+  },
+  {
+   "period_label": "2023-Q2",
+   "active": 5121221,
+   "balance": 28286,
+   "cessations": 50991,
+   "registered": 5996675,
+   "registrations": 79277,
+   "stock_change": 8254.0,
+   "gap": -20032.0
+  },
+  {
+   "period_label": "2023-Q3",
+   "active": 5120025,
+   "balance": 15407,
+   "cessations": 43829,
+   "registered": 5986247,
+   "registrations": 59236,
+   "stock_change": -10428.0,
+   "gap": -25835.0
+  },
+  {
+   "period_label": "2023-Q4",
+   "active": 5097617,
+   "balance": 5789,
+   "cessations": 65960,
+   "registered": 5957137,
+   "registrations": 71749,
+   "stock_change": -29110.0,
+   "gap": -34899.0
+  },
+  {
+   "period_label": "2024-Q1",
+   "active": 5083500,
+   "balance": -10951,
+   "cessations": 117832,
+   "registered": 5929177,
+   "registrations": 106881,
+   "stock_change": -27960.0,
+   "gap": -17009.0
+  },
+  {
+   "period_label": "2024-Q2",
+   "active": 5094479,
+   "balance": 29489,
+   "cessations": 51967,
+   "registered": 5923648,
+   "registrations": 81456,
+   "stock_change": -5529.0,
+   "gap": -35018.0
+  },
+  {
+   "period_label": "2024-Q3",
+   "active": 5097418,
+   "balance": 15227,
+   "cessations": 47372,
+   "registered": 5915799,
+   "registrations": 62599,
+   "stock_change": -7849.0,
+   "gap": -23076.0
+  },
+  {
+   "period_label": "2024-Q4",
+   "active": 5052350,
+   "balance": 3091,
+   "cessations": 68808,
+   "registered": 5876871,
+   "registrations": 71899,
+   "stock_change": -38928.0,
+   "gap": -42019.0
+  },
+  {
+   "period_label": "2025-Q1",
+   "active": 5044698,
+   "balance": -3061,
+   "cessations": 108066,
+   "registered": 5864865,
+   "registrations": 105005,
+   "stock_change": -12006.0,
+   "gap": -8945.0
+  },
+  {
+   "period_label": "2025-Q2",
+   "active": 5063175,
+   "balance": 32800,
+   "cessations": 47405,
+   "registered": 5885209,
+   "registrations": 80205,
+   "stock_change": 20344.0,
+   "gap": -12456.0
+  },
+  {
+   "period_label": "2025-Q3",
+   "active": 5066352,
+   "balance": 16920,
+   "cessations": 44337,
+   "registered": 5878107,
+   "registrations": 61257,
+   "stock_change": -7102.0,
+   "gap": -24022.0
+  },
+  {
+   "period_label": "2025-Q4",
+   "active": 5034652,
+   "balance": 9940,
+   "cessations": 67126,
+   "registered": 5849524,
+   "registrations": 77066,
+   "stock_change": -28583.0,
+   "gap": -38523.0
+  }
+ ],
+ "annual_vs_quarters_2025": {
+  "registered": {
+   "annual_total": 5849524,
+   "from_quarters": 5849524,
+   "geos_with_diff": 0
+  },
+  "active": {
+   "annual_total": 5034652,
+   "from_quarters": 5034652,
+   "geos_with_diff": 0
+  },
+  "registrations": {
+   "annual_total": 323533,
+   "from_quarters": 323533,
+   "geos_with_diff": 0
+  },
+  "cessations": {
+   "annual_total": 266934,
+   "from_quarters": 266934,
+   "geos_with_diff": 0
+  },
+  "balance": {
+   "annual_total": 56599,
+   "from_quarters": 56599,
+   "geos_with_diff": 0
+  }
+ },
+ "ER_provinces_in_data": [
+  "BOLOGNA",
+  "FERRARA",
+  "FORLI' - CESENA",
+  "MODENA",
+  "PARMA",
+  "PIACENZA",
+  "RAVENNA",
+  "REGGIO EMILIA",
+  "RIMINI"
+ ],
+ "active_Italy_total_by_quarter": {
+  "2022-Q1": 5157408,
+  "2022-Q2": 5177184,
+  "2022-Q3": 5155390,
+  "2022-Q4": 5129335,
+  "2023-Q1": 5106271,
+  "2023-Q2": 5121221,
+  "2023-Q3": 5120025,
+  "2023-Q4": 5097617,
+  "2024-Q1": 5083500,
+  "2024-Q2": 5094479,
+  "2024-Q3": 5097418,
+  "2024-Q4": 5052350,
+  "2025-Q1": 5044698,
+  "2025-Q2": 5063175,
+  "2025-Q3": 5066352,
+  "2025-Q4": 5034652,
+  "2026-Q1": 5000391,
+  "2026-Q2": 5019166,
+  "2026-Q3": 5023725
+ },
+ "active_Italy_C_by_quarter": {
+  "2022-Q1": 465277,
+  "2022-Q2": 465064,
+  "2022-Q3": 460400,
+  "2022-Q4": 457000,
+  "2023-Q1": 453275,
+  "2023-Q2": 452685,
+  "2023-Q3": 451495,
+  "2023-Q4": 448423,
+  "2024-Q1": 445216,
+  "2024-Q2": 443849,
+  "2024-Q3": 442828,
+  "2024-Q4": 437102,
+  "2025-Q1": 434228,
+  "2025-Q2": 433667,
+  "2025-Q3": 432372,
+  "2025-Q4": 427894,
+  "2026-Q1": 423588,
+  "2026-Q2": 421852,
+  "2026-Q3": 420615
+ },
+ "active_ER_total_by_quarter": {
+  "2022-Q1": 400106,
+  "2022-Q2": 401235,
+  "2022-Q3": 399179,
+  "2022-Q4": 397523,
+  "2023-Q1": 395219,
+  "2023-Q2": 394149,
+  "2023-Q3": 394772,
+  "2023-Q4": 391426,
+  "2024-Q1": 389627,
+  "2024-Q2": 390432,
+  "2024-Q3": 390695,
+  "2024-Q4": 388601,
+  "2025-Q1": 387188,
+  "2025-Q2": 387463,
+  "2025-Q3": 387940,
+  "2025-Q4": 383912,
+  "2026-Q1": 382578,
+  "2026-Q2": 383544,
+  "2026-Q3": 382873
+ },
+ "active_ER_C_by_quarter": {
+  "2022-Q1": 41817,
+  "2022-Q2": 41772,
+  "2022-Q3": 41328,
+  "2022-Q4": 40958,
+  "2023-Q1": 40574,
+  "2023-Q2": 40267,
+  "2023-Q3": 40256,
+  "2023-Q4": 39992,
+  "2024-Q1": 39734,
+  "2024-Q2": 39606,
+  "2024-Q3": 39521,
+  "2024-Q4": 39145,
+  "2025-Q1": 38872,
+  "2025-Q2": 38736,
+  "2025-Q3": 38702,
+  "2025-Q4": 38240,
+  "2026-Q1": 37938,
+  "2026-Q2": 37828,
+  "2026-Q3": 37656
+ },
+ "C_divisions_Q4_2025_to_Q1_2026_log_change": {
+  "C22": -0.0296,
+  "C28": -0.0212,
+  "C14": -0.021,
+  "C16": -0.0181,
+  "C23": -0.0127,
+  "C31": -0.0126,
+  "C32": -0.0111,
+  "C30": -0.0108
+ },
+ "C_divisions_typical_abs_log_change_median": 0.0059,
+ "C_divisions_with_jump_gt_5x_typical": [
+  "C22"
+ ],
+ "codes_only_2007": [
+  "G45",
+  "J61",
+  "J62",
+  "J63",
+  "K64",
+  "K65",
+  "K66",
+  "L68",
+  "M69",
+  "M70",
+  "M71",
+  "M72",
+  "M73",
+  "M74",
+  "M75",
+  "N77",
+  "N78",
+  "N79",
+  "N80",
+  "N81",
+  "N82",
+  "O84",
+  "P85",
+  "Q86",
+  "Q87",
+  "Q88",
+  "R90",
+  "R91",
+  "R92",
+  "R93",
+  "S94",
+  "S95",
+  "S96",
+  "T97",
+  "T98",
+  "U99"
+ ],
+ "codes_only_2025": [
+  "K61",
+  "K62",
+  "K63",
+  "L64",
+  "L65",
+  "L66",
+  "M68",
+  "N69",
+  "N70",
+  "N71",
+  "N72",
+  "N73",
+  "N74",
+  "N75",
+  "O77",
+  "O78",
+  "O79",
+  "O80",
+  "O81",
+  "O82",
+  "P84",
+  "Q85",
+  "R86",
+  "R87",
+  "R88",
+  "S90",
+  "S91",
+  "S92",
+  "S93",
+  "T94",
+  "T95",
+  "T96",
+  "U97",
+  "U98",
+  "V99"
+ ]
+}
