@@ -7,7 +7,7 @@
 ```
 uv sync
 uv run python scripts/download_raw.py                 # data/raw (файлы + MANIFEST)
-for d in sts_inpr_m sts_intv_m sts_inlb_q sbs_r_nuts2021 lfst_r_lfe2en2 nama_10r_3empers nama_10r_3gva; do
+for d in sts_inpr_m sts_intv_m sts_inpp_m sts_inlb_q sbs_r_nuts2021 lfst_r_lfe2en2 nama_10r_3empers nama_10r_3gva; do
   uv run python scripts/etl/build_eurostat.py $d      # Eurostat JSON-stat -> interim + processed
 done
 for f in $(ls data/raw/istat/*.csv | xargs -n1 basename | sed 's/__.*//'); do
@@ -20,6 +20,7 @@ uv run python scripts/etl/build_istat_coe.py
 uv run python scripts/etl/build_istat_sbsreg.py
 uv run python scripts/etl/build_istat_asia.py
 uv run python scripts/etl/build_istat_accounts.py
+uv run python scripts/etl/build_prices.py            # HICP, NIC, склейка NIC, справочник рядов цен (D58)
 uv run python scripts/etl/load_duckdb.py              # база + печать кросс-проверок
 ```
 
@@ -34,6 +35,10 @@ uv run python scripts/etl/load_duckdb.py              # база + печать 
 | `core.fact_quarterly` | Квартальные: Eurostat `sts_inlb_q`; ISTAT `COE_REG` (экспорт/импорт) | 11 876 |
 | `core.fact_annual` | Годовые: Eurostat `sbs_r_nuts2021`, `lfst_r_lfe2en2`, `nama_10r_3empers`, `nama_10r_3gva`; ISTAT `COE_REG`, `SBSREG_1`, `ASIAUE1P_4`, `ASIAULP_6`, `TNA1_1/2/5`, `OCCTSEC2010_1/2` | 609 734 |
 | `core.v_latest_edition` | `fact_annual` с последней редакцией по каждому ряду (D6) | 504 652 |
+| `core.v_price_index_monthly`, `core.v_price_index_annual` | Индексы цен: цены производителей Италии по NACE (2021=100), HICP Италии (2015=100), NIC Италии и ER (склеен к 2025=100). Годовой — среднее при 12 месяцах и пересчёт к 2021=100 (D58) | — |
+| `core.v_turnover_real_annual` | Оборот SBSREG_1 (тыс. евро, регионы, 2022–2023) в ценах 2021: номинал ÷ индекс цен производителей; в колонке `ppi_applied` назван применённый индекс (для регионов — национальный прокси) | 1 100 |
+| `core.v_turnover_index_real_monthly` | Индекс оборота ISTAT (ORDFATT_9, NSA, T) ÷ индекс цен производителей; рядом объёмный индекс ISTAT (ORDFATT_10) там, где он есть | 1 482 |
+| `core.dim_price_index`, `core.price_splice` | Источник, база, качество и применение каждого ряда цен; коэффициенты склейки NIC (расчётный и официальный ISTAT) | 3 / 2 |
 | `core.dim_nace_r2`, `core.dim_indicator`, `core.dim_geo` | Справочники Eurostat (отрасли, показатели, территории) | 441 / 15 / 11 |
 | `core.dim_activity_istat` | Отрасли ISTAT: уровень, код Eurostat, название | 559 |
 | `core.dim_industry_istat_a64` | Отрасли территориальных счетов ISTAT, код Eurostat A*10 | 42 |
@@ -64,6 +69,9 @@ uv run python scripts/etl/load_duckdb.py              # база + печать 
 | Набор | Период | Территория | Отрасль |
 |---|---|---|---|
 | Eurostat `sts_inpr_m`, `sts_intv_m` | 2022-01…2026-09 | Италия | NACE C и подразделения (оборот: меньше позиций) |
+| Eurostat `sts_inpp_m` | 2020-01…2026-10 | Италия | NACE B-E, C и подотрасли, MIG |
+| Eurostat `prc_hicp_midx`, `prc_hicp_minr` | 2020-01…2025-12; 2026-01…2026-10 | Италия | общий индекс |
+| ISTAT `NIC_B2015`, `NIC_B2025` | 2020-01…2025-12; 2026-01…2026-11 | Италия, Эмилия-Романья (`ITD5`) | общий индекс |
 | Eurostat `sts_inlb_q` | 2022-Q1…2026-Q3 | Италия | 60 позиций NACE |
 | Eurostat `sbs_r_nuts2021` | 2022–2024 (2024 оценка) | Италия, ЭР | C10…C33 |
 | Eurostat `lfst_r_lfe2en2` | 2022–2025 | Италия, ЭР | 12 разделов (C отдельно нет, только B-E) |

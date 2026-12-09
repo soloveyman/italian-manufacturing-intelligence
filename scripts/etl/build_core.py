@@ -27,7 +27,7 @@ for t in LEGACY:
     ctx[t] = (sel, extra)
 union = " union all ".join(
     f"select '{t}' as legacy, {ctx[t][0]}, geo, nace_code, classification, period, period_label, {ctx[t][1]}, "
-    f"cast(dl_date as date) as dl_date, cast(value as double) as value, status as status_src, "
+    f"coalesce(try_strptime(cast(dl_date as varchar), '%Y%m%d')::date, try_cast(dl_date as date)) as dl_date, cast(value as double) as value, status as status_src, "
     f"try_cast(substr(cast({'edition' if 'edition' in ctx[t][1] and t == 'fact_annual' else 'null'} as varchar), 6) as integer) as edition_rank from core.{t}" for t in LEGACY)
 con.execute(f"create temp table stg as {union}")
 
@@ -118,6 +118,11 @@ PLAN = [  # source, dataset, search_type, freq, from, to, in_core, note
  ("infocamere", "MOVIMPRESE", "Artigiane", "Q", "2022-01-01", "2026-07-01", True, "докачка отложена (решение владельца)"),
  ("istat", "COE_PROV", None, "Q", "2022-01-01", "2026-04-01", True, "экспорт «всего» по провинциям; импорт по провинциям не загружен"),
  ("unioncamere", "UCER_PROV_SURVEY", None, "Q", "2022-01-01", "2025-10-01", True, "опрос, доли ответов; 2025-Q4 — отдельный выпуск"),
+ ("eurostat", "sts_inpp_m", None, "M", "2020-01-01", "2026-10-01", True, "цены производителей, дефлятор (D58)"),
+ ("eurostat", "prc_hicp_midx", None, "M", "2020-01-01", "2025-12-01", True, "HICP Италия, до 2025-12"),
+ ("eurostat", "prc_hicp_minr", None, "M", "2026-01-01", "2026-10-01", True, "HICP Италия, с 2026-01 (ноябрь пока без значения)"),
+ ("istat", "NIC_B2015", None, "M", "2020-01-01", "2025-12-01", True, "NIC Италия и ER, база 2015"),
+ ("istat", "NIC_B2025", None, "M", "2026-01-01", "2026-11-01", True, "NIC Италия и ER, база 2025; ноябрь предварительный; у ER ноября нет"),
  ("bancaditalia", "BDI_ER_TRADE", None, "A", "2022-01-01", "2025-01-01", True, "отраслевой экспорт ER, ключ целый (D41); в данных есть и годы до 2022, не удалены"),
 ]
 for r in PLAN:

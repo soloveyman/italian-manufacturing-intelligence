@@ -6,17 +6,17 @@ ROOT = Path(__file__).resolve().parents[2]
 (ROOT / "data/imi.duckdb").unlink(missing_ok=True)  # база пересобирается целиком
 con = duckdb.connect(str(ROOT / "data/imi.duckdb"))
 con.execute("create schema if not exists interim; create schema if not exists core;")
-DS = {"monthly": ["sts_inpr_m", "sts_intv_m"], "quarterly": ["sts_inlb_q"], "annual": ["sbs_r_nuts2021", "lfst_r_lfe2en2", "nama_10r_3empers", "nama_10r_3gva"]}
+DS = {"monthly": ["sts_inpr_m", "sts_intv_m", "sts_inpp_m"], "quarterly": ["sts_inlb_q"], "annual": ["sbs_r_nuts2021", "lfst_r_lfe2en2", "nama_10r_3empers", "nama_10r_3gva"]}
 ALL = [d for v in DS.values() for d in v]
 for ds in ALL:
     con.execute(f"create or replace table interim.eurostat_{ds} as select * from read_parquet('{ROOT}/data/interim/eurostat__{ds}.parquet')")
-ISTAT = {"monthly": ["istat_INDXPRODIND_1_6", "istat_ORDFATT_9", "istat_ORDFATT_10"], "annual": ["istat_COE_REG", "istat_SBSREG_1", "istat_ASIAUE1P_4", "istat_ASIAULP_6", "istat_TNA1_1", "istat_TNA1_2", "istat_TNA1_5", "istat_OCCTSEC2010_1", "istat_OCCTSEC2010_2"], "quarterly": ["istat_COE_REG", "istat_COE_PROV"]}  # файлы processed вида fact_<freq>__<имя>.parquet
+ISTAT = {"monthly": ["istat_INDXPRODIND_1_6", "istat_ORDFATT_9", "istat_ORDFATT_10", "eurostat_prc_hicp_midx", "eurostat_prc_hicp_minr", "istat_NIC_B2015", "istat_NIC_B2025"], "annual": ["istat_COE_REG", "istat_SBSREG_1", "istat_ASIAUE1P_4", "istat_ASIAULP_6", "istat_TNA1_1", "istat_TNA1_2", "istat_TNA1_5", "istat_OCCTSEC2010_1", "istat_OCCTSEC2010_2"], "quarterly": ["istat_COE_REG", "istat_COE_PROV"]}  # файлы processed вида fact_<freq>__<имя>.parquet
 for fr, lst in DS.items():
     files = [f"fact_{fr}__eurostat_{ds}.parquet" for ds in lst] + [f"fact_{fr}__{n}.parquet" for n in ISTAT.get(fr, [])]
     con.execute(f"create or replace table core.fact_{fr} as select * replace (cast(market as varchar) as market) from (" + " union all by name ".join(
         f"select * from read_parquet('{ROOT}/data/processed/{f}')" for f in files) + ")")
 con.execute("create or replace table core.dim_activity_istat as select activity_code, any_value(level) level, any_value(eurostat_division_code) eurostat_division_code, max(label_en) label_en, case when max(label_en) is null then 'название не загружено' end label_note from (" + " union all ".join(
-    f"select * from read_parquet('{ROOT}/data/processed/dim_activity_istat__{n[6:]}.parquet')" for n in ISTAT["monthly"] + ["istat_SBSREG_1", "istat_ASIAUE1P_4", "istat_ASIAULP_6"]) + ") group by 1")
+    f"select * from read_parquet('{ROOT}/data/processed/dim_activity_istat__{n[6:]}.parquet')" for n in ["istat_INDXPRODIND_1_6", "istat_ORDFATT_9", "istat_ORDFATT_10", "istat_SBSREG_1", "istat_ASIAUE1P_4", "istat_ASIAULP_6"]) + ") group by 1")
 con.execute(f"""create or replace table core.dim_geo_istat as select distinct * from (
  select * from read_parquet('{ROOT}/data/processed/dim_geo_istat__COE_REG.parquet')
  union all select * from read_parquet('{ROOT}/data/processed/dim_geo_istat__ASIA.parquet')
@@ -94,3 +94,13 @@ print("movimprese:", con.sql("select count(*), count(distinct period_label), cou
       "ER 2026-Q3 active (Totale imprese, все секции):", con.sql("select sum(value) from core.fact_movimprese where region='EMILIA ROMAGNA' and period_label='2026-Q3' and indicator='active' and search_type='Totale imprese'").fetchall())
 
 # --- пометки качества (после сборки всех фактов): uv run python scripts/etl/apply_quality_flags.py
+
+# --- цены и оборот в реальных ценах (D58): справочники, затем представления из sql/real_prices.sql ---
+for ds in ("prc_hicp_midx", "prc_hicp_minr"):
+    con.execute(f"create or replace table interim.eurostat_{ds} as select * from read_parquet('{ROOT}/data/interim/eurostat__{ds}.parquet')")
+con.execute(f"create or replace table core.dim_price_index as select * from read_parquet('{ROOT}/data/processed/dim_price_index.parquet')")
+con.execute(f"create or replace table core.price_splice as select * from read_parquet('{ROOT}/data/processed/dim_price_splice__NIC.parquet')")
+con.execute((ROOT / "sql/real_prices.sql").read_text())
+print("цены (месячные ряды, строк / значений):", con.sql("select dataset, count(*), count(value), min(period_label), max(period_label) from core.fact_monthly where dataset in ('sts_inpp_m','prc_hicp_midx','prc_hicp_minr','NIC_B2015','NIC_B2025') group by 1 order by 1").fetchall())
+print("реальный оборот, годовой (строк по статусу дефлятора):", con.sql("select deflator_status, count(*) from core.v_turnover_real_annual group by 1").fetchall())
+print("реальный оборот, месячный (строк / с объёмным индексом ISTAT):", con.sql("select count(*), count(turnover_index_volume_istat) from core.v_turnover_index_real_monthly").fetchall())
