@@ -1,0 +1,76 @@
+# Словарь данных
+
+База `data/imi.duckdb` (DuckDB) собирается командой `uv run python scripts/etl/load_duckdb.py` из Parquet-файлов слоёв `interim` и `processed`. Решения, на которых стоит схема, — в `decisions.md`.
+
+## Как пересобрать с нуля
+
+```
+uv sync
+uv run python scripts/download_raw.py                 # data/raw (файлы + MANIFEST)
+for d in sts_inpr_m sts_intv_m sts_inlb_q sbs_r_nuts2021 lfst_r_lfe2en2 nama_10r_3empers nama_10r_3gva; do
+  uv run python scripts/etl/build_eurostat.py $d      # Eurostat JSON-stat -> interim + processed
+done
+for f in $(ls data/raw/istat/*.csv | xargs -n1 basename | sed 's/__.*//'); do
+  uv run python scripts/etl/build_istat_interim.py $f # ISTAT CSV -> interim
+done
+uv run python scripts/etl/build_istat_monthly.py 115_333_DF_DCSC_INDXPRODIND_1_6 INDXPRODIND_1_6
+uv run python scripts/etl/build_istat_monthly.py 114_191_DF_DCSC_ORDFATT_9 ORDFATT_9
+uv run python scripts/etl/build_istat_monthly.py 114_191_DF_DCSC_ORDFATT_10 ORDFATT_10
+uv run python scripts/etl/build_istat_coe.py
+uv run python scripts/etl/build_istat_sbsreg.py
+uv run python scripts/etl/build_istat_asia.py
+uv run python scripts/etl/build_istat_accounts.py
+uv run python scripts/etl/load_duckdb.py              # база + печать кросс-проверок
+```
+
+Справочники кодов ISTAT (`data/raw/istat/codelists/istat_codelists__dl20261208.json`) в CSV не входят и получены отдельно (решение D16); при пересборке с нуля этот файл нужно сохранить.
+
+## Таблицы базы
+
+| Схема.таблица | Что это | Строк |
+|---|---|---:|
+| `interim.*` (19 таблиц) | Данные «как в источнике», по одной таблице на файл; `eurostat_<набор>`, `istat_<префикс файла>` | — |
+| `core.fact_monthly` | Месячные ряды: Eurostat `sts_inpr_m`, `sts_intv_m`; ISTAT `INDXPRODIND_1_6`, `ORDFATT_9`, `ORDFATT_10` | 161 934 |
+| `core.fact_quarterly` | Квартальные: Eurostat `sts_inlb_q`; ISTAT `COE_REG` (экспорт/импорт) | 11 876 |
+| `core.fact_annual` | Годовые: Eurostat `sbs_r_nuts2021`, `lfst_r_lfe2en2`, `nama_10r_3empers`, `nama_10r_3gva`; ISTAT `COE_REG`, `SBSREG_1`, `ASIAUE1P_4`, `ASIAULP_6`, `TNA1_1/2/5`, `OCCTSEC2010_1/2` | 609 734 |
+| `core.v_latest_edition` | `fact_annual` с последней редакцией по каждому ряду (D6) | 504 652 |
+| `core.dim_nace_r2`, `core.dim_indicator`, `core.dim_geo` | Справочники Eurostat (отрасли, показатели, территории) | 441 / 15 / 11 |
+| `core.dim_activity_istat` | Отрасли ISTAT: уровень, код Eurostat, название | 559 |
+| `core.dim_industry_istat_a64` | Отрасли территориальных счетов ISTAT, код Eurostat A*10 | 42 |
+| `core.dim_geo_istat` | Территории ISTAT (139): название, NUTS 2021, родитель | 139 |
+| `core.dim_indicator_istat`, `dim_section_istat`, `dim_legal_form_istat`, `dim_size_class_istat`, `dim_edition_istat` | Прочие справочники ISTAT | — |
+
+## Колонки таблиц фактов
+
+| Колонка | Смысл |
+|---|---|
+| `source`, `dataset` | `eurostat` / `istat` и имя набора |
+| `geo` | Код территории: Eurostat NUTS 2021 (`IT`, `ITH5`), ISTAT собственные (`ITD5`); соответствие в `dim_geo_istat.nuts2021` |
+| `nace_code`, `classification` | Код отрасли и какая это классификация (D7) |
+| `freq`, `period`, `period_label` | Частота (`M`/`Q`/`A`), дата начала периода, исходная метка периода |
+| `indicator`, `unit`, `base_year` | Показатель (расшифровка в `dim_indicator*`), единица, базовый год индекса (2021 для индексов, 2020 для цепных объёмов) |
+| `adjustment` | `NSA` (сырые), `CA` (календарь), `SCA` (сезонность и календарь) (D8) |
+| `sex`, `age`, `emp_status` | Разбивки LFS и занятости (`EMP`, `SAL`, `SELF`) |
+| `market` | Рынок оборота ISTAT: `T` всего, `D` внутренний, `E` внешний, `Z` еврозона без Италии, `X` вне еврозоны |
+| `size_class`, `legal_form`, `with_employees` | Разбивки ASIA |
+| `edition`, `valuation`, `price_basis`, `nonfin_assets`, `employment_type` | Измерения территориальных счетов и занятости ISTAT |
+| `value`, `status` | Значение; флаг (`|C` конфиденциально, `i` оценка Eurostat, `p` предварительное, `e` оценка, `u` низкая надёжность) |
+| `dl_date`, `source_updated` | Дата выгрузки и метка обновления источника (где есть) |
+
+Колонки, не применимые к набору, пустые. Ключ строки внутри набора: `geo, nace_code, indicator, unit, adjustment, period` + разбивки набора (проверяется на дубли при сборке).
+
+## Покрытие наборов
+
+| Набор | Период | Территория | Отрасль |
+|---|---|---|---|
+| Eurostat `sts_inpr_m`, `sts_intv_m` | 2022-01…2026-09 | Италия | NACE C и подразделения (оборот: меньше позиций) |
+| Eurostat `sts_inlb_q` | 2022-Q1…2026-Q3 | Италия | 60 позиций NACE |
+| Eurostat `sbs_r_nuts2021` | 2022–2024 (2024 оценка) | Италия, ЭР | C10…C33 |
+| Eurostat `lfst_r_lfe2en2` | 2022–2025 | Италия, ЭР | 12 разделов (C отдельно нет, только B-E) |
+| Eurostat `nama_10r_3gva`, `nama_10r_3empers` | 2022–2024 (2024 почти пусто) | Италия, ЭР, 9 провинций | A*10, C отдельно |
+| ISTAT `INDXPRODIND_1_6` | 2022-01…2026-09 | Италия | 347 кодов ATECO (до классов) |
+| ISTAT `ORDFATT_9/10` | 2022-01…2026-09 | Италия | 150 кодов, рынки D/E/T |
+| ISTAT `COE_REG` | 2022…2026-Q2 | 22 региона | только разделы ATECO |
+| ISTAT `SBSREG_1` | 2022–2023 | 22 региона | 115 кодов (до C10…C33, торговля по группам) |
+| ISTAT `ASIAUE1P_4`, `ASIAULP_6` | 2022–2024 | ЭР и 9 провинций | 329–333 кода, размер и правовая форма |
+| ISTAT `TNA1_1/2/5`, `OCCTSEC2010_1/2` | 2022–2024 (отрасли до 2023) | 139 территорий (регионы, провинции) | A*64 (C делится на 9 групп) |
