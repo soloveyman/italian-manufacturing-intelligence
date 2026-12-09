@@ -2,7 +2,7 @@
 
 Нужен потому, что сервер ISTAT отдаёт импорт по провинциям в таблицу на сайте, но не через API и не файлом (D50).
 Формат: шапка «Periodo<TAB>2020-Q1<TAB>...», строки «[КОД] Название<TAB>значение<TAB>...», точка = разделитель тысяч.
-Запуск: uv run python scripts/etl/build_istat_coe_paste.py <файл.txt> <EV|IV> <ALL|раздел CPA> <YYYYMMDD дата выгрузки>
+Запуск: uv run python scripts/etl/build_istat_coe_paste.py <файл.txt> <EV|IV|ENW|INW> <ALL|раздел CPA> <YYYYMMDD дата выгрузки> [единица: EUR|KG|TONNES, по умолчанию EUR]
 Результат: data/processed/fact_quarterly__istat_COE_PROV_<IND>_<CPA>.parquet (схема как у fact_quarterly) и сверка в консоль.
 Сверка: число значений = строки × периоды, пустые не считаются нулём, дубли ключа, сумма провинций ER = итог ER (где есть все 9).
 """
@@ -15,7 +15,10 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 src, ind, cpa, dl = Path(sys.argv[1]), sys.argv[2], sys.argv[3], sys.argv[4]
-assert ind in ("EV", "IV")
+unit = sys.argv[5] if len(sys.argv) > 5 else "EUR"
+assert ind in ("EV", "IV", "ENW", "INW")  # ENW/INW = вес экспорта/импорта
+assert unit in ("EUR", "KG", "TONNES")
+assert (ind in ("EV", "IV")) == (unit == "EUR"), "массы — не в EUR, стоимость — в EUR"
 text = html.unescape(src.read_text(encoding="utf-8")).replace("\r", "")
 lines = [ln for ln in text.split("\n") if "\t" in ln]
 head = next(ln for ln in lines if ln.startswith("Periodo"))
@@ -40,7 +43,7 @@ dup = int(df.duplicated(["geo", "period_label"]).sum())
 out = pd.DataFrame({
     "source": "istat", "dataset": "COE_PROV", "geo": df["geo"], "nace_code": cpa, "classification": "CPA_ATECO2007_COE",
     "freq": "Q", "period": pd.PeriodIndex(df["period_label"].str.replace("-", ""), freq="Q").to_timestamp().date,
-    "period_label": df["period_label"], "indicator": ind, "unit": "EUR", "base_year": pd.array([pd.NA] * len(df), dtype="Int64"),
+    "period_label": df["period_label"], "indicator": ind, "unit": unit, "base_year": pd.array([pd.NA] * len(df), dtype="Int64"),
     "adjustment": "NSA", "sex": None, "age": None, "emp_status": None, "market": None,
     "value": df["value"], "status": None, "dl_date": dl, "source_updated": None,
 })
