@@ -1,0 +1,223 @@
+{
+ "rows_quarterly": 6086,
+ "rows_annual": 1411,
+ "geos": [
+  "ITC1",
+  "ITC2",
+  "ITC3",
+  "ITC4",
+  "ITD10",
+  "ITD20",
+  "ITD3",
+  "ITD4",
+  "ITD5",
+  "ITDA",
+  "ITE1",
+  "ITE2",
+  "ITE3",
+  "ITE4",
+  "ITF1",
+  "ITF2",
+  "ITF3",
+  "ITF4",
+  "ITF5",
+  "ITF6",
+  "ITG1",
+  "ITG2"
+ ],
+ "sections": [
+  "A",
+  "ALL",
+  "B",
+  "C",
+  "D",
+  "E",
+  "J",
+  "M",
+  "R",
+  "S"
+ ],
+ "quarters": [
+  "2022-01-01",
+  "2026-04-01",
+  18
+ ],
+ "years": [
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "dup_keys": [
+  0,
+  0
+ ],
+ "null_values": [
+  0,
+  0
+ ],
+ "zero_or_negative": [
+  0,
+  0
+ ],
+ "min_value_eur": [
+  8.0,
+  21.0
+ ],
+ "values_lt_1000_eur": [
+  120,
+  27
+ ],
+ "grid_quarterly_expected_per_indicator": 3960,
+ "grid_quarterly_actual": {
+  "EV": 2965,
+  "IV": 3121
+ },
+ "grid_annual_expected_per_indicator": 880,
+ "grid_annual_actual": {
+  "EV": 683,
+  "IV": 728
+ },
+ "share_of_periods_present_by_section_EV": {
+  "A": 1.0,
+  "ALL": 1.0,
+  "B": 1.0,
+  "C": 1.0,
+  "D": 0.06,
+  "E": 0.99,
+  "J": 1.0,
+  "M": 0.41,
+  "R": 0.97,
+  "S": 0.05
+ },
+ "annual_without_quarters": 0,
+ "annual_vs_sum_quarters_max_abs_diff": 0.0,
+ "annual_rows_with_lt4_quarters": 104,
+ "sum_sections_vs_ALL": {
+  "annual": {
+   "pairs": 176,
+   "sections_sum_gt_ALL": 0,
+   "sections_sum_lt_ALL": 176,
+   "shortfall_quantiles_50_90_99_100": [
+    0.0084,
+    0.0294,
+    0.0567,
+    0.0791
+   ],
+   "ER_shortfall_max": 0.011
+  },
+  "quarterly": {
+   "pairs": 792,
+   "sections_sum_gt_ALL": 0,
+   "sections_sum_lt_ALL": 792,
+   "shortfall_quantiles_50_90_99_100": [
+    0.0079,
+    0.0285,
+    0.0654,
+    0.1069
+   ],
+   "ER_shortfall_max": 0.0112
+  }
+ },
+ "yoy_pairs_C_ALL": 1232,
+ "yoy_abs_dlog_gt_0.5": 32,
+ "yoy_big_geos": {
+  "ITF5": 13,
+  "ITE3": 11,
+  "ITG2": 5,
+  "ITE1": 2,
+  "ITF2": 1
+ },
+ "ER_C_bn_eur_quarterly": {
+  "2022-01-01": {
+   "EV": 20.18,
+   "IV": 11.93
+  },
+  "2022-04-01": {
+   "EV": 21.33,
+   "IV": 12.5
+  },
+  "2022-07-01": {
+   "EV": 19.96,
+   "IV": 11.83
+  },
+  "2022-10-01": {
+   "EV": 20.78,
+   "IV": 12.18
+  },
+  "2023-01-01": {
+   "EV": 21.01,
+   "IV": 11.88
+  },
+  "2023-04-01": {
+   "EV": 21.5,
+   "IV": 11.91
+  },
+  "2023-07-01": {
+   "EV": 19.73,
+   "IV": 10.28
+  },
+  "2023-10-01": {
+   "EV": 21.12,
+   "IV": 11.12
+  },
+  "2024-01-01": {
+   "EV": 20.28,
+   "IV": 10.96
+  },
+  "2024-04-01": {
+   "EV": 21.33,
+   "IV": 11.07
+  },
+  "2024-07-01": {
+   "EV": 19.36,
+   "IV": 10.66
+  },
+  "2024-10-01": {
+   "EV": 20.11,
+   "IV": 11.29
+  },
+  "2025-01-01": {
+   "EV": 20.37,
+   "IV": 12.12
+  },
+  "2025-04-01": {
+   "EV": 20.95,
+   "IV": 11.27
+  },
+  "2025-07-01": {
+   "EV": 19.56,
+   "IV": 10.96
+  },
+  "2025-10-01": {
+   "EV": 20.78,
+   "IV": 11.86
+  },
+  "2026-01-01": {
+   "EV": 20.06,
+   "IV": 11.89
+  },
+  "2026-04-01": {
+   "EV": 22.21,
+   "IV": 12.14
+  }
+ },
+ "ER_C_bn_eur_annual": {
+  "2022": {
+   "EV": 82.25,
+   "IV": 48.44
+  },
+  "2023": {
+   "EV": 83.37,
+   "IV": 45.2
+  },
+  "2024": {
+   "EV": 81.08,
+   "IV": 43.99
+  },
+  "2025": {
+   "EV": 81.66,
+   "IV": 46.2
+  }
+ }
+}
