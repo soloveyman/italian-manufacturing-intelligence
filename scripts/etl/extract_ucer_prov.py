@@ -10,6 +10,8 @@ FN = re.compile(r"ucer_prov__(\d{4})-(\d)-")
 clean = lambda x: re.sub(r"\s+", " ", str(x).replace("\n", " ")).strip()
 isnum = lambda x: isinstance(x, float)
 
+# Таблицы, где строки провинций идут под заголовком макросектора (строка сектора сама несёт значения ER)
+SECTOR_TABLES = re.compile(r"^(26|27|28)(bis)?$")
 PROVS = {"Bologna","Ferrara","Forlì","Modena","Parma","Piacenza","Ravenna","Reggio nell'Emilia","Rimini","Piacenza"}
 rows, problems, empty, stray = [], [], [], []
 for path in sorted(glob.glob(f"{RAW}/ucer_prov__*.xls")):
@@ -18,7 +20,7 @@ for path in sorted(glob.glob(f"{RAW}/ucer_prov__*.xls")):
     for sh in wb.sheets():
         if not sh.name.startswith("Tav"):
             continue
-        st = False; table = title = None; scope = "ER"; block = ""; period = None
+        st = False; table = title = None; scope = "ER"; block = ""; period = None; sector = ""
         hdr, cols, in_hdr, title_lines = [], None, False, []
         numeric_total = parsed = 0
         for r in range(sh.nrows):
@@ -29,7 +31,7 @@ for path in sorted(glob.glob(f"{RAW}/ucer_prov__*.xls")):
             numeric_total += len(nums)
             m = re.match(r"Tavola (\S+)$", c0)
             if m and not nums:
-                st = False; table = m.group(1); title_lines = []; scope = "ER"; block = ""; cols = None; hdr = []; in_hdr = False; period = None
+                st = False; table = m.group(1); title_lines = []; scope = "ER"; block = ""; cols = None; hdr = []; in_hdr = False; period = None; sector = ""
                 continue
             for t in txt:
                 mp = PER.search(t)
@@ -66,12 +68,20 @@ for path in sorted(glob.glob(f"{RAW}/ucer_prov__*.xls")):
                                 lab.append(h[k] if (h[c] or sum(1 for z in h[1:] if z) == 1 or True) else "")
                         cols[c] = " / ".join(dict.fromkeys(l for l in lab if l))
                 in_hdr = False
+                row_sector = ""
+                if table and SECTOR_TABLES.match(table):
+                    if c0 in PROVS or c0 == "Romagna":
+                        row_sector = sector
+                    elif c0.upper().startswith("TOTALE"):
+                        sector = ""
+                    else:  # строка макросектора: значения по ER, под ней идут провинции
+                        sector = row_sector = c0
                 for c, x in nums:
                     if c == 0:
                         continue
                     rows.append(dict(file=os.path.basename(path), file_period=f"{fy}-Q{fq}", period=period, table=table,
                                      title=" ".join(title_lines), scope=scope, block=block, row_label=c0,
-                                     column=cols.get(c, f"col{c}"), value=x, sheet=sh.name, xl_row=r + 1, xl_col=c + 1))
+                                     column=cols.get(c, f"col{c}"), value=x, sheet=sh.name, xl_row=r + 1, xl_col=c + 1, sector=row_sector))
                     parsed += 1
                 continue
             if nums and not c0:
@@ -128,6 +138,15 @@ df = pd.read_csv(OUT, keep_default_na=False)
 df["geo_istat"] = df.row_label.map(GEO)
 tot = df.row_label.str.upper().str.startswith("TOTALE") & df.scope.eq("ER")
 df.loc[tot, "geo_istat"] = "ITD5"
+df.loc[df.sector.ne("") & df.row_label.eq(df.sector) & df.scope.eq("ER"), "geo_istat"] = "ITD5"  # макросектор: итог ER
+# пометка выброса (не удаляется): таблица 9 = недели производства; Форли 2023-Q2 = 35,2 (ремесленные 59,7)
+# при обычных 11-22; в PDF-сводке итог ЭР 12,5 против 14,4 в Excel. Романья включает Форли, её значения затронуты.
+df["quality_flag"] = ""
+t9 = df.table.eq("9") & df.period.eq("2023-Q2") & df.column.str.startswith("Totale")
+df.loc[t9 & df.row_label.eq("Forlì"), "quality_flag"] = "outlier"
+df.loc[t9 & df.row_label.isin(["Romagna"]), "quality_flag"] = "affected_by_outlier"
+df.loc[t9 & df.row_label.str.upper().str.startswith("TOTALE") & df.scope.eq("ER"), "quality_flag"] = "affected_by_outlier"
+print("quality_flag:", df.quality_flag.value_counts().to_dict())
 df["segment"] = df.block.where(df.block.ne(""), "totale")
 os.makedirs("data/processed", exist_ok=True)
 try:
@@ -136,4 +155,7 @@ except ImportError:  # pyarrow missing: CSV fallback
     df.to_csv("data/processed/ucer_prov_survey.csv", index=False)
 print("processed rows", len(df), "with geo_istat", df.geo_istat.notna().sum())
 
-sys.exit(1 if problems or bad else 0)
+KEY = ["file_period", "table", "sheet", "scope", "block", "sector", "row_label", "column"]
+dups = int(df.duplicated(KEY).sum())
+print("дублей ключа", KEY, ":", dups)
+sys.exit(1 if problems or bad or dups else 0)
