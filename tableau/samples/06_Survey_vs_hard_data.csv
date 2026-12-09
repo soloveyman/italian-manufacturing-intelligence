@@ -1,0 +1,11 @@
+Period,Year,Quarter,Frequency,Territory,Industry / segment,Indicator,Value,Unit,Value origin,Value type,Adjustment,Source,Source detail,Data status,Note
+2021-01-01,2021,1,Quarterly,Emilia-Romagna,"Manufacturing, total",Exports,16377054322.0,EUR,Raw,Nominal (current prices),n/a,ISTAT,,Final,Quarterly total
+2021-04-01,2021,2,Quarterly,Emilia-Romagna,"Manufacturing, total",Exports,18724642522.0,EUR,Raw,Nominal (current prices),n/a,ISTAT,,Final,Quarterly total
+2021-07-01,2021,3,Quarterly,Emilia-Romagna,"Manufacturing, total",Exports,17381298224.0,EUR,Raw,Nominal (current prices),n/a,ISTAT,,Final,Quarterly total
+2021-10-01,2021,4,Quarterly,Emilia-Romagna,"Manufacturing, total",Exports,19201347114.0,EUR,Raw,Nominal (current prices),n/a,ISTAT,,Final,Quarterly total
+2022-01-01,2022,1,Quarterly,Emilia-Romagna,"Industry, narrow definition (survey)",Survey: production balance (increase minus decrease),20.5,pp,Derived,"Survey response share, %",n/a,Unioncamere Emilia-Romagna,,Final,Share of 'increase' minus share of 'decrease'
+2022-01-01,2022,1,Quarterly,Emilia-Romagna,"Industry, narrow definition (survey)",Survey: share of firms reporting higher production (vs previous quarter),40.59691595362879,%,Raw,"Survey response share, %",n/a,Unioncamere Emilia-Romagna,,Final,Provincial table; up to 2025-Q4
+2022-01-01,2022,1,Quarterly,Emilia-Romagna,"Industry, narrow definition (survey)",Survey: share of firms reporting lower production (vs previous quarter),20.141696283671774,%,Raw,"Survey response share, %",n/a,Unioncamere Emilia-Romagna,,Final,Provincial table; up to 2025-Q4
+2022-01-01,2022,1,Quarterly,Emilia-Romagna,"Industry, narrow definition (survey)","Survey: foreign turnover, change vs same quarter of previous year",9.6,%,Raw,Survey,n/a,Unioncamere Emilia-Romagna,,Final,Current prices; rounded to 0.1
+2022-01-01,2022,1,Quarterly,Emilia-Romagna,"Industry, narrow definition (survey)","Survey: production, change vs same quarter of previous year",8.0,%,Raw,Survey,n/a,Unioncamere Emilia-Romagna,,Final,Average of firms' answers; rounded to 0.1 in the summary
+2022-01-01,2022,1,Quarterly,Emilia-Romagna,"Manufacturing, total",Exports,20176544458.0,EUR,Raw,Nominal (current prices),n/a,ISTAT,,Final,Quarterly total

@@ -1,0 +1,11 @@
+Pair,Lag (quarters),Window,Number of quarters,Correlation,Quarters with the same sign,Average survey minus hard data (pp)
+Foreign turnover: survey (y/y) vs Emilia-Romagna manufacturing exports (y/y),0,2022–2024 (as in the main calculations),12,0.92,9,-1.35
+Foreign turnover: survey (y/y) vs Emilia-Romagna manufacturing exports (y/y),0,all available quarters,17,0.92,13,-0.97
+Foreign turnover: survey (y/y) vs Emilia-Romagna manufacturing exports (y/y),1,2022–2024 (as in the main calculations),11,0.92,8,0.59
+Foreign turnover: survey (y/y) vs Emilia-Romagna manufacturing exports (y/y),1,all available quarters,17,0.8,9,0.04
+Foreign turnover: survey (y/y) vs Emilia-Romagna manufacturing exports (y/y),2,2022–2024 (as in the main calculations),10,0.81,8,2.11
+Foreign turnover: survey (y/y) vs Emilia-Romagna manufacturing exports (y/y),2,all available quarters,16,0.73,11,0.98
+"Production: survey balance (q/q) vs Italy output, not seasonally adjusted (q/q)",0,2022–2024 (as in the main calculations),11,0.82,9,
+"Production: survey balance (q/q) vs Italy output, not seasonally adjusted (q/q)",0,all available quarters,15,0.81,12,
+"Production: survey balance (q/q) vs Italy output, not seasonally adjusted (q/q)",1,2022–2024 (as in the main calculations),11,-0.47,3,
+"Production: survey balance (q/q) vs Italy output, not seasonally adjusted (q/q)",1,all available quarters,16,-0.47,5,

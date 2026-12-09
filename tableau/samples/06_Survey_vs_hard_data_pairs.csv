@@ -1,0 +1,11 @@
+Pair,Lag (quarters),Survey period,Hard-data period,Survey year,Survey value,Hard-data value,Survey minus hard data (derived),Signs agree (derived)
+Foreign turnover: survey (y/y) vs Emilia-Romagna manufacturing exports (y/y),0,2022-01-01,2022-01-01,2022,9.6,23.2,-13.6,true
+Foreign turnover: survey (y/y) vs Emilia-Romagna manufacturing exports (y/y),0,2022-04-01,2022-04-01,2022,10.4,13.92,-3.52,true
+Foreign turnover: survey (y/y) vs Emilia-Romagna manufacturing exports (y/y),0,2022-07-01,2022-07-01,2022,8.1,14.86,-6.76,true
+Foreign turnover: survey (y/y) vs Emilia-Romagna manufacturing exports (y/y),0,2022-10-01,2022-10-01,2022,6.7,8.22,-1.52,true
+Foreign turnover: survey (y/y) vs Emilia-Romagna manufacturing exports (y/y),0,2023-01-01,2023-01-01,2023,4.8,4.14,0.66,true
+Foreign turnover: survey (y/y) vs Emilia-Romagna manufacturing exports (y/y),0,2023-04-01,2023-04-01,2023,1.4,0.81,0.59,true
+Foreign turnover: survey (y/y) vs Emilia-Romagna manufacturing exports (y/y),0,2023-07-01,2023-07-01,2023,-0.2,-1.15,0.95,true
+Foreign turnover: survey (y/y) vs Emilia-Romagna manufacturing exports (y/y),0,2023-10-01,2023-10-01,2023,-1.4,1.63,-3.03,false
+Foreign turnover: survey (y/y) vs Emilia-Romagna manufacturing exports (y/y),0,2024-01-01,2024-01-01,2024,-1.1,-3.51,2.41,true
+Foreign turnover: survey (y/y) vs Emilia-Romagna manufacturing exports (y/y),0,2024-04-01,2024-04-01,2024,0.3,-0.79,1.09,false

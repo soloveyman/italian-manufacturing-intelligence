@@ -1,0 +1,12 @@
+Value type,Explanation
+"Survey response share, %","Survey: share of firms giving an answer, not a volume"
+"Year-on-year change, %",Survey: average change vs the same quarter of the previous year
+Index,Index with the base shown in the Unit column
+"Index, 2022=100","Index, base year 2022"
+Nominal (current prices),"Current prices, no inflation adjustment"
+Survey,Business survey answers
+Difference,Difference between two series
+Real (constant prices),Converted to constant prices
+Register stock at quarter end,Number of firms in the register at quarter end
+Hours,Hours worked
+Persons,Number of persons

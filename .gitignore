@@ -15,3 +15,8 @@ data/raw/*
 # Производные слои (пересобираются из raw скриптами scripts/etl)
 data/interim/
 data/processed/
+
+# Таблицы для Tableau (данные не в git, образцы и скрипты в git)
+tableau/*.csv
+tableau/*.parquet
+tableau/ru/
