@@ -1,5 +1,5 @@
 """Banca d'Italia, Economie regionali: Emilia-Romagna. All appendix tables 'Tavola aX.Y' of the 5 annual reports
--> data/interim/bdi_er_tables.csv (long, lossless: every numeric token of every data row, raw text kept).
+-> data/interim/bdi_er_tables.csv (long, lossless: every numeric token of every data row, raw text kept; `row` = порядковый номер строки данных в таблице, ключ edition+table+row+col).
 Needs pdftotext. Row label = text left of the trailing numeric tokens; context = text lines since previous data row
 (section headers or wrapped labels), header = column header lines of the table (kept raw, columns by ordinal)."""
 import re, subprocess, glob, os, csv, sys
@@ -63,7 +63,7 @@ for path in sorted(glob.glob(f"{RAW}/economia_ER_20??-0008*.pdf")):
             seen_data = True; n += 1
             for c, t in enumerate(nums, 1):
                 rows.append(dict(edition=ed, table=tid, title=" ".join(title), unit=unit, header=" | ".join(header),
-                                 context=" | ".join(ctx), row_label=label, col=c, ncols=len(nums), raw=t, value=val(t)))
+                                 context=" | ".join(ctx), row=n, row_label=label, col=c, ncols=len(nums), raw=t, value=val(t)))
             ctx = []
         tables.append((ed, tid, n))
         if n == 0: problems.append((ed, tid, "no data rows"))
