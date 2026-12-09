@@ -55,9 +55,9 @@ out["series_fully_empty"] = (
 )  # коды, пустые целиком
 out["series_partial"] = len(partial)
 out["empty_codes"] = sorted(whole.reset_index().nace_code.unique().tolist())
-out["partial_codes"] = (
-    partial.reset_index()[key].astype(str).agg("/".join, axis=1).tolist()
-)
+out["partial_codes"] = [
+    "/".join(map(str, r)) for r in partial.reset_index()[key].itertuples(index=False)
+]
 est = df[df.status == "i"].nace_code.unique().tolist()
 out["flag_i_codes"] = sorted(est)
 
