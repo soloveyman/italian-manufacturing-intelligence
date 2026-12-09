@@ -1,0 +1,341 @@
+{
+ "trade": {
+  "rows": 1170,
+  "editions": [
+   2022,
+   2023,
+   2024,
+   2025,
+   2026
+  ],
+  "dup_keys": 0,
+  "null_values": 0,
+  "rows_by_edition": {
+   "2022": 234,
+   "2023": 234,
+   "2024": 234,
+   "2025": 234,
+   "2026": 234
+  },
+  "years_by_edition_level": {
+   "2022": [
+    2021
+   ],
+   "2023": [
+    2022
+   ],
+   "2024": [
+    2023
+   ],
+   "2025": [
+    2024
+   ],
+   "2026": [
+    2025
+   ]
+  },
+  "sectors_sum_vs_total": {
+   "pairs": 10,
+   "max_abs_diff_meur": 2.0,
+   "diffs": [
+    {
+     "edition": 2022,
+     "flow": "export",
+     "year": 2021,
+     "s": 72440.0,
+     "value": 72440.0,
+     "diff": 0.0
+    },
+    {
+     "edition": 2022,
+     "flow": "import",
+     "year": 2021,
+     "s": 42485.0,
+     "value": 42484.0,
+     "diff": 1.0
+    },
+    {
+     "edition": 2023,
+     "flow": "export",
+     "year": 2022,
+     "s": 84099.0,
+     "value": 84100.0,
+     "diff": -1.0
+    },
+    {
+     "edition": 2023,
+     "flow": "import",
+     "year": 2022,
+     "s": 53262.0,
+     "value": 53264.0,
+     "diff": -2.0
+    },
+    {
+     "edition": 2024,
+     "flow": "export",
+     "year": 2023,
+     "s": 85467.0,
+     "value": 85466.0,
+     "diff": 1.0
+    },
+    {
+     "edition": 2024,
+     "flow": "import",
+     "year": 2023,
+     "s": 49893.0,
+     "value": 49892.0,
+     "diff": 1.0
+    },
+    {
+     "edition": 2025,
+     "flow": "export",
+     "year": 2024,
+     "s": 83632.0,
+     "value": 83632.0,
+     "diff": 0.0
+    },
+    {
+     "edition": 2025,
+     "flow": "import",
+     "year": 2024,
+     "s": 48643.0,
+     "value": 48641.0,
+     "diff": 2.0
+    },
+    {
+     "edition": 2026,
+     "flow": "export",
+     "year": 2025,
+     "s": 84252.0,
+     "value": 84254.0,
+     "diff": -2.0
+    },
+    {
+     "edition": 2026,
+     "flow": "import",
+     "year": 2025,
+     "s": 51006.0,
+     "value": 51006.0,
+     "diff": 0.0
+    }
+   ]
+  },
+  "area_UE_plus_extraUE_vs_total_max_abs": 1.0,
+  "area_euro_plus_otherUE_vs_UE_max_abs": 1.0,
+  "implied_vs_reported_yoy": {
+   "pairs": 546,
+   "abs_diff_pp_quantiles_50_90_100": [
+    0.59,
+    4.73,
+    96.06
+   ],
+   "pairs_gt_1pp": 226,
+   "worst": [
+    {
+     "edition": 2026,
+     "table": "sector",
+     "segment": "Prodotti delle altre attività",
+     "flow": "import",
+     "year": 2025,
+     "implied": 3.7,
+     "reported": 99.8,
+     "diff": -96.1
+    },
+    {
+     "edition": 2023,
+     "table": "sector",
+     "segment": "Prodotti delle altre attività",
+     "flow": "export",
+     "year": 2022,
+     "implied": 36.8,
+     "reported": 116.4,
+     "diff": -79.6
+    },
+    {
+     "edition": 2025,
+     "table": "sector",
+     "segment": "Prodotti delle altre attività",
+     "flow": "export",
+     "year": 2024,
+     "implied": 0.5,
+     "reported": 67.9,
+     "diff": -67.4
+    },
+    {
+     "edition": 2024,
+     "table": "sector",
+     "segment": "Prodotti delle altre attività",
+     "flow": "export",
+     "year": 2023,
+     "implied": -3.8,
+     "reported": 60.0,
+     "diff": -63.8
+    },
+    {
+     "edition": 2026,
+     "table": "sector",
+     "segment": "Prodotti delle altre attività",
+     "flow": "export",
+     "year": 2025,
+     "implied": 3.6,
+     "reported": 64.6,
+     "diff": -61.0
+    },
+    {
+     "edition": 2023,
+     "table": "sector",
+     "segment": "Prodotti delle altre attività",
+     "flow": "import",
+     "year": 2022,
+     "implied": 27.3,
+     "reported": 73.4,
+     "diff": -46.1
+    }
+   ]
+  },
+  "yoy_revisions_between_editions": [
+   {
+    "editions": "2022->2023",
+    "pairs": 78,
+    "changed": 70,
+    "max_abs_change_pp": 63.6
+   },
+   {
+    "editions": "2023->2024",
+    "pairs": 78,
+    "changed": 68,
+    "max_abs_change_pp": 86.2
+   },
+   {
+    "editions": "2024->2025",
+    "pairs": 78,
+    "changed": 73,
+    "max_abs_change_pp": 64.4
+   },
+   {
+    "editions": "2025->2026",
+    "pairs": 78,
+    "changed": 73,
+    "max_abs_change_pp": 62.1
+   }
+  ],
+  "vs_istat_coe_reg_total": [
+   {
+    "edition": 2023,
+    "year": 2022,
+    "flow": "export",
+    "value": 84100.0,
+    "v": 84157.74,
+    "diff_pct": -0.07
+   },
+   {
+    "edition": 2023,
+    "year": 2022,
+    "flow": "import",
+    "value": 53264.0,
+    "v": 52618.77,
+    "diff_pct": 1.23
+   },
+   {
+    "edition": 2024,
+    "year": 2023,
+    "flow": "export",
+    "value": 85466.0,
+    "v": 85299.84,
+    "diff_pct": 0.19
+   },
+   {
+    "edition": 2024,
+    "year": 2023,
+    "flow": "import",
+    "value": 49892.0,
+    "v": 49035.71,
+    "diff_pct": 1.75
+   },
+   {
+    "edition": 2025,
+    "year": 2024,
+    "flow": "export",
+    "value": 83632.0,
+    "v": 83156.35,
+    "diff_pct": 0.57
+   },
+   {
+    "edition": 2025,
+    "year": 2024,
+    "flow": "import",
+    "value": 48641.0,
+    "v": 47518.81,
+    "diff_pct": 2.36
+   },
+   {
+    "edition": 2026,
+    "year": 2025,
+    "flow": "export",
+    "value": 84254.0,
+    "v": 84254.07,
+    "diff_pct": -0.0
+   },
+   {
+    "edition": 2026,
+    "year": 2025,
+    "flow": "import",
+    "value": 51006.0,
+    "v": 51006.21,
+    "diff_pct": -0.0
+   }
+  ]
+ },
+ "tables": {
+  "rows": 21098,
+  "editions": 5,
+  "tables_total": 245,
+  "tables_by_edition": {
+   "2022": 47,
+   "2023": 49,
+   "2024": 50,
+   "2025": 49,
+   "2026": 50
+  },
+  "values_by_edition": {
+   "2022": 4193,
+   "2023": 4075,
+   "2024": 4309,
+   "2025": 4139,
+   "2026": 4382
+  },
+  "null_values": 235,
+  "null_raw_tokens": {
+   "-": 149,
+   "….": 51,
+   "–": 20,
+   "..": 15
+  },
+  "reparse_pairs": 20863,
+  "reparse_mismatch": 0,
+  "value_present_raw_not_parsed": 0,
+  "value_null_raw_numeric": 0,
+  "dup_keys": 4715,
+  "dup_key_groups": 3452,
+  "dup_key_groups_with_different_values": 3360,
+  "tables_with_dups_top": {
+   "a6.2": 837,
+   "a5.8": 620,
+   "a5.3": 565,
+   "a4.4": 396,
+   "a4.5": 396
+  },
+  "has_row_index_column": false,
+  "dup_keys_by_edition": {
+   "2022": 1653,
+   "2023": 1701,
+   "2024": 1709,
+   "2025": 1457,
+   "2026": 1647
+  },
+  "titles_missing_share": 0.122,
+  "units_missing_share": 0.167,
+  "rows_total": 2251,
+  "rows_with_ncols_diff_from_declared": 0
+ }
+}
