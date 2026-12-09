@@ -88,3 +88,24 @@
 - `movimprese__2026__q1__tutte__totale__dl20261209.csv`: 5331719 байт, sha256 `1dfa013ce6aca3f51f77678e88844c6b1361f98a32ad63027dc7fcf34d0cfb7f`
 - `movimprese__2026__q2__tutte__totale__dl20261209.csv`: 5325365 байт, sha256 `684b829f8459c756a1158ba7bd15603cd09e3f2c7ff93ef0e8e70ccc2a51dc01`
 - `movimprese__2026__q3__tutte__totale__dl20261209.csv`: 5324519 байт, sha256 `81ebf79205505458b4f98dcc8044200e972b863165d3e92241667b089ad494aa`
+
+## Unioncamere ER: провинциальные таблицы квартального опроса (Excel), загружено 2026-12-09
+
+Источник: https://www.ucer.camcom.it/studi-e-statistica/bd/congiuntura/provinciali-p . Все 16 файлов, доступных на странице: 2022-Q1…2025-Q4 (более ранних лет на странице нет). Имена оригинальные, с префиксом `ucer_prov__`.
+
+- `ucer_prov__2022-1-pr.xls`: 324608 байт, sha256 `966b26b2866dd4f5e542a612fa02d569693a40ff18079ab384931007ae29dfe6`
+- `ucer_prov__2022-2-pr.xls`: 325632 байт, sha256 `2281c7d1b5593685cf881c6736c77565defdd351233bb1d99afc0722c2873786`
+- `ucer_prov__2022-3-pr.xls`: 327168 байт, sha256 `e7c89612ab1f1810810951cc7e1c8888abb7f953592a04db627ce4366f44617b`
+- `ucer_prov__2022-4-pr.xls`: 394752 байт, sha256 `eda77feb157ff83514559cf994bbd36db0fbcdd5df055865505d212f4b1abb47`
+- `ucer_prov__2023-1-pr.xls`: 318976 байт, sha256 `b18e2caeabc1f9313f465d24611d66bb965d37d37bca848c14a7f94f7493b604`
+- `ucer_prov__2023-2-pr.xls`: 325120 байт, sha256 `1267dd6552e9ca4892734c15d83a7c5255bdfe185231066cdb2e1bdc6513c13b`
+- `ucer_prov__2023-3-pr.xls`: 329728 байт, sha256 `a86238e79a4962fcca4dabaffdc44cf3fd83912ac3a6160f3fc0e8b2ea9ddbc4`
+- `ucer_prov__2023-4-pr.xls`: 384512 байт, sha256 `e69a6840210745f220bdaa53cc3def2b5398c0bcfed0da01428c668eddea38a5`
+- `ucer_prov__2024-1-pr.xls`: 325120 байт, sha256 `c1174779a08dde71cd51dda72bbc836d192c8eedee1b2d494c31fea93f5fb9c2`
+- `ucer_prov__2024-2-pr.xls`: 320000 байт, sha256 `568d37aed1e2287b2bcfc232f37b1b551ad361cbb45946bae9f94843f7e84060`
+- `ucer_prov__2024-3-pr.xls`: 366592 байт, sha256 `2c0690c4239de2ccfe235c7558a9ac9a1df56c6b314cf56cf35a25750b6dbc02`
+- `ucer_prov__2024-4-pr.xls`: 402432 байт, sha256 `7dbed7dfeb4cc7d1a0315358a648b44b1e77e078463170ddbd87100eb9c84f6c`
+- `ucer_prov__2025-1-pr.xls`: 329216 байт, sha256 `44f8e30a8f743158116044172d8a1905e3a2e1d802b4e56c60bea9a170e20cc8`
+- `ucer_prov__2025-2-pr.xls`: 320512 байт, sha256 `43f3ff72c9e3efae7463c17d2fd1190e3e0ae4a4aac279baf263ebe50a6f7a28`
+- `ucer_prov__2025-3-prov.xls`: 330240 байт, sha256 `9abfa6e9b6031a3cb88bccdb17505a59e73333acd34cff0f20fdf64e76d09152`
+- `ucer_prov__2025-4-prov.xls`: 418816 байт, sha256 `9a82e9c3049f3d3241b35430e7ee86177ab10744995368e73d3fae8e1fd71f8d`

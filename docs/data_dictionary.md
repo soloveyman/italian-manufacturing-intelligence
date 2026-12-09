@@ -78,3 +78,7 @@ uv run python scripts/etl/load_duckdb.py              # база + печать 
 ## Movimprese (InfoCamere)
 
 Таблицы DuckDB: `interim.movimprese` (как в источнике), `core.fact_movimprese` (длинный формат: source, dataset, geo = провинция, region, nace_code = секция+дивизион (например C29), classification = ATECO_2007 до 2025 и ATECO_2025 с 2026, freq A/Q, period, period_label, indicator = registered / active / registrations / cessations / balance, unit, legal_form, search_type, value), справочники `core.dim_geo_infocamere_movimprese` (регион, провинция, код ISTAT, NUTS 2021), `core.dim_division_infocamere_movimprese`, `core.dim_legal_form_infocamere_movimprese`. Покрытие: кварталы 2022-Q1…2026-Q3 и 2025 год (Trimestre = 0), Totale imprese. Пересборка: `uv run python scripts/etl/build_movimprese.py`, затем `load_duckdb.py`.
+
+## Unioncamere ER: провинциальный опрос (`ucer_prov_survey`)
+
+Файл `data/processed/ucer_prov_survey.csv` (пересборка: `python scripts/etl/extract_ucer_prov.py`, нужен xlrd). Поля: file, file_period, period (YYYY-Qn), table (номер таблицы листа), title, scope (ER), block (пусто = всего, «di cui: ARTIGIANATO» = ремесленные, «SETTORI DI ATTIVITA'» для таблиц 26–28), row_label (название строки как в источнике), column (подпись столбца как в источнике, например «Totale imprese / aumento»), value, sheet, xl_row, xl_col, geo_istat (NUTS 2016: ITD51–ITD59 провинции, ITD5 итог ER; для Romagna и сочетаний пусто), segment. Данные: доли ответов предприятий (%), изменения (%), недели, загрузка мощностей.
