@@ -1,0 +1,257 @@
+{
+ "dataset": "lfst_r_lfe2en2",
+ "rows": 1577,
+ "key_dims": [
+  "geo",
+  "nace_code",
+  "indicator",
+  "unit",
+  "sex",
+  "age"
+ ],
+ "geos": [
+  "IT",
+  "ITH5"
+ ],
+ "indicators": [
+  "EMP_LFS"
+ ],
+ "units": [
+  "THS_PER"
+ ],
+ "years": [
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "dup_keys": 0,
+ "series": 396,
+ "grid_expected": 1584,
+ "grid_actual": 1577,
+ "null_values": 77,
+ "status_counts": {
+  "none": 1439,
+  "u": 138
+ },
+ "null_without_flag": 0,
+ "null_by_year_status": [
+  {
+   "year": 2022,
+   "status": "u",
+   "n": 22
+  },
+  {
+   "year": 2023,
+   "status": "u",
+   "n": 19
+  },
+  {
+   "year": 2024,
+   "status": "u",
+   "n": 19
+  },
+  {
+   "year": 2025,
+   "status": "u",
+   "n": 17
+  }
+ ],
+ "status_by_year": [
+  {
+   "year": 2022,
+   "status": "none",
+   "n": 363
+  },
+  {
+   "year": 2022,
+   "status": "u",
+   "n": 32
+  },
+  {
+   "year": 2023,
+   "status": "none",
+   "n": 360
+  },
+  {
+   "year": 2023,
+   "status": "u",
+   "n": 35
+  },
+  {
+   "year": 2024,
+   "status": "none",
+   "n": 360
+  },
+  {
+   "year": 2024,
+   "status": "u",
+   "n": 35
+  },
+  {
+   "year": 2025,
+   "status": "none",
+   "n": 356
+  },
+  {
+   "year": 2025,
+   "status": "u",
+   "n": 36
+  }
+ ],
+ "coverage_by_year": [
+  {
+   "year": 2022,
+   "rows": 395,
+   "values": 373,
+   "share": 0.944
+  },
+  {
+   "year": 2023,
+   "rows": 395,
+   "values": 376,
+   "share": 0.952
+  },
+  {
+   "year": 2024,
+   "rows": 395,
+   "values": 376,
+   "share": 0.952
+  },
+  {
+   "year": 2025,
+   "rows": 392,
+   "values": 375,
+   "share": 0.957
+  }
+ ],
+ "values_by_geo_year": [
+  {
+   "geo": "IT",
+   "2022": 198,
+   "2023": 198,
+   "2024": 198,
+   "2025": 197
+  },
+  {
+   "geo": "ITH5",
+   "2022": 175,
+   "2023": 178,
+   "2024": 178,
+   "2025": 178
+  }
+ ],
+ "series_with_all_years": 369,
+ "series_with_fewer_years": 9,
+ "series_without_any_value": 18,
+ "yoy_abs_dlog_gt_0.5": 16,
+ "yoy_big_examples": [
+  {
+   "geo": "IT",
+   "nace_code": "K",
+   "indicator": "EMP_LFS",
+   "unit": "THS_PER",
+   "year": 2023,
+   "value": 8.0,
+   "dlog": 0.744
+  },
+  {
+   "geo": "ITH5",
+   "nace_code": "G-I",
+   "indicator": "EMP_LFS",
+   "unit": "THS_PER",
+   "year": 2025,
+   "value": 8.6,
+   "dlog": 0.741
+  },
+  {
+   "geo": "IT",
+   "nace_code": "L",
+   "indicator": "EMP_LFS",
+   "unit": "THS_PER",
+   "year": 2025,
+   "value": 3.5,
+   "dlog": 0.722
+  },
+  {
+   "geo": "IT",
+   "nace_code": "F",
+   "indicator": "EMP_LFS",
+   "unit": "THS_PER",
+   "year": 2025,
+   "value": 2.7,
+   "dlog": -0.674
+  },
+  {
+   "geo": "ITH5",
+   "nace_code": "O-Q",
+   "indicator": "EMP_LFS",
+   "unit": "THS_PER",
+   "year": 2025,
+   "value": 2.5,
+   "dlog": -0.673
+  },
+  {
+   "geo": "ITH5",
+   "nace_code": "R-U",
+   "indicator": "EMP_LFS",
+   "unit": "THS_PER",
+   "year": 2024,
+   "value": 1.8,
+   "dlog": -0.665
+  },
+  {
+   "geo": "ITH5",
+   "nace_code": "L",
+   "indicator": "EMP_LFS",
+   "unit": "THS_PER",
+   "year": 2025,
+   "value": 3.3,
+   "dlog": -0.631
+  },
+  {
+   "geo": "ITH5",
+   "nace_code": "L",
+   "indicator": "EMP_LFS",
+   "unit": "THS_PER",
+   "year": 2025,
+   "value": 3.3,
+   "dlog": -0.631
+  },
+  {
+   "geo": "ITH5",
+   "nace_code": "R-U",
+   "indicator": "EMP_LFS",
+   "unit": "THS_PER",
+   "year": 2024,
+   "value": 7.5,
+   "dlog": 0.629
+  },
+  {
+   "geo": "ITH5",
+   "nace_code": "L",
+   "indicator": "EMP_LFS",
+   "unit": "THS_PER",
+   "year": 2025,
+   "value": 3.1,
+   "dlog": -0.626
+  }
+ ],
+ "zero_or_negative": 0,
+ "value_min_max": [
+  1.5,
+  24117.2
+ ],
+ "u_flag_share_of_rows": 0.088,
+ "u_flag_null_values": 77,
+ "checks": {
+  "M_plus_F_vs_T": {
+   "pairs": 484,
+   "max_abs_diff_ths": 0.10000000000218279
+  },
+  "15-24+25-64+65-74_vs_15-74": {
+   "pairs": 75,
+   "max_abs_diff_ths": 0.10000000000218279
+  }
+ }
+}
