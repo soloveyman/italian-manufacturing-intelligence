@@ -1,0 +1,10 @@
+province,province_code_istat,gva_nominal_2022_meur,gva_nominal_2023_meur,persons_2022_ths,persons_2023_ths,nominal_gva_per_person_2022_keur,nominal_gva_per_person_2023_keur,nominal_productivity_growth_pct,persons_growth_pct
+Bologna,ITD55,10223.9,11059.0,98.0,99.6,104.33,111.03,6.43,1.63
+Ferrara,ITD56,1623.2,1749.0,21.3,21.9,76.21,79.86,4.8,2.82
+Forlì-Cesena,ITD58,2696.9,3078.0,38.4,37.7,70.23,81.64,16.25,-1.82
+Modena,ITD54,10301.9,11438.0,99.4,102.1,103.64,112.03,8.09,2.72
+Parma,ITD52,5024.1,5967.0,55.1,56.2,91.18,106.17,16.44,2.0
+Piacenza,ITD51,2097.0,2392.0,25.5,25.7,82.24,93.07,13.18,0.78
+Ravenna,ITD57,2358.3,2768.0,31.0,31.9,76.07,86.77,14.06,2.9
+Reggio nell'Emilia,ITD53,6859.6,7141.0,72.5,74.2,94.62,96.24,1.72,2.34
+Rimini,ITD59,1366.3,1488.0,20.3,20.5,67.31,72.59,7.84,0.99
