@@ -1,0 +1,148 @@
+{
+ "dataset": "ORDFATT_10",
+ "rows": 1539,
+ "dims": {
+  "classification": [
+   "ATECO_2007_ISTAT"
+  ],
+  "indicator": [
+   "IND_DEFLTURN_21"
+  ],
+  "unit": [
+   ""
+  ],
+  "market": [
+   "D",
+   "E",
+   "T"
+  ],
+  "adjustment": [
+   "CA",
+   "NSA",
+   "SCA"
+  ]
+ },
+ "base_year": [
+  2021
+ ],
+ "period": [
+  "2022-01-01",
+  "2026-09-01"
+ ],
+ "dup_keys": 0,
+ "series": 27,
+ "months": 57,
+ "grid_expected": 1539,
+ "grid_actual": 1539,
+ "null_values": 0,
+ "status_counts": {
+  "none": 1539
+ },
+ "null_without_flag": 0,
+ "value_with_C_flag": 0,
+ "series_fully_empty": 0,
+ "series_partial": 0,
+ "empty_codes": [],
+ "partial_codes": [],
+ "flag_i_codes": [],
+ "depth_months_min_max": [
+  57,
+  57
+ ],
+ "series_shorter_than_full": 0,
+ "internal_gaps": 0,
+ "last_period_by_indicator": {
+  "IND_DEFLTURN_21": "2026-09-01"
+ },
+ "outliers_rz6_by_adj_level": [],
+ "rows_by_level_SCA": {
+  "agg/other": 513
+ },
+ "max_abs_dlog_by_adj_level": [
+  {
+   "indicator": "IND_DEFLTURN_21",
+   "adjustment": "CA",
+   "level": "agg/other",
+   "dlog": 1.09
+  },
+  {
+   "indicator": "IND_DEFLTURN_21",
+   "adjustment": "NSA",
+   "level": "agg/other",
+   "dlog": 1.09
+  },
+  {
+   "indicator": "IND_DEFLTURN_21",
+   "adjustment": "SCA",
+   "level": "agg/other",
+   "dlog": 1.09
+  }
+ ],
+ "value_le_1": [],
+ "value_ge_250": [],
+ "value_min_max": [
+  47.3,
+  184.1
+ ],
+ "C_year_mean_by_adjustment": [
+  {
+   "indicator": "IND_DEFLTURN_21",
+   "year": 2022,
+   "CA": 104.43,
+   "NSA": 103.54,
+   "SCA": 103.78
+  },
+  {
+   "indicator": "IND_DEFLTURN_21",
+   "year": 2023,
+   "CA": 102.74,
+   "NSA": 101.31,
+   "SCA": 102.0
+  },
+  {
+   "indicator": "IND_DEFLTURN_21",
+   "year": 2024,
+   "CA": 99.18,
+   "NSA": 98.84,
+   "SCA": 98.49
+  },
+  {
+   "indicator": "IND_DEFLTURN_21",
+   "year": 2025,
+   "CA": 99.94,
+   "NSA": 98.93,
+   "SCA": 99.22
+  },
+  {
+   "indicator": "IND_DEFLTURN_21",
+   "year": 2026,
+   "CA": 97.99,
+   "NSA": 97.47,
+   "SCA": 98.87
+  }
+ ],
+ "C_std_by_adjustment": [
+  {
+   "indicator": "IND_DEFLTURN_21",
+   "CA": 12.4,
+   "NSA": 12.68,
+   "SCA": 2.4
+  }
+ ],
+ "std_dlog_by_level_adj": [
+  {
+   "indicator": "IND_DEFLTURN_21",
+   "level": "agg/other",
+   "CA": 0.231,
+   "NSA": 0.236,
+   "SCA": 0.152
+  }
+ ],
+ "codes_by_level": {
+  "agg/other": 3
+ },
+ "non_C_codes": [
+  "0020",
+  "B"
+ ]
+}

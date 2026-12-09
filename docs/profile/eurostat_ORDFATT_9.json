@@ -1,0 +1,518 @@
+{
+ "dataset": "ORDFATT_9",
+ "rows": 42750,
+ "dims": {
+  "classification": [
+   "ATECO_2007_ISTAT"
+  ],
+  "indicator": [
+   "IND_TURN_21"
+  ],
+  "unit": [
+   ""
+  ],
+  "market": [
+   "D",
+   "E",
+   "T"
+  ],
+  "adjustment": [
+   "CA",
+   "NSA",
+   "SCA"
+  ]
+ },
+ "base_year": [
+  2021
+ ],
+ "period": [
+  "2022-01-01",
+  "2026-09-01"
+ ],
+ "dup_keys": 0,
+ "series": 750,
+ "months": 57,
+ "grid_expected": 42750,
+ "grid_actual": 42750,
+ "null_values": 2223,
+ "status_counts": {
+  "none": 40527,
+  "|C": 2223
+ },
+ "null_without_flag": 0,
+ "value_with_C_flag": 0,
+ "series_fully_empty": 13,
+ "series_partial": 0,
+ "empty_codes": [
+  "06",
+  "061",
+  "062",
+  "12",
+  "120",
+  "182",
+  "191",
+  "268",
+  "304"
+ ],
+ "partial_codes": [],
+ "flag_i_codes": [],
+ "depth_months_min_max": [
+  57,
+  57
+ ],
+ "series_shorter_than_full": 0,
+ "internal_gaps": 0,
+ "last_period_by_indicator": {
+  "IND_TURN_21": "2026-09-01"
+ },
+ "outliers_rz6_by_adj_level": [
+  {
+   "indicator": "IND_TURN_21",
+   "adjustment": "CA",
+   "level": "agg/other",
+   "n": 30
+  },
+  {
+   "indicator": "IND_TURN_21",
+   "adjustment": "CA",
+   "level": "div2",
+   "n": 72
+  },
+  {
+   "indicator": "IND_TURN_21",
+   "adjustment": "NSA",
+   "level": "agg/other",
+   "n": 10
+  },
+  {
+   "indicator": "IND_TURN_21",
+   "adjustment": "NSA",
+   "level": "div2",
+   "n": 17
+  },
+  {
+   "indicator": "IND_TURN_21",
+   "adjustment": "NSA",
+   "level": "grp3",
+   "n": 125
+  },
+  {
+   "indicator": "IND_TURN_21",
+   "adjustment": "SCA",
+   "level": "agg/other",
+   "n": 2
+  },
+  {
+   "indicator": "IND_TURN_21",
+   "adjustment": "SCA",
+   "level": "div2",
+   "n": 11
+  }
+ ],
+ "rows_by_level_SCA": {
+  "agg/other": 3933,
+  "div2": 4275
+ },
+ "max_abs_dlog_by_adj_level": [
+  {
+   "indicator": "IND_TURN_21",
+   "adjustment": "CA",
+   "level": "agg/other",
+   "dlog": 0.99
+  },
+  {
+   "indicator": "IND_TURN_21",
+   "adjustment": "CA",
+   "level": "div2",
+   "dlog": 1.55
+  },
+  {
+   "indicator": "IND_TURN_21",
+   "adjustment": "NSA",
+   "level": "agg/other",
+   "dlog": 1.06
+  },
+  {
+   "indicator": "IND_TURN_21",
+   "adjustment": "NSA",
+   "level": "div2",
+   "dlog": 1.55
+  },
+  {
+   "indicator": "IND_TURN_21",
+   "adjustment": "NSA",
+   "level": "grp3",
+   "dlog": 2.57
+  },
+  {
+   "indicator": "IND_TURN_21",
+   "adjustment": "SCA",
+   "level": "agg/other",
+   "dlog": 0.5
+  },
+  {
+   "indicator": "IND_TURN_21",
+   "adjustment": "SCA",
+   "level": "div2",
+   "dlog": 1.2
+  }
+ ],
+ "value_le_1": [],
+ "value_ge_250": [
+  {
+   "indicator": "IND_TURN_21",
+   "nace_code": "0090",
+   "adjustment": "CA",
+   "n": 3
+  },
+  {
+   "indicator": "IND_TURN_21",
+   "nace_code": "0090",
+   "adjustment": "NSA",
+   "n": 3
+  },
+  {
+   "indicator": "IND_TURN_21",
+   "nace_code": "0090",
+   "adjustment": "SCA",
+   "n": 3
+  },
+  {
+   "indicator": "IND_TURN_21",
+   "nace_code": "081",
+   "adjustment": "NSA",
+   "n": 1
+  },
+  {
+   "indicator": "IND_TURN_21",
+   "nace_code": "09",
+   "adjustment": "CA",
+   "n": 31
+  },
+  {
+   "indicator": "IND_TURN_21",
+   "nace_code": "09",
+   "adjustment": "NSA",
+   "n": 31
+  },
+  {
+   "indicator": "IND_TURN_21",
+   "nace_code": "09",
+   "adjustment": "SCA",
+   "n": 33
+  },
+  {
+   "indicator": "IND_TURN_21",
+   "nace_code": "091",
+   "adjustment": "NSA",
+   "n": 31
+  },
+  {
+   "indicator": "IND_TURN_21",
+   "nace_code": "142",
+   "adjustment": "NSA",
+   "n": 7
+  },
+  {
+   "indicator": "IND_TURN_21",
+   "nace_code": "19",
+   "adjustment": "CA",
+   "n": 4
+  },
+  {
+   "indicator": "IND_TURN_21",
+   "nace_code": "19",
+   "adjustment": "NSA",
+   "n": 4
+  },
+  {
+   "indicator": "IND_TURN_21",
+   "nace_code": "19",
+   "adjustment": "SCA",
+   "n": 3
+  },
+  {
+   "indicator": "IND_TURN_21",
+   "nace_code": "192",
+   "adjustment": "NSA",
+   "n": 4
+  },
+  {
+   "indicator": "IND_TURN_21",
+   "nace_code": "244",
+   "adjustment": "NSA",
+   "n": 1
+  },
+  {
+   "indicator": "IND_TURN_21",
+   "nace_code": "253",
+   "adjustment": "NSA",
+   "n": 1
+  },
+  {
+   "indicator": "IND_TURN_21",
+   "nace_code": "254",
+   "adjustment": "NSA",
+   "n": 5
+  },
+  {
+   "indicator": "IND_TURN_21",
+   "nace_code": "262",
+   "adjustment": "NSA",
+   "n": 8
+  },
+  {
+   "indicator": "IND_TURN_21",
+   "nace_code": "263",
+   "adjustment": "NSA",
+   "n": 1
+  },
+  {
+   "indicator": "IND_TURN_21",
+   "nace_code": "301",
+   "adjustment": "NSA",
+   "n": 5
+  },
+  {
+   "indicator": "IND_TURN_21",
+   "nace_code": "302",
+   "adjustment": "NSA",
+   "n": 3
+  },
+  {
+   "indicator": "IND_TURN_21",
+   "nace_code": "303",
+   "adjustment": "NSA",
+   "n": 10
+  },
+  {
+   "indicator": "IND_TURN_21",
+   "nace_code": "331",
+   "adjustment": "NSA",
+   "n": 4
+  },
+  {
+   "indicator": "IND_TURN_21",
+   "nace_code": "CD",
+   "adjustment": "CA",
+   "n": 4
+  },
+  {
+   "indicator": "IND_TURN_21",
+   "nace_code": "CD",
+   "adjustment": "NSA",
+   "n": 4
+  },
+  {
+   "indicator": "IND_TURN_21",
+   "nace_code": "CD",
+   "adjustment": "SCA",
+   "n": 3
+  }
+ ],
+ "value_min_max": [
+  19.2,
+  576.7
+ ],
+ "C_year_mean_by_adjustment": [
+  {
+   "indicator": "IND_TURN_21",
+   "year": 2022,
+   "CA": 118.25,
+   "NSA": 117.3,
+   "SCA": 117.49
+  },
+  {
+   "indicator": "IND_TURN_21",
+   "year": 2023,
+   "CA": 117.57,
+   "NSA": 116.04,
+   "SCA": 116.93
+  },
+  {
+   "indicator": "IND_TURN_21",
+   "year": 2024,
+   "CA": 112.58,
+   "NSA": 112.2,
+   "SCA": 111.99
+  },
+  {
+   "indicator": "IND_TURN_21",
+   "year": 2025,
+   "CA": 113.1,
+   "NSA": 112.02,
+   "SCA": 112.42
+  },
+  {
+   "indicator": "IND_TURN_21",
+   "year": 2026,
+   "CA": 115.32,
+   "NSA": 114.75,
+   "SCA": 116.11
+  }
+ ],
+ "C_std_by_adjustment": [
+  {
+   "indicator": "IND_TURN_21",
+   "CA": 13.34,
+   "NSA": 13.75,
+   "SCA": 3.16
+  }
+ ],
+ "std_dlog_by_level_adj": [
+  {
+   "indicator": "IND_TURN_21",
+   "level": "agg/other",
+   "CA": 0.23,
+   "NSA": 0.238,
+   "SCA": 0.061
+  },
+  {
+   "indicator": "IND_TURN_21",
+   "level": "div2",
+   "CA": 0.278,
+   "NSA": 0.286,
+   "SCA": 0.1
+  },
+  {
+   "indicator": "IND_TURN_21",
+   "level": "grp3",
+   "CA": NaN,
+   "NSA": 0.341,
+   "SCA": NaN
+  }
+ ],
+ "codes_by_level": {
+  "agg/other": 23,
+  "div2": 25
+ },
+ "non_C_codes": [
+  "0020",
+  "0021",
+  "0040",
+  "0050",
+  "0060",
+  "0070",
+  "0080",
+  "0090",
+  "08",
+  "081",
+  "089",
+  "09",
+  "091",
+  "10",
+  "101",
+  "102",
+  "103",
+  "104",
+  "105",
+  "106",
+  "107",
+  "108",
+  "109",
+  "11",
+  "110",
+  "13",
+  "131",
+  "132",
+  "133",
+  "139",
+  "14",
+  "141",
+  "142",
+  "143",
+  "15",
+  "151",
+  "152",
+  "16",
+  "161",
+  "162",
+  "17",
+  "171",
+  "172",
+  "18",
+  "181",
+  "19",
+  "192",
+  "20",
+  "201",
+  "202",
+  "203",
+  "204",
+  "205",
+  "206",
+  "21",
+  "211",
+  "212",
+  "22",
+  "221",
+  "222",
+  "23",
+  "231",
+  "232",
+  "233",
+  "234",
+  "235",
+  "236",
+  "237",
+  "239",
+  "24",
+  "241",
+  "242",
+  "243",
+  "244",
+  "245",
+  "25",
+  "251",
+  "252",
+  "253",
+  "254",
+  "255",
+  "256",
+  "257",
+  "259",
+  "26",
+  "261",
+  "262",
+  "263",
+  "264",
+  "265",
+  "266",
+  "267",
+  "27",
+  "271",
+  "272",
+  "273",
+  "274",
+  "275",
+  "279",
+  "28",
+  "281",
+  "282",
+  "283",
+  "284",
+  "289",
+  "29",
+  "291",
+  "292",
+  "293",
+  "30",
+  "301",
+  "302",
+  "303",
+  "309",
+  "31",
+  "310",
+  "32",
+  "321",
+  "322",
+  "323",
+  "324",
+  "325",
+  "329",
+  "33",
+  "331",
+  "332",
+  "B"
+ ]
+}
