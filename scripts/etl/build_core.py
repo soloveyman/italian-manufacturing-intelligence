@@ -64,6 +64,16 @@ if f.exists():
         f"make_date(cast(substr(period,1,4) as integer), 3*cast(substr(period,7,1) as integer)-2, 1) as period, period as period_label, "
         f"cast(null as varchar) as edition, cast(null as varchar) as source_updated, cast(null as date) as dl_date, value, nullif(quality_flag,'') as status_src, cast(null as integer) as edition_rank from {src}",
         f"select count(*), count(value), coalesce(sum(value),0) from {src}")
+f = INTERIM / "ucer_congiuntura_summary.csv"  # сводная таблица квартала по региону из PDF (extract_ucer_summary.py), D72
+if f.exists():
+    src = f"read_csv_auto('{f}')"
+    attrs = null_attrs(source="'unioncamere'", dataset="'UCER_SUMMARY'", indicator="indicator", unit="'survey'", freq="'Q'", series_detail="segment")
+    EXTRA["UCER_SUMMARY"] = (
+        f"select 'UCER_SUMMARY' as legacy, {attrs}, 'ITD5' as geo, cast(null as varchar) as nace_code, cast(null as varchar) as classification, "
+        f"make_date(cast(substr(quarter,1,4) as integer), 3*cast(substr(quarter,7,1) as integer)-2, 1) as period, quarter as period_label, "
+        f"cast(null as varchar) as edition, cast(null as varchar) as source_updated, cast(null as date) as dl_date, cast(value as double) as value, "
+        f"case when quarter = '2026-Q1' then 'p' end as status_src, cast(null as integer) as edition_rank from {src}",
+        f"select count(*), count(value), coalesce(sum(value),0) from {src}")
 f = INTERIM / "bdi_er_trade.csv"
 if f.exists():
     src = f"read_csv_auto('{f}')"
@@ -118,6 +128,7 @@ PLAN = [  # source, dataset, search_type, freq, from, to, in_core, note
  ("infocamere", "MOVIMPRESE", "Artigiane", "Q", "2022-01-01", "2026-07-01", True, "докачка отложена (решение владельца)"),
  ("istat", "COE_PROV", None, "Q", "2022-01-01", "2026-04-01", True, "экспорт «всего» по провинциям; импорт по провинциям не загружен"),
  ("unioncamere", "UCER_PROV_SURVEY", None, "Q", "2022-01-01", "2025-10-01", True, "опрос, доли ответов; 2025-Q4 — отдельный выпуск"),
+ ("unioncamere", "UCER_SUMMARY", None, "Q", "2022-01-01", "2026-01-01", True, "сводка квартала по региону из PDF; 2026-Q1 предварительный (D72)"),
  ("eurostat", "sts_inpp_m", None, "M", "2020-01-01", "2026-10-01", True, "цены производителей, дефлятор (D58)"),
  ("eurostat", "prc_hicp_midx", None, "M", "2020-01-01", "2025-12-01", True, "HICP Италия, до 2025-12"),
  ("eurostat", "prc_hicp_minr", None, "M", "2026-01-01", "2026-10-01", True, "HICP Италия, с 2026-01 (ноябрь пока без значения)"),
