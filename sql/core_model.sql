@@ -9,7 +9,8 @@ create table if not exists core.dim_series (
     market varchar, sex varchar, age varchar, emp_status varchar, size_class varchar,
     legal_form varchar, with_employees varchar, valuation varchar, price_basis varchar,
     nonfin_assets varchar, employment_type varchar,
-    search_type varchar               -- Movimprese: Totale imprese / Artigiane
+    search_type varchar,              -- Movimprese: Totale imprese / Artigiane
+    series_detail varchar             -- прочие различия рядов текстом (опрос Unioncamere, таблицы Банки Италии)
 );
 create table if not exists core.fact_obs (
     series_key varchar not null,
@@ -24,7 +25,7 @@ create table if not exists core.fact_obs (
     source_updated varchar,
     value double,                     -- пусто = значения нет (см. value_status)
     status_src varchar,               -- флаг источника как есть
-    value_status varchar,             -- provisional | estimate | low_reliability | confidential | unflagged | final
+    value_status varchar,             -- provisional | estimate | low_reliability | confidential | outlier | unflagged | final
     load_id integer
 );
 create table if not exists core.load_log (

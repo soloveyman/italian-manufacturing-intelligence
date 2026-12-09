@@ -15,7 +15,7 @@ con.execute((ROOT / "sql/core_model.sql").read_text())
 LEGACY = ["fact_monthly", "fact_quarterly", "fact_annual", "fact_movimprese"]
 ATTRS = ["source", "dataset", "indicator", "unit", "adjustment", "base_year", "freq", "market", "sex", "age",
          "emp_status", "size_class", "legal_form", "with_employees", "valuation", "price_basis",
-         "nonfin_assets", "employment_type", "search_type"]
+         "nonfin_assets", "employment_type", "search_type", "series_detail"]
 ctx = {}
 for t in LEGACY:
     have = {r[0] for r in con.execute(f"describe core.{t}").fetchall()}
@@ -27,25 +27,67 @@ for t in LEGACY:
     ctx[t] = (sel, extra)
 union = " union all ".join(
     f"select '{t}' as legacy, {ctx[t][0]}, geo, nace_code, classification, period, period_label, {ctx[t][1]}, "
-    f"cast(dl_date as date) as dl_date, cast(value as double) as value, status as status_src from core.{t}" for t in LEGACY)
+    f"cast(dl_date as date) as dl_date, cast(value as double) as value, status as status_src, "
+    f"try_cast(substr(cast({'edition' if 'edition' in ctx[t][1] and t == 'fact_annual' else 'null'} as varchar), 6) as integer) as edition_rank from core.{t}" for t in LEGACY)
 con.execute(f"create temp table stg as {union}")
+
+# --- Наборы, которых нет в старых таблицах фактов: добавляются в тот же stg ---
+def null_attrs(**given):
+    return ", ".join((f"{given[a]} as {a}" if a in given else f"cast(null as {'integer' if a == 'base_year' else 'varchar'}) as {a}") for a in ATTRS)
+TAIL = "period, period_label, edition, source_updated, dl_date, value, status_src, edition_rank"
+EXTRA = {}  # имя -> (select в схему stg, select для подсчёта в источнике)
+PROC = ROOT / "data/processed"
+INTERIM = ROOT / "data/interim"
+have_ds = {r[0] for r in con.execute("select distinct dataset from stg").fetchall()}
+f = PROC / "fact_quarterly__istat_COE_PROV.parquet"
+if f.exists() and "COE_PROV" not in have_ds:
+    src = f"read_parquet('{f}')"
+    EXTRA["COE_PROV"] = (
+        f"select 'COE_PROV' as legacy, {null_attrs(source='source', dataset='dataset', indicator='indicator', unit='unit', adjustment='adjustment', freq='freq')}, "
+        f"geo, nace_code, classification, period, period_label, cast(null as varchar) as edition, cast(null as varchar) as source_updated, "
+        f"strptime(cast(dl_date as varchar), '%Y%m%d')::date as dl_date, cast(value as double) as value, status as status_src, cast(null as integer) as edition_rank from {src}",
+        f"select count(*), count(value), coalesce(sum(value),0) from {src}")
+f = PROC / "ucer_prov_survey.parquet"
+if f.exists():
+    src = f"read_parquet('{f}')"
+    det = """"table" || '|' || coalesce(block,'') || '|' || coalesce(sector,'') || '|' || coalesce("column",'') || '|' || coalesce(segment,'') || case when geo_istat is null then '|' || row_label else '' end"""
+    attrs = null_attrs(source="'unioncamere'", dataset="'UCER_PROV_SURVEY'", indicator="title", unit="'survey'", freq="'Q'", series_detail=det)
+    EXTRA["UCER_PROV_SURVEY"] = (
+        f"select 'UCER_PROV_SURVEY' as legacy, {attrs}, geo_istat as geo, cast(null as varchar) as nace_code, cast(null as varchar) as classification, "
+        f"make_date(cast(substr(period,1,4) as integer), 3*cast(substr(period,7,1) as integer)-2, 1) as period, period as period_label, "
+        f"cast(null as varchar) as edition, cast(null as varchar) as source_updated, cast(null as date) as dl_date, value, nullif(quality_flag,'') as status_src, cast(null as integer) as edition_rank from {src}",
+        f"select count(*), count(value), coalesce(sum(value),0) from {src}")
+f = INTERIM / "bdi_er_trade.csv"
+if f.exists():
+    src = f"read_csv_auto('{f}')"
+    unit = "case metric when 'level_meur' then 'MEUR' else 'PCT' end"
+    det = """"table" || '|' || segment || '|' || flow"""
+    attrs = null_attrs(source="'bancaditalia'", dataset="'BDI_ER_TRADE'", indicator="metric", unit=unit, freq="'A'", series_detail=det)
+    EXTRA["BDI_ER_TRADE"] = (
+        f"select 'BDI_ER_TRADE' as legacy, {attrs}, 'ITH5' as geo, cast(null as varchar) as nace_code, cast(null as varchar) as classification, "
+        f"make_date(year, 1, 1) as period, cast(year as varchar) as period_label, cast(edition as varchar) as edition, cast(null as varchar) as source_updated, "
+        f"cast(null as date) as dl_date, cast(value as double) as value, cast(null as varchar) as status_src, cast(edition as integer) as edition_rank from {src}",
+        f"select count(*), count(value), coalesce(sum(value),0) from {src}")
+for name, (sel, _) in EXTRA.items():
+    con.execute(f"insert into stg {sel}")
+    print("добавлен набор:", name)
 key = "md5(" + " || '|' || ".join(f"coalesce(cast({a} as varchar),'')" for a in ATTRS) + ")"
 con.execute(f"insert into core.dim_series select distinct {key}, {', '.join(ATTRS)} from stg")
 con.execute(f"""insert into core.fact_obs
 select {key}, geo, nace_code, classification, period,
   date_trunc(case freq when 'M' then 'month' when 'Q' then 'quarter' else 'year' end, period)::date, period_label, cast(edition as varchar),
-  try_cast(substr(cast(edition as varchar), 6) as integer), dl_date, cast(source_updated as varchar), value, status_src,
+  edition_rank, dl_date, cast(source_updated as varchar), value, status_src,
   case status_src when 'p' then 'provisional' when 'e' then 'estimate' when 'i' then 'estimate'
-       when 'u' then 'low_reliability' when '|C' then 'confidential' when 'b' then 'break' when 'c' then 'confidential'
+       when 'u' then 'low_reliability' when '|C' then 'confidential' when 'b' then 'break' when 'c' then 'confidential' when 'outlier' then 'outlier' when 'affected_by_outlier' then 'outlier'
        when null then 'unflagged' else coalesce('other:' || status_src, 'unflagged') end, 1
 from stg""")
 con.execute("""insert into core.load_log select 1, now(), source, dataset, dl_date, count(*), count(value), sum(value),
   'перенос из старых таблиц фактов' from stg group by source, dataset, dl_date""")
 
 con.execute("""insert into core.dim_period
-select 'M', d::date, year(d), quarter(d), month(d), strftime(d, '%Y-%m') from generate_series(date '2022-01-01', date '2027-12-01', interval 1 month) t(d)
-union all select 'Q', d::date, year(d), quarter(d), null, year(d) || '-Q' || quarter(d) from generate_series(date '2022-01-01', date '2027-10-01', interval 3 month) t(d)
-union all select 'A', d::date, year(d), null, null, cast(year(d) as varchar) from generate_series(date '2022-01-01', date '2027-01-01', interval 1 year) t(d)""")
+select 'M', d::date, year(d), quarter(d), month(d), strftime(d, '%Y-%m') from generate_series(date '2010-01-01', date '2027-12-01', interval 1 month) t(d)
+union all select 'Q', d::date, year(d), quarter(d), null, year(d) || '-Q' || quarter(d) from generate_series(date '2010-01-01', date '2027-10-01', interval 3 month) t(d)
+union all select 'A', d::date, year(d), null, null, cast(year(d) as varchar) from generate_series(date '2010-01-01', date '2027-01-01', interval 1 year) t(d)""")
 D = lambda s: f"date '{s}'"
 PLAN = [  # source, dataset, search_type, freq, from, to, in_core, note
  ("eurostat", "sts_inpr_m", None, "M", "2022-01-01", "2026-09-01", True, ""),
@@ -67,9 +109,9 @@ PLAN = [  # source, dataset, search_type, freq, from, to, in_core, note
  ("istat", "OCCTSEC2010_1", None, "A", "2022-01-01", "2024-01-01", True, ""),
  ("infocamere", "MOVIMPRESE", "Totale imprese", "Q", "2022-01-01", "2026-07-01", True, ""),
  ("infocamere", "MOVIMPRESE", "Artigiane", "Q", "2022-01-01", "2026-07-01", True, "докачка отложена (решение владельца)"),
- ("istat", "COE_PROV", None, "Q", "2022-01-01", "2026-04-01", False, "экспорт по провинциям: в этой базе нет, сырьё на Маке; импорт по провинциям не загружен"),
- ("unioncamere", "UCER_PROV_SURVEY", None, "Q", "2022-01-01", "2025-10-01", False, "опрос; лежит отдельной таблицей, в ядро не перенесён"),
- ("bancaditalia", "BDI_ER_TRADE", None, "A", "2022-01-01", "2025-01-01", False, "отраслевой экспорт ER; отдельная таблица, в ядро не перенесён"),
+ ("istat", "COE_PROV", None, "Q", "2022-01-01", "2026-04-01", True, "экспорт «всего» по провинциям; импорт по провинциям не загружен"),
+ ("unioncamere", "UCER_PROV_SURVEY", None, "Q", "2022-01-01", "2025-10-01", True, "опрос, доли ответов; 2025-Q4 — отдельный выпуск"),
+ ("bancaditalia", "BDI_ER_TRADE", None, "A", "2022-01-01", "2025-01-01", True, "отраслевой экспорт ER, ключ целый (D41); в данных есть и годы до 2022, не удалены"),
 ]
 for r in PLAN:
     con.execute("insert into core.coverage_plan values (?,?,?,?,?::date,?::date,?,?)", list(r))
@@ -87,6 +129,11 @@ for t in LEGACY:
     a = con.execute("select count(*), count(value), coalesce(sum(value),0) from stg where legacy=?", [t]).fetchone()
     for n, x, y in zip(["строки", "значения", "сумма"], e, a):
         check(n, t + " → stg", float(x), float(y))
+for t, (_, q) in EXTRA.items():
+    e = con.execute(q).fetchone()
+    a = con.execute("select count(*), count(value), coalesce(sum(value),0) from stg where legacy=?", [t]).fetchone()
+    for n, x, y in zip(["строки", "значения", "сумма"], e, a):
+        check(n, t + " → stg", float(x), float(y))
 e = con.execute("select count(*), count(value), coalesce(sum(value),0) from stg").fetchone()
 a = con.execute("select count(*), count(value), coalesce(sum(value),0) from core.fact_obs").fetchone()
 for n, x, y in zip(["строки", "значения", "сумма"], e, a):
@@ -99,10 +146,15 @@ check("неизвестные статусы", "fact_obs", 0.0, float(con.execut
     "select count(*) from core.fact_obs where value_status like 'other:%'").fetchone()[0]))
 # последняя редакция: то же число рядов, что у старого представления
 check("последняя редакция (годовые)", "fact_obs vs v_latest_edition", float(con.execute("select count(*) from core.v_latest_edition").fetchone()[0]),
-      float(con.execute("""select count(*) from (select 1 from core.fact_obs o join core.dim_series s using(series_key) where s.freq='A' and s.source<>'infocamere'
+      float(con.execute("""select count(*) from (select 1 from core.fact_obs o join core.dim_series s using(series_key) where s.freq='A' and s.source in ('eurostat','istat')
         qualify row_number() over (partition by series_key, geo, nace_code, period_label order by edition_rank desc nulls last)=1)""").fetchone()[0]))
 check("наблюдения без периода шкалы", "fact_obs", 0.0, float(con.execute(
     "select count(*) from core.fact_obs o join core.dim_series s using(series_key) left join core.dim_period d on d.freq=s.freq and d.period_start=o.period_start where d.period_start is null").fetchone()[0]))
+prov = con.execute("""select count(*), coalesce(sum(abs(d)),0) from (
+  select p.period_start, p.v - r.v as d from
+   (select period_start, sum(value) v from core.fact_obs o join core.dim_series s using(series_key) where s.dataset='COE_PROV' and geo like 'ITD5_' and length(geo)=5 group by 1) p
+   join (select period_start, value v from core.fact_obs o join core.dim_series s using(series_key) where s.dataset='COE_PROV' and geo='ITD5') r using(period_start))""").fetchone()
+check("сумма 9 провинций = итог ER (кварталов с расхождением)", "COE_PROV", 0.0, float(sum(1 for _ in [0] if prov[1] > 1)))
 print("\nПокрытие (чего не хватает):")
 for r in con.execute("select dataset, coalesce(search_type,''), freq, expected_periods, missing_periods, in_core from core.v_coverage_summary where missing_periods>0 order by 1").fetchall(): print("  ", r)
 print("ИТОГ:", "всё сошлось" if ok else "ЕСТЬ РАСХОЖДЕНИЯ")
