@@ -60,6 +60,31 @@
 ## Отложено
 
 - ISTAT внешняя торговля: экспорт по провинциям (платформа ex-Coeweb): не скачано: API платформы 08.12.2026 отвечает HTTP 500 на любой запрос данных; в публичном SDMX провинций нет.
-- Movimprese (InfoCamere): не скачано: нужно принять условия использования InfoCamere, решение владельца проекта.
+- Movimprese (InfoCamere): Artigiane не скачаны; Totale imprese скачаны (см. раздел ниже).
 - Unioncamere ER: провинциальная база, Addetti e localizzazioni; ISTAT Frame territoriale; INPS CIG: не скачано: машиночитаемая выгрузка не найдена.
 - Banca d'Italia BDS, статистика региона ЭР: не скачано: вторичные источники для темы.
+
+## Movimprese (InfoCamere), загружено 2026-12-09 через форму на infocamere.it (reCAPTCHA проходил пользователь)
+
+Источник: https://infocamere.it/en/principali-soluzioni/movimprese.html. Totale imprese, все регионы и провинции, кварталы 2022-Q1…2026-Q3 и 2025 год. Artigiane не загружались. Файл на период: имя содержит год, период, тип поиска.
+
+- `movimprese__2022__q1__tutte__totale__dl20261209.csv`: 5496371 байт, sha256 `06dce2283ed7b14fab08ce7ea367f50c1eb0fe127ff2a5b6d3a010a690714b28`
+- `movimprese__2022__q2__tutte__totale__dl20261209.csv`: 5487283 байт, sha256 `f3d6f96ef23b8a067cd503bae2414b62c7c4cb5a9296652cc09a0b655c764301`
+- `movimprese__2022__q3__tutte__totale__dl20261209.csv`: 5485191 байт, sha256 `a7835a8315c02406ebc941c863955d8684cbf4023a8ded981eef5cec336ea475`
+- `movimprese__2022__q4__tutte__totale__dl20261209.csv`: 5488125 байт, sha256 `b433b59266e21978253261225f38a72b3006776e8212d1736cd481309dfb557a`
+- `movimprese__2023__q1__tutte__totale__dl20261209.csv`: 5487691 байт, sha256 `0d37fe4bb1b0fd0e9a13deeba2ec777159d40f79ce1b3e92dfd5cbd203e369a4`
+- `movimprese__2023__q2__tutte__totale__dl20261209.csv`: 5476062 байт, sha256 `3b9d0d3b60e884bf3b187098130b81f8fc78ea07d6b4fcf959c5265e88711759`
+- `movimprese__2023__q3__tutte__totale__dl20261209.csv`: 5476178 байт, sha256 `42b850f66adbc8251455a839656be29f256c6bbf6cb3689cf9aafbe21d3482c7`
+- `movimprese__2023__q4__tutte__totale__dl20261209.csv`: 5477593 байт, sha256 `12bee77bda1faf61bbc119c9932fcb6fbf9cf2d62669b34bf639d610cbaebc63`
+- `movimprese__2024__q1__tutte__totale__dl20261209.csv`: 5473731 байт, sha256 `f8ddebda242878fd57916382d653009676fb4a7e640c522bd041b4d9df23a705`
+- `movimprese__2024__q2__tutte__totale__dl20261209.csv`: 5459445 байт, sha256 `5f9575fb006efac8edeed4b3a430a3f1fa5544ba60fb2bcd1e9ca095fc02ede3`
+- `movimprese__2024__q3__tutte__totale__dl20261209.csv`: 5436087 байт, sha256 `f2b667a077295751ebb71cfc4ee9c35e4086e825e5dfeb354e9e4f2780007cd4`
+- `movimprese__2024__q4__tutte__totale__dl20261209.csv`: 5435229 байт, sha256 `d60ad6d35becbd4705faa847e0530dc4e07a6d48934cc509e8cf25a4492451b6`
+- `movimprese__2025__anno__tutte__totale__dl20261209.csv`: 5463570 байт, sha256 `db24c339515a2c6576d4de3f7605fe298829b16437c4fd8692c68ef3b963c3f4`
+- `movimprese__2025__q1__tutte__totale__dl20261209.csv`: 5430725 байт, sha256 `044e617aee01ee94b4bc5860819dfde94966a590abbdde770be3984ae1de8557`
+- `movimprese__2025__q2__tutte__totale__dl20261209.csv`: 5423839 байт, sha256 `fe74a0823ef9d0931cc5a1ab651894e8d1d5e8795954a59f0a0e7c7c437e03a5`
+- `movimprese__2025__q3__tutte__totale__dl20261209.csv`: 5423516 байт, sha256 `aea0c4a091ec1e9ff850ca16001c6037847f4d2d449e3121887fd93c8f7d5ef7`
+- `movimprese__2025__q4__tutte__totale__dl20261209.csv`: 5418055 байт, sha256 `79dfecb2b123a229886165cbc4be318d0b52ecf095a4c23a9758cd08e1d67203`
+- `movimprese__2026__q1__tutte__totale__dl20261209.csv`: 5331719 байт, sha256 `1dfa013ce6aca3f51f77678e88844c6b1361f98a32ad63027dc7fcf34d0cfb7f`
+- `movimprese__2026__q2__tutte__totale__dl20261209.csv`: 5325365 байт, sha256 `684b829f8459c756a1158ba7bd15603cd09e3f2c7ff93ef0e8e70ccc2a51dc01`
+- `movimprese__2026__q3__tutte__totale__dl20261209.csv`: 5324519 байт, sha256 `81ebf79205505458b4f98dcc8044200e972b863165d3e92241667b089ad494aa`
