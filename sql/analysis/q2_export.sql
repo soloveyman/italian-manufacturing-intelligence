@@ -28,7 +28,7 @@ WHERE s.v IS NOT NULL;
 
 -- Таблица 1: квартальный экспорт ER и Италии, рост к тому же кварталу прошлого года
 CREATE OR REPLACE TEMP VIEW q2_quarterly AS
-SELECT territory, series, year, quarter, year || '-Q' || quarter AS period_label, period, export_eur,
+SELECT territory, series, year, quarter, year || '-Q' || quarter AS period_label, period, round(export_eur) AS export_eur,
        round((export_eur / lag(export_eur, 4) OVER w - 1) * 100, 2) AS yoy_pct
 FROM q2_base
 WINDOW w AS (PARTITION BY territory, series ORDER BY period)
@@ -51,7 +51,7 @@ WITH a AS (
 ), ppi AS (
   SELECT year, index_2021_100 FROM core.v_price_index_annual WHERE price_series = 'PPI_IT_NACE' AND nace_code = 'C'
 )
-SELECT a.territory, a.series, a.year, a.export_eur, a.quarters,
+SELECT a.territory, a.series, a.year, round(a.export_eur) AS export_eur, a.quarters,
        round((a.export_eur / lag(a.export_eur) OVER w - 1) * 100, 2) AS growth_pct_vs_prev_year,
        round((a.export_eur / max(a.export_eur) FILTER (WHERE a.year = 2022) OVER w2 - 1) * 100, 2) AS growth_pct_vs_2022,
        CASE WHEN a.series LIKE 'обработка%' THEN round(a.export_eur / p.index_2021_100 * 100) END AS export_eur_2021_prices,
@@ -95,7 +95,7 @@ WITH y AS (
   SELECT geo, year, sum(value) AS v FROM q2_obs WHERE dataset = 'COE_PROV' AND geo IN ('ITD5', 'ITTOT') AND nace_code = 'C' GROUP BY ALL
 )
 SELECT CASE a.geo WHEN 'ITD5' THEN 'Эмилия-Романья' ELSE 'Италия' END AS territory, a.nace_code,
-       a.v AS export_2022_eur, b.v AS export_2024_eur,
+       round(a.v) AS export_2022_eur, round(b.v) AS export_2024_eur,
        round((b.v / a.v - 1) * 100, 1) AS growth_pct_2024_vs_2022,
        round((b.v - a.v) / c0.v * 100, 2) AS contribution_pp,
        round(a.v / c0.v * 100, 2) AS share_c_2022_pct, round(b.v / c1.v * 100, 2) AS share_c_2024_pct
