@@ -1,48 +1,48 @@
-territory,division_code,division_label,active_2022q1,active_2024q4,change_firms,change_pct,share_of_c_2022q1_pct
-Италия,C10,Industrie alimentari,57225,54557,-2668,-4.66,12.3
-Италия,C11,Industria delle bevande,3819,3759,-60,-1.57,0.82
-Италия,C12,Industria del tabacco,31,24,-7,-22.58,0.01
-Италия,C13,Industrie tessili,14203,12772,-1431,-10.08,3.05
-Италия,C14,Confezione di articoli di abbigliamento; confezione di ar...,43251,39082,-4169,-9.64,9.3
-Италия,C15,Fabbricazione di articoli in pelle e simili,18487,16281,-2206,-11.93,3.97
-Италия,C16,Industria del legno e dei prodotti in legno e sughero (es...,29277,26722,-2555,-8.73,6.29
-Италия,C17,Fabbricazione di carta e di prodotti di carta,3937,3619,-318,-8.08,0.85
-Италия,C18,Stampa e riproduzione di supporti registrati,15833,14431,-1402,-8.85,3.4
-Италия,C19,Fabbricazione di coke e prodotti derivanti dalla raffinaz...,347,318,-29,-8.36,0.07
-Италия,C20,Fabbricazione di prodotti chimici,5811,5436,-375,-6.45,1.25
-Италия,C21,Fabbricazione di prodotti farmaceutici di base e di prepa...,710,623,-87,-12.25,0.15
-Италия,C22,Fabbricazione di articoli in gomma e materie plastiche,11380,10584,-796,-6.99,2.45
-Италия,C23,Fabbricazione di altri prodotti della lavorazione di miner..,21900,20330,-1570,-7.17,4.71
-Италия,C24,Metallurgia,3354,3120,-234,-6.98,0.72
-Италия,C25,Fabbricazione di prodotti in metallo (esclusi macchinari ...,91596,87426,-4170,-4.55,19.69
-Италия,C26,Fabbricazione di computer e prodotti di elettronica e ott...,8319,7328,-991,-11.91,1.79
-Италия,C27,Fabbricazione di apparecchiature elettriche ed apparecchi...,10449,9480,-969,-9.27,2.25
-Италия,C28,Fabbricazione di macchinari ed apparecchiature nca,24835,22738,-2097,-8.44,5.34
-Италия,C29,"Fabbricazione di autoveicoli, rimorchi e semirimorchi",3166,3024,-142,-4.49,0.68
-Италия,C30,Fabbricazione di altri mezzi di trasporto,5159,4959,-200,-3.88,1.11
-Италия,C31,Fabbricazione di mobili,20116,18647,-1469,-7.3,4.32
-Италия,C32,Altre industrie manifatturiere,35988,33887,-2101,-5.84,7.73
-Италия,C33,"Riparazione, manutenzione ed installazione di macchine ed...",36084,37955,1871,5.19,7.76
-Эмилия-Романья,C10,Industrie alimentari,4542,4340,-202,-4.45,10.86
-Эмилия-Романья,C11,Industria delle bevande,188,178,-10,-5.32,0.45
-Эмилия-Романья,C13,Industrie tessili,1044,919,-125,-11.97,2.5
-Эмилия-Романья,C14,Confezione di articoli di abbigliamento; confezione di ar...,4259,3611,-648,-15.21,10.18
-Эмилия-Романья,C15,Fabbricazione di articoli in pelle e simili,790,664,-126,-15.95,1.89
-Эмилия-Романья,C16,Industria del legno e dei prodotti in legno e sughero (es...,1826,1664,-162,-8.87,4.37
-Эмилия-Романья,C17,Fabbricazione di carta e di prodotti di carta,313,279,-34,-10.86,0.75
-Эмилия-Романья,C18,Stampa e riproduzione di supporti registrati,1214,1111,-103,-8.48,2.9
-Эмилия-Романья,C19,Fabbricazione di coke e prodotti derivanti dalla raffinaz...,8,7,-1,-12.5,0.02
-Эмилия-Романья,C20,Fabbricazione di prodotti chimici,498,499,1,0.2,1.19
-Эмилия-Романья,C21,Fabbricazione di prodotti farmaceutici di base e di prepa...,48,45,-3,-6.25,0.11
-Эмилия-Романья,C22,Fabbricazione di articoli in gomma e materie plastiche,1066,1008,-58,-5.44,2.55
-Эмилия-Романья,C23,Fabbricazione di altri prodotti della lavorazione di miner..,1365,1239,-126,-9.23,3.26
-Эмилия-Романья,C24,Metallurgia,243,227,-16,-6.58,0.58
-Эмилия-Романья,C25,Fabbricazione di prodotti in metallo (esclusi macchinari ...,10113,9663,-450,-4.45,24.18
-Эмилия-Романья,C26,Fabbricazione di computer e prodotti di elettronica e ott...,894,811,-83,-9.28,2.14
-Эмилия-Романья,C27,Fabbricazione di apparecchiature elettriche ed apparecchi...,1131,1028,-103,-9.11,2.7
-Эмилия-Романья,C28,Fabbricazione di macchinari ed apparecchiature nca,3930,3585,-345,-8.78,9.4
-Эмилия-Романья,C29,"Fabbricazione di autoveicoli, rimorchi e semirimorchi",394,385,-9,-2.28,0.94
-Эмилия-Романья,C30,Fabbricazione di altri mezzi di trasporto,348,331,-17,-4.89,0.83
-Эмилия-Романья,C31,Fabbricazione di mobili,1348,1242,-106,-7.86,3.22
-Эмилия-Романья,C32,Altre industrie manifatturiere,2513,2370,-143,-5.69,6.01
-Эмилия-Романья,C33,"Riparazione, manutenzione ed installazione di macchine ed...",3742,3939,197,5.26,8.95
+territory,division_code,division_label,active_2022q1,active_2024q4,change_firms,change_pct,active_2022q4,change_pct_q4_to_q4,share_of_c_2022q1_pct
+Италия,C10,Industrie alimentari,57225,54557,-2668,-4.66,56595,-3.6,12.3
+Италия,C11,Industria delle bevande,3819,3759,-60,-1.57,3849,-2.34,0.82
+Италия,C12,Industria del tabacco,31,24,-7,-22.58,26,-7.69,0.01
+Италия,C13,Industrie tessili,14203,12772,-1431,-10.08,13762,-7.19,3.05
+Италия,C14,Confezione di articoli di abbigliamento; confezione di ar...,43251,39082,-4169,-9.64,41842,-6.6,9.3
+Италия,C15,Fabbricazione di articoli in pelle e simili,18487,16281,-2206,-11.93,17914,-9.12,3.97
+Италия,C16,Industria del legno e dei prodotti in legno e sughero (es...,29277,26722,-2555,-8.73,28600,-6.57,6.29
+Италия,C17,Fabbricazione di carta e di prodotti di carta,3937,3619,-318,-8.08,3851,-6.02,0.85
+Италия,C18,Stampa e riproduzione di supporti registrati,15833,14431,-1402,-8.85,15520,-7.02,3.4
+Италия,C19,Fabbricazione di coke e prodotti derivanti dalla raffinaz...,347,318,-29,-8.36,342,-7.02,0.07
+Италия,C20,Fabbricazione di prodotti chimici,5811,5436,-375,-6.45,5689,-4.45,1.25
+Италия,C21,Fabbricazione di prodotti farmaceutici di base e di prepa...,710,623,-87,-12.25,688,-9.45,0.15
+Италия,C22,Fabbricazione di articoli in gomma e materie plastiche,11380,10584,-796,-6.99,11130,-4.91,2.45
+Италия,C23,Fabbricazione di altri prodotti della lavorazione di miner..,21900,20330,-1570,-7.17,21460,-5.27,4.71
+Италия,C24,Metallurgia,3354,3120,-234,-6.98,3268,-4.53,0.72
+Италия,C25,Fabbricazione di prodotti in metallo (esclusi macchinari ...,91596,87426,-4170,-4.55,90201,-3.08,19.69
+Италия,C26,Fabbricazione di computer e prodotti di elettronica e ott...,8319,7328,-991,-11.91,8019,-8.62,1.79
+Италия,C27,Fabbricazione di apparecchiature elettriche ed apparecchi...,10449,9480,-969,-9.27,10169,-6.78,2.25
+Италия,C28,Fabbricazione di macchinari ed apparecchiature nca,24835,22738,-2097,-8.44,24160,-5.89,5.34
+Италия,C29,"Fabbricazione di autoveicoli, rimorchi e semirimorchi",3166,3024,-142,-4.49,3146,-3.88,0.68
+Италия,C30,Fabbricazione di altri mezzi di trasporto,5159,4959,-200,-3.88,5088,-2.54,1.11
+Италия,C31,Fabbricazione di mobili,20116,18647,-1469,-7.3,19793,-5.79,4.32
+Италия,C32,Altre industrie manifatturiere,35988,33887,-2101,-5.84,35393,-4.26,7.73
+Италия,C33,"Riparazione, manutenzione ed installazione di macchine ed...",36084,37955,1871,5.19,36495,4.0,7.76
+Эмилия-Романья,C10,Industrie alimentari,4542,4340,-202,-4.45,4455,-2.58,10.86
+Эмилия-Романья,C11,Industria delle bevande,188,178,-10,-5.32,189,-5.82,0.45
+Эмилия-Романья,C13,Industrie tessili,1044,919,-125,-11.97,1007,-8.74,2.5
+Эмилия-Романья,C14,Confezione di articoli di abbigliamento; confezione di ar...,4259,3611,-648,-15.21,4103,-11.99,10.18
+Эмилия-Романья,C15,Fabbricazione di articoli in pelle e simili,790,664,-126,-15.95,761,-12.75,1.89
+Эмилия-Романья,C16,Industria del legno e dei prodotti in legno e sughero (es...,1826,1664,-162,-8.87,1793,-7.19,4.37
+Эмилия-Романья,C17,Fabbricazione di carta e di prodotti di carta,313,279,-34,-10.86,297,-6.06,0.75
+Эмилия-Романья,C18,Stampa e riproduzione di supporti registrati,1214,1111,-103,-8.48,1204,-7.72,2.9
+Эмилия-Романья,C19,Fabbricazione di coke e prodotti derivanti dalla raffinaz...,8,7,-1,-12.5,6,16.67,0.02
+Эмилия-Романья,C20,Fabbricazione di prodotti chimici,498,499,1,0.2,487,2.46,1.19
+Эмилия-Романья,C21,Fabbricazione di prodotti farmaceutici di base e di prepa...,48,45,-3,-6.25,48,-6.25,0.11
+Эмилия-Романья,C22,Fabbricazione di articoli in gomma e materie plastiche,1066,1008,-58,-5.44,1056,-4.55,2.55
+Эмилия-Романья,C23,Fabbricazione di altri prodotti della lavorazione di miner..,1365,1239,-126,-9.23,1321,-6.21,3.26
+Эмилия-Романья,C24,Metallurgia,243,227,-16,-6.58,235,-3.4,0.58
+Эмилия-Романья,C25,Fabbricazione di prodotti in metallo (esclusi macchinari ...,10113,9663,-450,-4.45,9927,-2.66,24.18
+Эмилия-Романья,C26,Fabbricazione di computer e prodotti di elettronica e ott...,894,811,-83,-9.28,868,-6.57,2.14
+Эмилия-Романья,C27,Fabbricazione di apparecchiature elettriche ed apparecchi...,1131,1028,-103,-9.11,1097,-6.29,2.7
+Эмилия-Романья,C28,Fabbricazione di macchinari ed apparecchiature nca,3930,3585,-345,-8.78,3815,-6.03,9.4
+Эмилия-Романья,C29,"Fabbricazione di autoveicoli, rimorchi e semirimorchi",394,385,-9,-2.28,386,-0.26,0.94
+Эмилия-Романья,C30,Fabbricazione di altri mezzi di trasporto,348,331,-17,-4.89,339,-2.36,0.83
+Эмилия-Романья,C31,Fabbricazione di mobili,1348,1242,-106,-7.86,1318,-5.77,3.22
+Эмилия-Романья,C32,Altre industrie manifatturiere,2513,2370,-143,-5.69,2472,-4.13,6.01
+Эмилия-Романья,C33,"Riparazione, manutenzione ed installazione di macchine ed...",3742,3939,197,5.26,3774,4.37,8.95

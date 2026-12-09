@@ -39,11 +39,12 @@ SELECT territory, period_label, year, quarter, active_firms, registered_firms,
        round(unclassified_active_firms * 100.0 / all_sectors_active_firms, 3) AS unclassified_share_of_all_sectors_pct
 FROM t WINDOW w AS (PARTITION BY territory ORDER BY year, quarter);
 
--- Таблица 2: дивизионы, действующие, 2022-Q1 → 2024-Q4
+-- Таблица 2: дивизионы, действующие, 2022-Q1 → 2024-Q4 и (сопоставимо по сезону) 2022-Q4 → 2024-Q4 (D70)
 CREATE OR REPLACE TEMP VIEW q4_divisions AS
 WITH d AS (
   SELECT territory, nace_code,
          sum(value) FILTER (WHERE period_label = '2022-Q1') AS active_2022q1,
+         sum(value) FILTER (WHERE period_label = '2022-Q4') AS active_2022q4,
          sum(value) FILTER (WHERE period_label = '2024-Q4') AS active_2024q4
   FROM q4_terr WHERE search_type = 'Totale imprese' AND indicator = 'active' AND nace_code <> 'XImprese' AND nace_code LIKE 'C%'
   GROUP BY ALL
@@ -51,6 +52,7 @@ WITH d AS (
 SELECT d.territory, d.nace_code AS division_code, l.division_label, active_2022q1, active_2024q4,
        active_2024q4 - active_2022q1 AS change_firms,
        round((active_2024q4 / active_2022q1 - 1) * 100, 2) AS change_pct,
+       active_2022q4, round((active_2024q4 / active_2022q4 - 1) * 100, 2) AS change_pct_q4_to_q4,
        round(active_2022q1 * 100.0 / sum(active_2022q1) OVER (PARTITION BY d.territory), 2) AS share_of_c_2022q1_pct
 FROM d LEFT JOIN core.dim_division_infocamere_movimprese l ON l.nace_code = d.nace_code AND l.classification = 'ATECO_2007';
 
