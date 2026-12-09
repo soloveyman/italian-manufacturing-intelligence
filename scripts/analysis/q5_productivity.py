@@ -14,6 +14,7 @@ tables = {
     "q5_productivity": "productivity_er_vs_italy",
     "q5_provinces": "productivity_provinces",
     "q5_crosscheck": "productivity_crosscheck",
+    "q5_employment_sbs": "employment_enterprise_stats",
 }
 for view, name in tables.items():
     con.execute(

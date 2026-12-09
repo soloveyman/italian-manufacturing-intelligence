@@ -1,7 +1,8 @@
 -- Q5. Занятость и выработка обрабатывающей промышленности (C): Эмилия-Романья против Италии, 2022-2023.
 -- Источник: ISTAT региональные счета, TNA1_1 (добавленная стоимость, MEUR: V = текущие цены, L_2020 = объёмы в ценах 2020)
 --           и OCCTSEC2010_1/2 (занятые: PS человек, JB рабочих мест, HW отработанные часы, FT эквивалент полной занятости), EMP = всего занятых.
--- Для C в базе только 2022 и 2023; за 2024 нет ни добавленной стоимости, ни занятых (проверено). Брать последнюю редакцию (core.v_latest_edition).
+-- В региональных счетах для C только 2022 и 2023: за 2024 нет ни добавленной стоимости, ни занятых (проверено).
+-- Занятость C за 2024 есть в статистике предприятий: Eurostat SBS (местные единицы, ER и Италия) и ISTAT ASIA (предприятия, только ER), D68. Брать последнюю редакцию (core.v_latest_edition).
 -- Выработка = объём добавленной стоимости (цены 2020) / занятые. Для провинций только номинал (объёмов по провинциям нет).
 
 CREATE OR REPLACE TEMP VIEW q5_gva AS
@@ -74,3 +75,20 @@ UNION ALL
 SELECT 'занятые, всего, тыс. человек', s.geo, extract(year FROM s.period)::INT, s.value, e.persons_ths, round(s.value - e.persons_ths, 2)
 FROM core.v_latest_edition s JOIN q5_emp e ON e.year = extract(year FROM s.period) AND e.geo = CASE s.geo WHEN 'ITH5' THEN 'ITD5' ELSE s.geo END
 WHERE s.dataset = 'nama_10r_3empers' AND s.nace_code = 'C' AND s.emp_status = 'EMP' AND s.geo IN ('IT', 'ITH5');
+
+-- Таблица 4: занятость C 2022-2024 из статистики предприятий (другое определение, чем в региональных счетах: только рыночный сектор,
+-- среднегодовое число занятых). Сравнивать изменения, не уровни.
+CREATE OR REPLACE TEMP VIEW q5_employment_sbs AS
+WITH x AS (
+  SELECT 'Eurostat SBS, занятые в местных единицах' AS source, CASE geo WHEN 'IT' THEN 'Италия' ELSE 'Эмилия-Романья' END AS territory,
+         extract(year FROM period)::INT AS year, value AS persons
+  FROM core.v_latest_edition WHERE dataset = 'sbs_r_nuts2021' AND nace_code = 'C' AND indicator = 'EMP_LOC_NR' AND geo IN ('IT', 'ITH5')
+  UNION ALL
+  SELECT 'ISTAT ASIA, занятые в предприятиях', 'Эмилия-Романья', extract(year FROM period)::INT, value
+  FROM core.v_latest_edition WHERE dataset = 'ASIAUE1P_4' AND nace_code = 'C' AND geo = 'ITD5' AND indicator = 'AENTEMPDAA'
+    AND size_class = 'TOTAL' AND legal_form = 'TOT' AND with_employees = '9'
+)
+SELECT source, territory, year, persons,
+       round((persons / lag(persons) OVER w - 1) * 100, 2) AS growth_pct_vs_prev_year,
+       round(persons / first_value(persons) OVER w * 100, 2) AS index_2022_100
+FROM x WINDOW w AS (PARTITION BY source, territory ORDER BY year);
