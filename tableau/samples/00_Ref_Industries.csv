@@ -1,0 +1,26 @@
+Industry code,Industry,Official name (NACE Rev. 2),Italian name (ATECO 2007)
+C,"Manufacturing, total",Manufacturing,
+C10,Food products,Manufacture of food products,Industrie alimentari
+C11,Beverages,Manufacture of beverages,Industria delle bevande
+C12,Tobacco,Manufacture of tobacco products,Industria del tabacco
+C13,Textiles,Manufacture of textiles,Industrie tessili
+C14,Wearing apparel,Manufacture of wearing apparel,Confezione di articoli di abbigliamento; confezione di ar...
+C15,Leather and footwear,Manufacture of leather and related products,Fabbricazione di articoli in pelle e simili
+C16,Wood products,"Manufacture of wood and of products of wood and cork, except furniture; manufacture of articles of straw and plaiting materials",Industria del legno e dei prodotti in legno e sughero (es...
+C17,Paper,Manufacture of paper and paper products,Fabbricazione di carta e di prodotti di carta
+C18,Printing,Printing and reproduction of recorded media,Stampa e riproduzione di supporti registrati
+C19,Coke and refined petroleum,Manufacture of coke and refined petroleum products,Fabbricazione di coke e prodotti derivanti dalla raffinaz...
+C20,Chemicals,Manufacture of chemicals and chemical products,Fabbricazione di prodotti chimici
+C21,Pharmaceuticals,Manufacture of basic pharmaceutical products and pharmaceutical preparations,Fabbricazione di prodotti farmaceutici di base e di prepa...
+C22,Rubber and plastics,Manufacture of rubber and plastic products,Fabbricazione di articoli in gomma e materie plastiche
+C23,Non-metallic minerals (incl. ceramics),Manufacture of other non-metallic mineral products,Fabbricazione di altri prodotti della lavorazione di miner..
+C24,Basic metals,Manufacture of basic metals,Metallurgia
+C25,Fabricated metal products,"Manufacture of fabricated metal products, except machinery and equipment",Fabbricazione di prodotti in metallo (esclusi macchinari ...
+C26,"Computers, electronics, optics","Manufacture of computer, electronic and optical products",Fabbricazione di computer e prodotti di elettronica e ott...
+C27,Electrical equipment,Manufacture of electrical equipment,Fabbricazione di apparecchiature elettriche ed apparecchi...
+C28,Machinery and equipment,Manufacture of machinery and equipment n.e.c.,Fabbricazione di macchinari ed apparecchiature nca
+C29,Motor vehicles and trailers,"Manufacture of motor vehicles, trailers and semi-trailers","Fabbricazione di autoveicoli, rimorchi e semirimorchi"
+C30,Other transport equipment,Manufacture of other transport equipment,Fabbricazione di altri mezzi di trasporto
+C31,Furniture,Manufacture of furniture,Fabbricazione di mobili
+C32,Other manufacturing,Other manufacturing,Altre industrie manifatturiere
+C33,Repair and installation of machinery,Repair and installation of machinery and equipment,"Riparazione, manutenzione ed installazione di macchine ed..."
