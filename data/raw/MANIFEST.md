@@ -60,13 +60,13 @@
 ## Отложено
 
 - ISTAT внешняя торговля: экспорт по провинциям (платформа ex-Coeweb): не скачано: API платформы 08.12.2026 отвечает HTTP 500 на любой запрос данных; в публичном SDMX провинций нет.
-- Movimprese (InfoCamere): Artigiane не скачаны; Totale imprese скачаны (см. раздел ниже).
+- Movimprese (InfoCamere): Artigiane скачаны частично (12 точек из 19 кварталов, решение владельца); Totale imprese скачаны полностью (см. раздел ниже).
 - Unioncamere ER: провинциальная база, Addetti e localizzazioni; ISTAT Frame territoriale; INPS CIG: не скачано: машиночитаемая выгрузка не найдена.
 - Banca d'Italia BDS, статистика региона ЭР: не скачано: вторичные источники для темы.
 
 ## Movimprese (InfoCamere), загружено 2026-12-09 через форму на infocamere.it (reCAPTCHA проходил пользователь)
 
-Источник: https://infocamere.it/en/principali-soluzioni/movimprese.html. Totale imprese, все регионы и провинции, кварталы 2022-Q1…2026-Q3 и 2025 год. Artigiane не загружались. Файл на период: имя содержит год, период, тип поиска.
+Источник: https://infocamere.it/en/principali-soluzioni/movimprese.html. Totale imprese, все регионы и провинции, кварталы 2022-Q1…2026-Q3 и 2025 год. Artigiane загружены частично (12 точек, см. ниже). Файл на период: имя содержит год, период, тип поиска.
 
 - `movimprese__2022__q1__tutte__totale__dl20261209.csv`: 5496371 байт, sha256 `06dce2283ed7b14fab08ce7ea367f50c1eb0fe127ff2a5b6d3a010a690714b28`
 - `movimprese__2022__q2__tutte__totale__dl20261209.csv`: 5487283 байт, sha256 `f3d6f96ef23b8a067cd503bae2414b62c7c4cb5a9296652cc09a0b655c764301`
@@ -88,6 +88,21 @@
 - `movimprese__2026__q1__tutte__totale__dl20261209.csv`: 5331719 байт, sha256 `1dfa013ce6aca3f51f77678e88844c6b1361f98a32ad63027dc7fcf34d0cfb7f`
 - `movimprese__2026__q2__tutte__totale__dl20261209.csv`: 5325365 байт, sha256 `684b829f8459c756a1158ba7bd15603cd09e3f2c7ff93ef0e8e70ccc2a51dc01`
 - `movimprese__2026__q3__tutte__totale__dl20261209.csv`: 5324519 байт, sha256 `81ebf79205505458b4f98dcc8044200e972b863165d3e92241667b089ad494aa`
+
+### Movimprese: Artigiane (Tipo ricerca = Artigiane), загружено 2026-12-09
+
+- `movimprese__2022__q1__tutte__artigiane__dl20261209.csv`: 2963164 байт, sha256 `bba2d6593a82c035826d66035301d75ab629fdba0b9b662df6f2acbe3a34c2f5`
+- `movimprese__2022__q2__tutte__artigiane__dl20261209.csv`: 2951149 байт, sha256 `58581a808a202c5e6f8104bb254ea2ca8ac17374615db0fa90191709605afc6e`
+- `movimprese__2022__q3__tutte__artigiane__dl20261209.csv`: 2950299 байт, sha256 `58a09424543bdea258a8d4701eab81e91eb2d535c8d08bf0d6dcee1268d51cb5`
+- `movimprese__2022__q4__tutte__artigiane__dl20261209.csv`: 2948143 байт, sha256 `e7041d10321edb5527cc643a5191f19ed271cce602b6e2ea4fd4f7abc6bf7dd7`
+- `movimprese__2023__q1__tutte__artigiane__dl20261209.csv`: 2958720 байт, sha256 `bfdb8b12b17f2d96b51c71e51312eca071a6d2fa0777136c0619656b516a39db`
+- `movimprese__2023__q2__tutte__artigiane__dl20261209.csv`: 2945325 байт, sha256 `b66d888896de2b6afaad6cf5810e36deccd76b289e441ed8c9aa04110f9f115f`
+- `movimprese__2023__q3__tutte__artigiane__dl20261209.csv`: 2943165 байт, sha256 `7fd8c6c3498f30751f32152b2de491f31b5c6ba67d24fc3cb6e4d28e3be9f06e`
+- `movimprese__2023__q4__tutte__artigiane__dl20261209.csv`: 2943459 байт, sha256 `6534c3b07f0ade5fa9cdd84f5da396723efb759ea6eb7762309ffdcf7541bce5`
+- `movimprese__2024__q1__tutte__artigiane__dl20261209.csv`: 2953021 байт, sha256 `3bb07cb8d7a6de9e4f3121984ef8c11bf55a3d1877fab3a53e10f7793fab4ce9`
+- `movimprese__2024__q4__tutte__artigiane__dl20261209.csv`: 2927780 байт, sha256 `62ba126ccb69ebd5c9e9b4d440efaff9d0c86d86245294ba037fc4d28b8a7fde`
+- `movimprese__2025__q4__tutte__artigiane__dl20261209.csv`: 2900595 байт, sha256 `b21c7b28305af59c1b29358f9dce54fb31cb50ea5d8d13d29a7a8d5d1c547ed6`
+- `movimprese__2026__q3__tutte__artigiane__dl20261209.csv`: 2833530 байт, sha256 `f2866b3e6e285fbcfb100df9f6815fcffb46de0027be3be312674fa91c2d7867`
 
 ## Unioncamere ER: провинциальные таблицы квартального опроса (Excel), загружено 2026-12-09
 
