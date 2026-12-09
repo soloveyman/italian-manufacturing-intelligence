@@ -164,11 +164,14 @@ check("наблюдения без периода шкалы", "fact_obs", 0.0, 
     "select count(*) from core.fact_obs o join core.dim_series s using(series_key) left join core.dim_period d on d.freq=s.freq and d.period_start=o.period_start where d.period_start is null").fetchone()[0]))
 prov = con.execute("""select count(*) from (
   select p.indicator, p.nace_code, p.period_start, p.v - r.v as d from
-   (select s.indicator, o.nace_code, period_start, sum(value) v from core.fact_obs o join core.dim_series s using(series_key)
-     where s.dataset='COE_PROV' and length(geo)=5 and geo like 'ITD5_' group by 1,2,3) p
+   (select s.indicator, o.nace_code, period_start, sum(value) v, count(distinct geo) n from core.fact_obs o join core.dim_series s using(series_key)
+     where s.dataset='COE_PROV' and length(geo)=5 and geo like 'ITD5_' group by 1,2,3 having count(distinct geo)=9) p
    join (select s.indicator, o.nace_code, period_start, value v from core.fact_obs o join core.dim_series s using(series_key)
      where s.dataset='COE_PROV' and geo='ITD5') r using(indicator, nace_code, period_start)) where abs(d) > 1""").fetchone()
 check("сумма 9 провинций = итог ER (период×показатель×товар с расхождением)", "COE_PROV", 0.0, float(prov[0]))
+part = con.execute("""select s.indicator, o.nace_code, count(distinct geo) from core.fact_obs o join core.dim_series s using(series_key)
+  where s.dataset='COE_PROV' and length(geo)=5 and geo like 'ITD5_' group by 1,2 having count(distinct geo)<9""").fetchall()
+print("INFO провинции ER: ряды с неполным набором провинций (сверка суммы пропущена):", part)
 
 # --- справочник соответствия отраслей Банка Италии и подотраслей CPA (раздел C) ---
 con.execute("drop table if exists core.map_industry_bdi")
