@@ -47,6 +47,13 @@ if f.exists() and "COE_PROV" not in have_ds:
         f"geo, nace_code, classification, period, period_label, cast(null as varchar) as edition, cast(null as varchar) as source_updated, "
         f"strptime(cast(dl_date as varchar), '%Y%m%d')::date as dl_date, cast(value as double) as value, status as status_src, cast(null as integer) as edition_rank from {src}",
         f"select count(*), count(value), coalesce(sum(value),0) from {src}")
+for f in sorted(PROC.glob("fact_quarterly__istat_COE_PROV_*.parquet")):  # куски таблицы с сайта (build_istat_coe_paste.py)
+    src = f"read_parquet('{f}')"
+    EXTRA[f.stem.split("istat_")[1]] = (
+        f"select '{f.stem.split('istat_')[1]}' as legacy, {null_attrs(source='source', dataset='dataset', indicator='indicator', unit='unit', adjustment='adjustment', freq='freq')}, "
+        f"geo, nace_code, classification, period, period_label, cast(null as varchar) as edition, cast(null as varchar) as source_updated, "
+        f"strptime(cast(dl_date as varchar), '%Y%m%d')::date as dl_date, cast(value as double) as value, status as status_src, cast(null as integer) as edition_rank from {src}",
+        f"select count(*), count(value), coalesce(sum(value),0) from {src}")
 f = PROC / "ucer_prov_survey.parquet"
 if f.exists():
     src = f"read_parquet('{f}')"
@@ -150,11 +157,13 @@ check("последняя редакция (годовые)", "fact_obs vs v_lat
         qualify row_number() over (partition by series_key, geo, nace_code, period_label order by edition_rank desc nulls last)=1)""").fetchone()[0]))
 check("наблюдения без периода шкалы", "fact_obs", 0.0, float(con.execute(
     "select count(*) from core.fact_obs o join core.dim_series s using(series_key) left join core.dim_period d on d.freq=s.freq and d.period_start=o.period_start where d.period_start is null").fetchone()[0]))
-prov = con.execute("""select count(*), coalesce(sum(abs(d)),0) from (
-  select p.period_start, p.v - r.v as d from
-   (select period_start, sum(value) v from core.fact_obs o join core.dim_series s using(series_key) where s.dataset='COE_PROV' and geo like 'ITD5_' and length(geo)=5 group by 1) p
-   join (select period_start, value v from core.fact_obs o join core.dim_series s using(series_key) where s.dataset='COE_PROV' and geo='ITD5') r using(period_start))""").fetchone()
-check("сумма 9 провинций = итог ER (кварталов с расхождением)", "COE_PROV", 0.0, float(sum(1 for _ in [0] if prov[1] > 1)))
+prov = con.execute("""select count(*) from (
+  select p.indicator, p.nace_code, p.period_start, p.v - r.v as d from
+   (select s.indicator, o.nace_code, period_start, sum(value) v from core.fact_obs o join core.dim_series s using(series_key)
+     where s.dataset='COE_PROV' and length(geo)=5 and geo like 'ITD5_' group by 1,2,3) p
+   join (select s.indicator, o.nace_code, period_start, value v from core.fact_obs o join core.dim_series s using(series_key)
+     where s.dataset='COE_PROV' and geo='ITD5') r using(indicator, nace_code, period_start)) where abs(d) > 1""").fetchone()
+check("сумма 9 провинций = итог ER (период×показатель×товар с расхождением)", "COE_PROV", 0.0, float(prov[0]))
 print("\nПокрытие (чего не хватает):")
 for r in con.execute("select dataset, coalesce(search_type,''), freq, expected_periods, missing_periods, in_core from core.v_coverage_summary where missing_periods>0 order by 1").fetchall(): print("  ", r)
 print("ИТОГ:", "всё сошлось" if ok else "ЕСТЬ РАСХОЖДЕНИЯ")
