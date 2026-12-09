@@ -15,7 +15,9 @@ create table if not exists core.fact_obs (
     series_key varchar not null,
     geo varchar, nace_code varchar,
     classification varchar,           -- NACE_R2 / ATECO_2007 / ATECO_2025 (меняется по времени)
-    period date not null, period_label varchar,
+    period date not null,             -- как в источнике (у Movimprese конец периода)
+    period_start date,                -- единая шкала: первый день месяца/квартала/года
+    period_label varchar,
     edition varchar,                  -- метка редакции источника (если есть)
     edition_rank integer,             -- порядок редакций: больше = новее
     dl_date date,                     -- дата выгрузки
@@ -30,3 +32,30 @@ create table if not exists core.load_log (
     n_rows bigint, n_values bigint, sum_value double, note varchar);
 create table if not exists core.check_log (
     run_at timestamp, check_name varchar, scope varchar, expected double, actual double, passed boolean);
+
+-- Единая шкала периодов (месяц / квартал / год), общая для всех источников.
+create table if not exists core.dim_period (
+    freq varchar, period_start date, year integer, quarter integer, month integer, label varchar,
+    primary key (freq, period_start));
+-- Что ожидается в базе. Строка = набор + частота + окно периодов. Пополнять при появлении источников.
+create table if not exists core.coverage_plan (
+    source varchar, dataset varchar, search_type varchar, freq varchar,
+    expected_from date, expected_to date, in_core boolean, note varchar);
+-- Каких периодов нет (по набору целиком: период считается присутствующим, если есть хоть одно наблюдение).
+create or replace view core.v_coverage_gaps as
+with present as (
+  select distinct s.source, s.dataset, coalesce(s.search_type,'') st, s.freq, o.period_start
+  from core.fact_obs o join core.dim_series s using(series_key))
+select p.source, p.dataset, p.search_type, p.freq, d.label as missing_period, d.period_start, p.expected_from, p.in_core, p.note
+from core.coverage_plan p
+join core.dim_period d on d.freq = p.freq and d.period_start between p.expected_from and p.expected_to
+left join present x on x.source=p.source and x.dataset=p.dataset and x.st=coalesce(p.search_type,'')
+  and x.freq=p.freq and x.period_start=d.period_start
+where x.period_start is null;
+-- Сводка покрытия по набору.
+create or replace view core.v_coverage_summary as
+select p.source, p.dataset, p.search_type, p.freq, p.expected_from, p.expected_to,
+  (select count(*) from core.dim_period d where d.freq=p.freq and d.period_start between p.expected_from and p.expected_to) as expected_periods,
+  (select count(*) from core.v_coverage_gaps g where g.source=p.source and g.dataset=p.dataset
+     and coalesce(g.search_type,'')=coalesce(p.search_type,'') and g.freq=p.freq and g.expected_from=p.expected_from) as missing_periods,
+  p.in_core, p.note from core.coverage_plan p;
