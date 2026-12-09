@@ -15,6 +15,7 @@ tables = {
     "q3_crosscheck": "export_sector_crosscheck",
     "q3_totals": "export_sector_totals",
     "q3_revisions": "export_sector_revisions_2024",
+    "q3_ceramics": "export_ceramics",
 }
 for view, name in tables.items():
     con.execute(

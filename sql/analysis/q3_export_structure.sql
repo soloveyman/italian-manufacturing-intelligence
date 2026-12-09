@@ -1,6 +1,9 @@
 -- Q3. Структура экспорта Эмилии-Романьи по секторам, 2022-2024.
--- Главный источник: Банка Италии (bdi_er_trade.csv, таблица «секторы», экспорт, млн EUR). Каждый доклад даёт один год уровня
---   (доклад N содержит уровень года N-1), перекрытия между докладами нет, поэтому «последний доклад на год» = единственный.
+-- Главный источник: Банка Италии (bdi_er_trade.csv, таблица «секторы», экспорт, млн EUR). Доклад N содержит уровень года N-1
+--   и рост за годы N-2 и N-1. Поэтому уровень года Y есть дважды: предварительный (доклад Y+1) и пересмотренный,
+--   восстановленный из доклада Y+2 как уровень(Y+1) / (1 + рост(Y+1)/100) (D67). Рост округлён до 0,1%,
+--   поэтому у восстановленного уровня погрешность до ~0,05%, и сумма секторов отличается от итога на несколько млн.
+--   Анализ берёт пересмотренный уровень; предварительный лежит рядом.
 --   Строка «di cui: materiali da costruzione in terracotta» входит в «Gomma, plastica, неметаллические минералы» и в суммы не включается.
 -- Источник для сверки: ISTAT COE_PROV, экспорт ER по подотраслям C (CA…CM; восстановлено из вставок, D59). CD и CJ за 2024 отсутствуют,
 --   их сумма берётся остатком: итог C минус остальные 11 подотраслей.
@@ -28,12 +31,34 @@ SELECT * FROM (VALUES
   ('Prodotti delle altre attività', 'Прочие виды деятельности', NULL)
 ) AS m(segment, sector_ru, istat_group);
 
-CREATE OR REPLACE TEMP VIEW q3_bdi AS
-SELECT segment, (edition - 1)::INT AS year, value AS export_meur
+CREATE OR REPLACE TEMP VIEW q3_bdi_raw AS
+SELECT segment, edition::INT AS edition, year::INT AS year, metric, value
 FROM read_csv_auto('data/interim/bdi_er_trade.csv')
-WHERE "table" = 'sector' AND flow = 'export' AND metric = 'level_meur' AND edition - 1 BETWEEN 2022 AND 2024;
+WHERE "table" = 'sector' AND flow = 'export' AND metric IN ('level_meur', 'var_yoy_pct');
 
--- Пересмотры: рост 2024 к 2023 в докладе 2025 и в докладе 2026 (последний). Уровни 2024 берутся из доклада 2025, где они не пересмотрены.
+CREATE OR REPLACE TEMP VIEW q3_bdi AS
+WITH pre AS (SELECT segment, year, value AS v FROM q3_bdi_raw WHERE metric = 'level_meur' AND edition = year + 1),
+rev AS (
+  SELECT l.segment, l.year - 1 AS year, l.value / (1 + g.value / 100) AS v
+  FROM q3_bdi_raw l JOIN q3_bdi_raw g ON g.segment = l.segment AND g.edition = l.edition AND g.year = l.year AND g.metric = 'var_yoy_pct'
+  WHERE l.metric = 'level_meur' AND l.edition = l.year + 1
+)
+SELECT p.segment, p.year, round(coalesce(r.v, p.v), 1) AS export_meur, p.v AS export_meur_preliminary,
+       r.v IS NOT NULL AS revised
+FROM pre p LEFT JOIN rev r USING (segment, year)
+WHERE p.year BETWEEN 2022 AND 2024;
+
+-- Керамика (строка «в т.ч. терракота» внутри «резина, пластик, минералы»): не входит в суммы, показывается отдельно
+CREATE OR REPLACE TEMP VIEW q3_ceramics AS
+WITH t AS (SELECT year, export_meur AS total FROM q3_bdi WHERE segment = 'Totale'),
+g AS (SELECT year, export_meur AS grp FROM q3_bdi WHERE segment = 'Gomma, materie plast., minerali non metal.')
+SELECT b.year, b.export_meur AS ceramics_meur, round(b.export_meur * 100 / t.total, 2) AS share_total_pct,
+       round(b.export_meur * 100 / g.grp, 1) AS share_of_group_pct,
+       round((b.export_meur / first_value(b.export_meur) OVER (ORDER BY b.year) - 1) * 100, 1) AS growth_pct_vs_2022
+FROM q3_bdi b JOIN t USING (year) JOIN g USING (year)
+WHERE b.segment LIKE 'di cui%';
+
+-- Пересмотры: рост 2024 к 2023 в докладе 2025 и в докладе 2026 (последний). Справочно: анализ уже берёт пересмотренные уровни.
 CREATE OR REPLACE TEMP VIEW q3_revisions AS
 SELECT m.sector_ru, v.segment AS sector_it,
        max(v.value) FILTER (WHERE v.edition = 2025) AS growth_2024_report_2025_pct,
@@ -47,13 +72,13 @@ GROUP BY ALL;
 CREATE OR REPLACE TEMP VIEW q3_shares AS
 WITH tot AS (SELECT year, export_meur AS total_meur FROM q3_bdi WHERE segment = 'Totale'),
 s AS (
-  SELECT m.sector_ru, m.istat_group, b.segment AS sector_it, b.year, b.export_meur, round(b.export_meur * 100.0 / t.total_meur, 2) AS share_pct
+  SELECT m.sector_ru, m.istat_group, b.segment AS sector_it, b.year, b.export_meur, b.export_meur_preliminary, b.revised, round(b.export_meur * 100.0 / t.total_meur, 2) AS share_pct
   FROM q3_bdi b JOIN q3_map m USING (segment) JOIN tot t USING (year)
 )
-SELECT sector_ru, sector_it, istat_group, year, export_meur, share_pct,
+SELECT sector_ru, sector_it, istat_group, year, export_meur, export_meur_preliminary, revised, share_pct,
        round(share_pct - first_value(share_pct) OVER w, 2) AS share_change_vs_2022_pp,
        round((export_meur / first_value(export_meur) OVER w - 1) * 100, 2) AS growth_pct_vs_2022,
-       (year = 2024 AND abs(coalesce(r.revision_pp, 0)) >= 2) AS level_2024_revised_in_later_report
+       (year = 2024 AND abs(coalesce(r.revision_pp, 0)) >= 2) AS growth_2024_revised_2pp_or_more
 FROM s LEFT JOIN q3_revisions r USING (sector_it, sector_ru) WINDOW w AS (PARTITION BY sector_it ORDER BY year);
 
 -- Таблица 2: сверка Банки Италии с ISTAT по группам подотраслей

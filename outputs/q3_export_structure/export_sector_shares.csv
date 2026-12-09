@@ -1,55 +1,55 @@
-sector_ru,sector_it,istat_group,year,export_meur,share_pct,share_change_vs_2022_pp,growth_pct_vs_2022,level_2024_revised_in_later_report
-"Дерево, бумага, печать",Legno e prodotti in legno; carta e stampa,CC,2022,750.0,0.89,0.0,0.0,false
-"Дерево, бумага, печать",Legno e prodotti in legno; carta e stampa,CC,2023,710.0,0.83,-0.06,-5.33,false
-"Дерево, бумага, печать",Legno e prodotti in legno; carta e stampa,CC,2024,696.0,0.83,-0.06,-7.2,false
-Добыча,Prodotti dell’estrazione di minerali da cave e miniere,,2022,47.0,0.06,0.0,0.0,false
-Добыча,Prodotti dell’estrazione di minerali da cave e miniere,,2023,43.0,0.05,-0.01,-8.51,false
-Добыча,Prodotti dell’estrazione di minerali da cave e miniere,,2024,32.0,0.04,-0.02,-31.91,true
-Кокс и нефтепродукты,Coke e prodotti petroliferi raffinati,CD,2022,141.0,0.17,0.0,0.0,false
-Кокс и нефтепродукты,Coke e prodotti petroliferi raffinati,CD,2023,114.0,0.13,-0.04,-19.15,false
-Кокс и нефтепродукты,Coke e prodotti petroliferi raffinati,CD,2024,94.0,0.11,-0.06,-33.33,true
-"Компьютеры, электроника, оптика","Computer, apparecchi elettronici e ottici",CI,2022,1880.0,2.24,0.0,0.0,false
-"Компьютеры, электроника, оптика","Computer, apparecchi elettronici e ottici",CI,2023,1882.0,2.2,-0.04,0.11,false
-"Компьютеры, электроника, оптика","Computer, apparecchi elettronici e ottici",CI,2024,1821.0,2.18,-0.06,-3.14,false
-Машины и оборудование,Macchinari e apparecchi n.c.a.,CK,2022,21523.0,25.59,0.0,0.0,false
-Машины и оборудование,Macchinari e apparecchi n.c.a.,CK,2023,24166.0,28.28,2.69,12.28,false
-Машины и оборудование,Macchinari e apparecchi n.c.a.,CK,2024,22409.0,26.79,1.2,4.12,false
-Металлы и металлоизделия,Metalli di base e prodotti in metallo,CH,2022,6341.0,7.54,0.0,0.0,false
-Металлы и металлоизделия,Metalli di base e prodotti in metallo,CH,2023,5617.0,6.57,-0.97,-11.42,false
-Металлы и металлоизделия,Metalli di base e prodotti in metallo,CH,2024,5272.0,6.3,-1.24,-16.86,false
-"Пищевая, напитки, табак","Prodotti alimentari, bevande e tabacco",CA,2022,9957.0,11.84,0.0,0.0,false
-"Пищевая, напитки, табак","Prodotti alimentari, bevande e tabacco",CA,2023,10444.0,12.22,0.38,4.89,false
-"Пищевая, напитки, табак","Prodotti alimentari, bevande e tabacco",CA,2024,10645.0,12.73,0.89,6.91,false
-Прочая обработка и ремонт,Prodotti delle altre attività manifatturiere,CM,2022,2448.0,2.91,0.0,0.0,false
-Прочая обработка и ремонт,Prodotti delle altre attività manifatturiere,CM,2023,2565.0,3.0,0.09,4.78,false
-Прочая обработка и ремонт,Prodotti delle altre attività manifatturiere,CM,2024,2592.0,3.1,0.19,5.88,false
-Прочие виды деятельности,Prodotti delle altre attività,,2022,692.0,0.82,0.0,0.0,false
-Прочие виды деятельности,Prodotti delle altre attività,,2023,666.0,0.78,-0.04,-3.76,false
-Прочие виды деятельности,Prodotti delle altre attività,,2024,669.0,0.8,-0.02,-3.32,true
-"Резина, пластик, неметаллические минералы (в т.ч. керамика)","Gomma, materie plast., minerali non metal.",CG,2022,7821.0,9.3,0.0,0.0,false
-"Резина, пластик, неметаллические минералы (в т.ч. керамика)","Gomma, materie plast., minerali non metal.",CG,2023,7041.0,8.24,-1.06,-9.97,false
-"Резина, пластик, неметаллические минералы (в т.ч. керамика)","Gomma, materie plast., minerali non metal.",CG,2024,6769.0,8.09,-1.21,-13.45,false
-"Сельское хозяйство, лес, рыба","Prodotti dell’agricoltura, silvicoltura e pesca",,2022,1193.0,1.42,0.0,0.0,false
-"Сельское хозяйство, лес, рыба","Prodotti dell’agricoltura, silvicoltura e pesca",,2023,1234.0,1.44,0.02,3.44,false
-"Сельское хозяйство, лес, рыба","Prodotti dell’agricoltura, silvicoltura e pesca",,2024,1348.0,1.61,0.19,12.99,false
-"Текстиль, одежда, кожа и обувь","Pelli, accessori e calzature",CB,2022,1819.0,2.16,0.0,0.0,false
-"Текстиль, одежда, кожа и обувь","Pelli, accessori e calzature",CB,2023,1902.0,2.23,0.07,4.56,false
-"Текстиль, одежда, кожа и обувь","Pelli, accessori e calzature",CB,2024,1901.0,2.27,0.11,4.51,true
-"Текстиль, одежда, кожа и обувь",Prodotti tessili e dell’abbigliamento,CB,2022,6039.0,7.18,0.0,0.0,false
-"Текстиль, одежда, кожа и обувь",Prodotti tessili e dell’abbigliamento,CB,2023,6279.0,7.35,0.17,3.97,false
-"Текстиль, одежда, кожа и обувь",Prodotti tessili e dell’abbigliamento,CB,2024,6164.0,7.37,0.19,2.07,false
-Транспортные средства,Mezzi di trasporto,CL,2022,10919.0,12.98,0.0,0.0,false
-Транспортные средства,Mezzi di trasporto,CL,2023,11689.0,13.68,0.7,7.05,false
-Транспортные средства,Mezzi di trasporto,CL,2024,12256.0,14.65,1.67,12.24,false
-Фармацевтика,"Articoli farm., chimico-medicinali e botanici",CF,2022,3175.0,3.78,0.0,0.0,false
-Фармацевтика,"Articoli farm., chimico-medicinali e botanici",CF,2023,2303.0,2.69,-1.09,-27.46,false
-Фармацевтика,"Articoli farm., chimico-medicinali e botanici",CF,2024,2434.0,2.91,-0.87,-23.34,true
-Химия,Sostanze e prodotti chimici,CE,2022,4805.0,5.71,0.0,0.0,false
-Химия,Sostanze e prodotti chimici,CE,2023,4422.0,5.17,-0.54,-7.97,false
-Химия,Sostanze e prodotti chimici,CE,2024,4388.0,5.25,-0.46,-8.68,false
-Электрооборудование,Apparecchi elettrici,CJ,2022,4294.0,5.11,0.0,0.0,false
-Электрооборудование,Apparecchi elettrici,CJ,2023,4126.0,4.83,-0.28,-3.91,false
-Электрооборудование,Apparecchi elettrici,CJ,2024,3866.0,4.62,-0.49,-9.97,false
-"Энергия, отходы","Energia, trattamento dei rifiuti e risanamento",,2022,255.0,0.3,0.0,0.0,false
-"Энергия, отходы","Energia, trattamento dei rifiuti e risanamento",,2023,264.0,0.31,0.01,3.53,false
-"Энергия, отходы","Energia, trattamento dei rifiuti e risanamento",,2024,276.0,0.33,0.03,8.24,false
+sector_ru,sector_it,istat_group,year,export_meur,export_meur_preliminary,revised,share_pct,share_change_vs_2022_pp,growth_pct_vs_2022,growth_2024_revised_2pp_or_more
+"Дерево, бумага, печать",Legno e prodotti in legno; carta e stampa,CC,2022,753.7,750.0,true,0.9,0.0,0.0,false
+"Дерево, бумага, печать",Legno e prodotti in legno; carta e stampa,CC,2023,710.2,710.0,true,0.83,-0.07,-5.77,false
+"Дерево, бумага, печать",Legno e prodotti in legno; carta e stampa,CC,2024,694.9,696.0,true,0.84,-0.06,-7.8,false
+Добыча,Prodotti dell’estrazione di minerali da cave e miniere,,2022,48.8,47.0,true,0.06,0.0,0.0,false
+Добыча,Prodotti dell’estrazione di minerali da cave e miniere,,2023,43.3,43.0,true,0.05,-0.01,-11.27,false
+Добыча,Prodotti dell’estrazione di minerali da cave e miniere,,2024,33.9,32.0,true,0.04,-0.02,-30.53,true
+Кокс и нефтепродукты,Coke e prodotti petroliferi raffinati,CD,2022,140.9,141.0,true,0.17,0.0,0.0,false
+Кокс и нефтепродукты,Coke e prodotti petroliferi raffinati,CD,2023,111.4,114.0,true,0.13,-0.04,-20.94,false
+Кокс и нефтепродукты,Coke e prodotti petroliferi raffinati,CD,2024,84.0,94.0,true,0.1,-0.07,-40.38,true
+"Компьютеры, электроника, оптика","Computer, apparecchi elettronici e ottici",CI,2022,1883.9,1880.0,true,2.24,0.0,0.0,false
+"Компьютеры, электроника, оптика","Computer, apparecchi elettronici e ottici",CI,2023,1877.3,1882.0,true,2.2,-0.04,-0.35,false
+"Компьютеры, электроника, оптика","Computer, apparecchi elettronici e ottici",CI,2024,1819.7,1821.0,true,2.19,-0.05,-3.41,false
+Машины и оборудование,Macchinari e apparecchi n.c.a.,CK,2022,21576.8,21523.0,true,25.65,0.0,0.0,false
+Машины и оборудование,Macchinari e apparecchi n.c.a.,CK,2023,24173.7,24166.0,true,28.33,2.68,12.04,false
+Машины и оборудование,Macchinari e apparecchi n.c.a.,CK,2024,22487.1,22409.0,true,27.04,1.39,4.22,false
+Металлы и металлоизделия,Metalli di base e prodotti in metallo,CH,2022,6375.7,6341.0,true,7.58,0.0,0.0,false
+Металлы и металлоизделия,Metalli di base e prodotti in metallo,CH,2023,5626.5,5617.0,true,6.59,-0.99,-11.75,false
+Металлы и металлоизделия,Metalli di base e prodotti in metallo,CH,2024,5289.0,5272.0,true,6.36,-1.22,-17.04,false
+"Пищевая, напитки, табак","Prodotti alimentari, bevande e tabacco",CA,2022,9956.1,9957.0,true,11.84,0.0,0.0,false
+"Пищевая, напитки, табак","Prodotti alimentari, bevande e tabacco",CA,2023,10456.8,10444.0,true,12.25,0.41,5.03,false
+"Пищевая, напитки, табак","Prodotti alimentari, bevande e tabacco",CA,2024,10731.3,10645.0,true,12.9,1.06,7.79,false
+Прочая обработка и ремонт,Prodotti delle altre attività manifatturiere,CM,2022,2454.5,2448.0,true,2.92,0.0,0.0,false
+Прочая обработка и ремонт,Prodotti delle altre attività manifatturiere,CM,2023,2571.4,2565.0,true,3.01,0.09,4.76,false
+Прочая обработка и ремонт,Prodotti delle altre attività manifatturiere,CM,2024,2604.5,2592.0,true,3.13,0.21,6.11,false
+Прочие виды деятельности,Prodotti delle altre attività,,2022,416.3,692.0,true,0.49,0.0,0.0,false
+Прочие виды деятельности,Prodotti delle altre attività,,2023,398.5,666.0,true,0.47,-0.02,-4.28,false
+Прочие виды деятельности,Prodotti delle altre attività,,2024,421.0,669.0,true,0.51,0.02,1.13,true
+"Резина, пластик, неметаллические минералы (в т.ч. керамика)","Gomma, materie plast., minerali non metal.",CG,2022,7823.3,7821.0,true,9.3,0.0,0.0,false
+"Резина, пластик, неметаллические минералы (в т.ч. керамика)","Gomma, materie plast., minerali non metal.",CG,2023,7043.7,7041.0,true,8.25,-1.05,-9.97,false
+"Резина, пластик, неметаллические минералы (в т.ч. керамика)","Gomma, materie plast., minerali non metal.",CG,2024,6750.2,6769.0,true,8.12,-1.18,-13.72,false
+"Сельское хозяйство, лес, рыба","Prodotti dell’agricoltura, silvicoltura e pesca",,2022,1186.5,1193.0,true,1.41,0.0,0.0,false
+"Сельское хозяйство, лес, рыба","Prodotti dell’agricoltura, silvicoltura e pesca",,2023,1227.7,1234.0,true,1.44,0.03,3.47,false
+"Сельское хозяйство, лес, рыба","Prodotti dell’agricoltura, silvicoltura e pesca",,2024,1347.5,1348.0,true,1.62,0.21,13.57,false
+"Текстиль, одежда, кожа и обувь","Pelli, accessori e calzature",CB,2022,1956.8,1819.0,true,2.33,0.0,0.0,false
+"Текстиль, одежда, кожа и обувь","Pelli, accessori e calzature",CB,2023,1943.8,1902.0,true,2.28,-0.05,-0.66,false
+"Текстиль, одежда, кожа и обувь","Pelli, accessori e calzature",CB,2024,1957.0,1901.0,true,2.35,0.02,0.01,true
+"Текстиль, одежда, кожа и обувь",Prodotti tessili e dell’abbigliamento,CB,2022,6066.7,6039.0,true,7.21,0.0,0.0,false
+"Текстиль, одежда, кожа и обувь",Prodotti tessili e dell’abbigliamento,CB,2023,6283.4,6279.0,true,7.36,0.15,3.57,false
+"Текстиль, одежда, кожа и обувь",Prodotti tessili e dell’abbigliamento,CB,2024,6157.1,6164.0,true,7.4,0.19,1.49,false
+Транспортные средства,Mezzi di trasporto,CL,2022,10944.8,10919.0,true,13.01,0.0,0.0,false
+Транспортные средства,Mezzi di trasporto,CL,2023,11705.8,11689.0,true,13.72,0.71,6.95,false
+Транспортные средства,Mezzi di trasporto,CL,2024,12244.6,12256.0,true,14.72,1.71,11.88,false
+Фармацевтика,"Articoli farm., chimico-medicinali e botanici",CF,2022,3194.2,3175.0,true,3.8,0.0,0.0,false
+Фармацевтика,"Articoli farm., chimico-medicinali e botanici",CF,2023,2300.6,2303.0,true,2.7,-1.1,-27.98,false
+Фармацевтика,"Articoli farm., chimico-medicinali e botanici",CF,2024,1938.5,2434.0,true,2.33,-1.47,-39.31,true
+Химия,Sostanze e prodotti chimici,CE,2022,4832.8,4805.0,true,5.75,0.0,0.0,false
+Химия,Sostanze e prodotti chimici,CE,2023,4432.3,4422.0,true,5.19,-0.56,-8.29,false
+Химия,Sostanze e prodotti chimici,CE,2024,4449.6,4388.0,true,5.35,-0.4,-7.93,false
+Электрооборудование,Apparecchi elettrici,CJ,2022,4297.9,4294.0,true,5.11,0.0,0.0,false
+Электрооборудование,Apparecchi elettrici,CJ,2023,4130.3,4126.0,true,4.84,-0.27,-3.9,false
+Электрооборудование,Apparecchi elettrici,CJ,2024,3876.9,3866.0,true,4.66,-0.45,-9.8,false
+"Энергия, отходы","Energia, trattamento dei rifiuti e risanamento",,2022,253.1,255.0,true,0.3,0.0,0.0,false
+"Энергия, отходы","Energia, trattamento dei rifiuti e risanamento",,2023,261.9,264.0,true,0.31,0.01,3.48,false
+"Энергия, отходы","Energia, trattamento dei rifiuti e risanamento",,2024,273.5,276.0,true,0.33,0.03,8.06,false
