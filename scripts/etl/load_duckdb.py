@@ -92,3 +92,5 @@ print("movimprese:", con.sql("select count(*), count(distinct period_label), cou
       "interim rows:", con.sql("select count(*) from interim.movimprese").fetchall(),
       "provinces without ISTAT code:", con.sql("select count(*) from core.dim_geo_infocamere_movimprese where geo_istat is null").fetchall(),
       "ER 2026-Q3 active (Totale imprese, все секции):", con.sql("select sum(value) from core.fact_movimprese where region='EMILIA ROMAGNA' and period_label='2026-Q3' and indicator='active' and search_type='Totale imprese'").fetchall())
+
+# --- пометки качества (после сборки всех фактов): uv run python scripts/etl/apply_quality_flags.py
