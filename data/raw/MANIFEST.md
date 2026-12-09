@@ -60,7 +60,7 @@
 ## Отложено
 
 - ISTAT внешняя торговля: экспорт по провинциям (платформа ex-Coeweb): не скачано: API платформы 08.12.2026 отвечает HTTP 500 на любой запрос данных; в публичном SDMX провинций нет.
-- Movimprese (InfoCamere): Artigiane скачаны частично (12 точек из 19 кварталов, решение владельца); Totale imprese скачаны полностью (см. раздел ниже).
+- Movimprese (InfoCamere): Artigiane: все 19 кварталов (12 с формы сайта, 7 из архивных zip, см. раздел «Artigiane из архива» ниже); Totale imprese скачаны полностью (см. раздел ниже).
 - Unioncamere ER: провинциальная база, Addetti e localizzazioni; ISTAT Frame territoriale; INPS CIG: не скачано: машиночитаемая выгрузка не найдена.
 - Banca d'Italia BDS, статистика региона ЭР: не скачано: вторичные источники для темы.
 
@@ -124,3 +124,9 @@
 - `ucer_prov__2025-2-pr.xls`: 320512 байт, sha256 `43f3ff72c9e3efae7463c17d2fd1190e3e0ae4a4aac279baf263ebe50a6f7a28`
 - `ucer_prov__2025-3-prov.xls`: 330240 байт, sha256 `9abfa6e9b6031a3cb88bccdb17505a59e73333acd34cff0f20fdf64e76d09152`
 - `ucer_prov__2025-4-prov.xls`: 418816 байт, sha256 `9a82e9c3049f3d3241b35430e7ee86177ab10744995368e73d3fae8e1fd71f8d`
+
+
+## Artigiane из архива документов InfoCamere (2026-12-09)
+Источник: архив документов на infocamere.it (Dati - Imprese Artigiane), прямые ссылки без капчи. Zip содержит текстовые таблицы, конвертированы в формат выгрузки с сайта скриптом `scripts/etl/convert_movimprese_zip.py`. Проверка: 2025-Q4 и 2026-Q3 воспроизведены до единицы (0 расхождений).
+- Конвертированы: 2024-Q2, 2024-Q3, 2025-Q1, 2025-Q2, 2025-Q3, 2026-Q1, 2026-Q2 (имена movimprese__<год>__q<N>__tutte__artigiane__dl20261209.csv).
+- Zip лежат в data/raw (не в git), sha256 в файле MANIFEST на Маке.
