@@ -1,0 +1,177 @@
+{
+ "rows": 35420,
+ "geos": 22,
+ "codes": 115,
+ "years": [
+  2022,
+  2023
+ ],
+ "indicators": {
+  "11210": "COUNT",
+  "12110": "KEUR",
+  "12150": "KEUR",
+  "13110": "KEUR",
+  "13320": "KEUR",
+  "16110": "COUNT",
+  "16130": "COUNT"
+ },
+ "dup_keys": 0,
+ "grid_expected": 35420,
+ "null_values": 1009,
+ "null_by_year_indicator_status": [
+  {
+   "y": 2022,
+   "indicator": "11210",
+   "status": "|C",
+   "n": 87
+  },
+  {
+   "y": 2022,
+   "indicator": "12110",
+   "status": "|C",
+   "n": 87
+  },
+  {
+   "y": 2022,
+   "indicator": "12150",
+   "status": "|C",
+   "n": 87
+  },
+  {
+   "y": 2022,
+   "indicator": "13110",
+   "status": "|C",
+   "n": 87
+  },
+  {
+   "y": 2022,
+   "indicator": "13320",
+   "status": "|C",
+   "n": 87
+  },
+  {
+   "y": 2022,
+   "indicator": "16110",
+   "status": "|C",
+   "n": 87
+  },
+  {
+   "y": 2022,
+   "indicator": "16130",
+   "status": "|C",
+   "n": 87
+  },
+  {
+   "y": 2023,
+   "indicator": "11210",
+   "status": "none",
+   "n": 80
+  },
+  {
+   "y": 2023,
+   "indicator": "12110",
+   "status": "|C",
+   "n": 80
+  },
+  {
+   "y": 2023,
+   "indicator": "12150",
+   "status": "|C",
+   "n": 80
+  },
+  {
+   "y": 2023,
+   "indicator": "13110",
+   "status": "|C",
+   "n": 80
+  },
+  {
+   "y": 2023,
+   "indicator": "13320",
+   "status": "|C",
+   "n": 80
+  }
+ ],
+ "null_without_flag": 80,
+ "flag_with_value": 0,
+ "null_codes_top": {
+  "53": 31,
+  "21": 34,
+  "39": 38,
+  "50": 89,
+  "19": 92,
+  "09": 94,
+  "12": 96,
+  "06": 103,
+  "08": 112,
+  "51": 127
+ },
+ "cells_all_fin_null": 167,
+ "cells_fin_null_emp_present": 80,
+ "cells_emp_null_fin_present": 0,
+ "cells_with_values": 4893,
+ "zero_turnover_cells": 159,
+ "negative_VA_cells": 13,
+ "VA_gt_turnover": 16,
+ "wages_gt_VA": 26,
+ "employees_gt_persons": 0,
+ "persons_zero_turnover_pos": 0,
+ "local_units_zero_persons_pos": 0,
+ "geo_years_with_all_24_divisions": [
+  20,
+  44
+ ],
+ "sum_divisions_vs_C_all24_max_rel": {
+  "lu": 0.0,
+  "turn": 0.0,
+  "va": 0.0,
+  "wages": 0.0,
+  "emp": 0.0,
+  "sal": 0.0
+ },
+ "sum_divisions_vs_C_partial_max_rel": {
+  "lu": 0.106,
+  "turn": 0.323,
+  "va": 0.178,
+  "wages": 0.199,
+  "emp": 0.195,
+  "sal": 0.203
+ },
+ "sections_vs_total_0010_max_rel": {
+  "turn": 0.0199,
+  "emp": 0.0149
+ },
+ "yoy_turn": {
+  "pairs": 2333,
+  "abs_dlog_gt_0.5": 79,
+  "median": 0.056
+ },
+ "yoy_emp": {
+  "pairs": 2366,
+  "abs_dlog_gt_0.5": 11,
+  "median": 0.017
+ },
+ "ER_C": {
+  "2022": {
+   "lu": 36989.0,
+   "turn": 162433012.0,
+   "va": 42165184.0,
+   "wages": 15612749.0,
+   "emp": 458096.0,
+   "sal": 417481.0
+  },
+  "2023": {
+   "lu": 36625.0,
+   "turn": 163628666.0,
+   "va": 44626699.0,
+   "wages": 16380997.0,
+   "emp": 468417.0,
+   "sal": 428435.0
+  }
+ },
+ "geo_codes_Bolzano_Trento": [
+  "ITD1",
+  "ITD2",
+  "ITDA"
+ ]
+}
