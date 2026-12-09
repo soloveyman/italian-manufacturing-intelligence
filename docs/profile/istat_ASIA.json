@@ -1,0 +1,121 @@
+{
+ "rows_UE": 289104,
+ "rows_UL": 68318,
+ "years": [
+  2022,
+  2023,
+  2024
+ ],
+ "geos": [
+  "ITD5",
+  "ITD51",
+  "ITD52",
+  "ITD53",
+  "ITD54",
+  "ITD55",
+  "ITD56",
+  "ITD57",
+  "ITD58",
+  "ITD59"
+ ],
+ "codes": [
+  329,
+  333
+ ],
+ "dup_keys": [
+  0,
+  0
+ ],
+ "null_values": [
+  0,
+  0
+ ],
+ "zero_values": [
+  7667,
+  63
+ ],
+ "negative_values": [
+  0,
+  0
+ ],
+ "grid_UE_expected_actual": [
+  592200,
+  289104
+ ],
+ "grid_UL_expected_actual": [
+  99900,
+  68318
+ ],
+ "checks": {
+  "we1_plus_we0_vs_we9": {
+   "pairs": 18130,
+   "max_rel": 0.0,
+   "pairs_gt_0.1pct": 0
+  },
+  "legal_forms_sum_vs_TOT": {
+   "pairs": 18130,
+   "max_rel": 0.0,
+   "pairs_gt_0.1pct": 0
+  },
+  "provinces_sum_vs_ER_UE": {
+   "pairs": 1944,
+   "max_rel": 0.0,
+   "pairs_gt_0.1pct": 0
+  },
+  "divisions_sum_vs_C_UE": {
+   "pairs": 60,
+   "max_rel": 0.0,
+   "pairs_gt_0.1pct": 0
+  },
+  "size_classes_sum_vs_TOTAL_UL": {
+   "pairs": 18757,
+   "max_rel": 0.0,
+   "pairs_gt_0.1pct": 0
+  },
+  "provinces_sum_vs_ER_UL": {
+   "pairs": 1982,
+   "max_rel": 0.0,
+   "pairs_gt_0.1pct": 0
+  }
+ },
+ "UE_persons_lt_enterprises": 235,
+ "UE_persons_lt_enterprises_with_employees": 35,
+ "persons_yoy_2022_2023": {
+  "pairs": 2995,
+  "abs_dlog_gt_0.3": 232,
+  "median": 0.018
+ },
+ "persons_yoy_2023_2024": {
+  "pairs": 2978,
+  "abs_dlog_gt_0.3": 395,
+  "median": 0.003
+ },
+ "ER_C_ASIA_vs_SBSREG": {
+  "2022": {
+   "LU_asia": 37209.0,
+   "LU_sbs": 36989.0,
+   "persons_asia": 458097.19,
+   "persons_sbs": 458096.0
+  },
+  "2023": {
+   "LU_asia": 36625.0,
+   "LU_sbs": 36625.0,
+   "persons_asia": 468418.35,
+   "persons_sbs": 468417.0
+  }
+ },
+ "ER_C_enterprises_persons": {
+  "2022": {
+   "AENTEMPDAA": 456113.83,
+   "AENTN": 33438.0
+  },
+  "2023": {
+   "AENTEMPDAA": 467976.47,
+   "AENTN": 33066.0
+  },
+  "2024": {
+   "AENTEMPDAA": 462456.31,
+   "AENTN": 32704.0
+  }
+ }
+}
